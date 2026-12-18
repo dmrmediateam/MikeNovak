@@ -644,9 +644,9 @@ export const site: SiteContent = {
   })),
   communities,
   communitiesSection: {
-    eyebrow: "Explore Lakewood Ranch communities",
+    eyebrow: "Lakewood Ranch Communities",
     title: "Our Areas of Expertise",
-    lede: "The ten neighborhoods I know street by street. Filter by what matters to you, then dive into any one of them.",
+    lede: "From gated golf communities to new lakefront living, these are the neighborhoods I know street by street.",
   },
   about: {
     title: "Meet Mike Novak",

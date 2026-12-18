@@ -5,27 +5,17 @@ import { communityTagLabels, type Community, type CommunityTag } from "@/content
 
 /* ==========================================================================
    Community Explorer: replaces the old "Our Areas of Expertise" bullet list.
-   Desktop: a numbered list on the left drives a large sticky stage on the
-   right (crossfading photo, summary, facts, links). Phones: a swipeable
-   card rail. Filter chips match what Mike's best buyers ask for first
-   (golf, gated, lakefront, new construction).
+   Editorial, Luxury Presence-style: quiet text tabs, a plain list of names,
+   and one large photograph that changes as you move down the list, with
+   the name set over the image. Phones get a swipeable row of image tiles.
    ========================================================================== */
 
 type Filter = CommunityTag | "all";
 const FILTERS: Filter[] = ["all", "golf", "gated", "lakefront", "new-construction"];
 
-function ArrowIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <path d="M4 12h15" />
-      <path d="M13 6l6 6-6 6" />
-    </svg>
-  );
-}
-
 export default function CommunityExplorer({
   communities,
-  eyebrow = "Explore Lakewood Ranch communities",
+  eyebrow = "Lakewood Ranch Communities",
   title = "Our Areas of Expertise",
   lede,
   shortlistHref = "/connect",
@@ -44,17 +34,14 @@ export default function CommunityExplorer({
     () => (filter === "all" ? communities : communities.filter((c) => c.tags.includes(filter))),
     [communities, filter],
   );
-  const counts = useMemo(() => {
-    const out: Record<string, number> = { all: communities.length };
-    for (const c of communities) for (const t of c.tags) out[t] = (out[t] ?? 0) + 1;
-    return out;
-  }, [communities]);
+  const available = useMemo(
+    () => FILTERS.filter((f) => f === "all" || communities.some((c) => c.tags.includes(f))),
+    [communities],
+  );
 
-  // Keep the stage on a community that is still in the filtered set
+  // Keep the photograph on a community that is still in the filtered set
   const active = visible.find((c) => c.slug === activeSlug) ?? visible[0];
-  const activeIndex = active ? visible.indexOf(active) : -1;
 
-  // A new filter scrolls the phone rail back to its first card
   useEffect(() => {
     railRef.current?.scrollTo({ left: 0, behavior: "smooth" });
   }, [filter]);
@@ -62,133 +49,83 @@ export default function CommunityExplorer({
   return (
     <section className="cx solid-section" id="communities" aria-labelledby="cx-title">
       <div className="lp-container">
-        <header className="cx__head">
-          <div className="cx__intro reveal">
-            <span className="cx__eyebrow">{eyebrow}</span>
-            <h2 className="cx__title" id="cx-title">{title}</h2>
-            {lede && <p className="cx__lede">{lede}</p>}
-          </div>
-          <div className="cx__filters reveal" data-delay="100" role="group" aria-label="Filter communities">
-            {FILTERS.filter((f) => counts[f]).map((f) => (
-              <button
-                key={f}
-                type="button"
-                className="cx__chip"
-                aria-pressed={filter === f}
-                onClick={() => setFilter(f)}
-              >
-                {f === "all" ? "All" : communityTagLabels[f]}
-                <span className="cx__chip-count">{counts[f]}</span>
-              </button>
-            ))}
-          </div>
+        <header className="cx__head reveal">
+          <span className="cx__eyebrow">{eyebrow}</span>
+          <h2 className="cx__title" id="cx-title">{title}</h2>
+          {lede && <p className="cx__lede">{lede}</p>}
         </header>
 
-        {/* ---------- Desktop: list + stage ---------- */}
-        <div className="cx__body">
-          <ol className="cx__list" key={filter}>
-            {visible.map((c, i) => {
-              const isActive = c.slug === active?.slug;
-              return (
-                <li key={c.slug} className="cx__row" style={{ animationDelay: `${i * 40}ms` }}>
-                  <button
-                    type="button"
-                    className={`cx__item${isActive ? " is-active" : ""}`}
-                    aria-controls="cx-stage"
-                    aria-current={isActive ? "true" : undefined}
-                    onMouseEnter={() => setActiveSlug(c.slug)}
-                    onFocus={() => setActiveSlug(c.slug)}
-                    onClick={() => setActiveSlug(c.slug)}
-                  >
-                    <span className="cx__num">{String(communities.indexOf(c) + 1).padStart(2, "0")}</span>
-                    <span className="cx__item-text">
-                      <span className="cx__name">{c.name}</span>
-                      <span className="cx__tagline">{c.tagline}</span>
-                    </span>
-                    <span className="cx__item-arrow"><ArrowIcon /></span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-
-          <div className="cx__stage" id="cx-stage">
-            <div className="cx__frame">
-              {communities.map((c, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  key={c.slug}
-                  src={c.image}
-                  alt=""
-                  loading={i === 0 ? "eager" : "lazy"}
-                  className={`cx__img${c.slug === active?.slug ? " is-active" : ""}`}
-                />
-              ))}
-              <div className="cx__veil" />
-              {active && (
-                <span className="cx__counter" aria-hidden="true">
-                  {String(activeIndex + 1).padStart(2, "0")}
-                  <span> / {String(visible.length).padStart(2, "0")}</span>
-                </span>
-              )}
-            </div>
-
-            {active && (
-              <div className="cx__card" key={active.slug} aria-live="polite">
-                <div className="cx__tags">
-                  {active.tags.map((t) => (
-                    <span key={t} className="cx__tag">{communityTagLabels[t]}</span>
-                  ))}
-                </div>
-                <h3 className="cx__card-title">{active.name}</h3>
-                <p className="cx__summary">{active.summary}</p>
-                <ul className="cx__facts">
-                  {active.facts.map((f) => (
-                    <li key={f}>{f}</li>
-                  ))}
-                </ul>
-                <div className="cx__actions">
-                  <a className="cb-btn" href={`/${active.slug}`}>
-                    Explore {active.name}
-                  </a>
-                  <a className="cb-link" href="/listings">
-                    See homes for sale <ArrowIcon />
-                  </a>
-                </div>
-              </div>
-            )}
-          </div>
+        <div className="cx__tabs reveal" data-delay="100" role="group" aria-label="Filter communities">
+          {available.map((f) => (
+            <button
+              key={f}
+              type="button"
+              className="cx__tab"
+              aria-pressed={filter === f}
+              onClick={() => setFilter(f)}
+            >
+              {f === "all" ? "All Communities" : communityTagLabels[f]}
+            </button>
+          ))}
         </div>
 
-        {/* ---------- Phones: swipeable cards ---------- */}
+        {/* ---------- Desktop: names + one large photograph ---------- */}
+        <div className="cx__body">
+          <ul className="cx__list" key={filter}>
+            {visible.map((c, i) => (
+              <li key={c.slug} className="cx__row" style={{ animationDelay: `${i * 35}ms` }}>
+                <a
+                  href={`/${c.slug}`}
+                  className={`cx__name${c.slug === active?.slug ? " is-active" : ""}`}
+                  onMouseEnter={() => setActiveSlug(c.slug)}
+                  onFocus={() => setActiveSlug(c.slug)}
+                >
+                  {c.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <a className="cx__stage" href={active ? `/${active.slug}` : "#"} aria-label={active ? `Explore ${active.name}` : undefined}>
+            {communities.map((c, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={c.slug}
+                src={c.heroImage && !c.heroImage.startsWith("/video") ? c.heroImage : c.image}
+                alt=""
+                loading={i === 0 ? "eager" : "lazy"}
+                className={`cx__img${c.slug === active?.slug ? " is-active" : ""}`}
+              />
+            ))}
+            <span className="cx__shade" aria-hidden="true" />
+            {active && (
+              <span className="cx__caption" key={active.slug}>
+                <span className="cx__caption-name">{active.name}</span>
+                <span className="cx__caption-line">{active.tagline}</span>
+                <span className="cx__explore">Explore the community</span>
+              </span>
+            )}
+          </a>
+        </div>
+
+        {/* ---------- Phones: swipeable image tiles ---------- */}
         <div className="cx__rail" ref={railRef} key={`rail-${filter}`}>
           {visible.map((c) => (
-            <a key={c.slug} className="cx__rcard" href={`/${c.slug}`}>
-              <span className="cx__rmedia">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={c.image} alt="" loading="lazy" />
-              </span>
-              <span className="cx__rbody">
-                <span className="cx__tags">
-                  {c.tags.map((t) => (
-                    <span key={t} className="cx__tag">{communityTagLabels[t]}</span>
-                  ))}
-                </span>
-                <span className="cx__rname">{c.name}</span>
-                <span className="cx__rtag">{c.tagline}</span>
-                <span className="cb-link">Explore <ArrowIcon /></span>
+            <a key={c.slug} className="cx__tile" href={`/${c.slug}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={c.image} alt="" loading="lazy" />
+              <span className="cx__shade" aria-hidden="true" />
+              <span className="cx__caption">
+                <span className="cx__caption-name">{c.name}</span>
+                <span className="cx__explore">Explore</span>
               </span>
             </a>
           ))}
         </div>
 
-        <div className="cx__foot reveal">
-          <p>
-            Not sure which one fits? Tell me what matters most (golf, schools, budget, new or resale) and I will send you a
-            short list.
-          </p>
-          <a className="cb-btn cb-btn--secondary" href={shortlistHref}>Get my short list</a>
-        </div>
+        <p className="cx__foot reveal">
+          Not sure which neighborhood fits? <a href={shortlistHref}>Ask Mike for a short list</a>
+        </p>
       </div>
     </section>
   );
