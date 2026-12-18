@@ -1,0 +1,37 @@
+{
+  "name": "mike-novak",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "new-client": "node scripts/new-client.mjs",
+    "sanity": "sanity dev",
+    "sanity:deploy": "sanity deploy",
+    "dmr:seed": "node scripts/dmr-seed-settings.mjs",
+    "dmr:import-leads": "sanity exec scripts/import-leads.mjs --with-user-token --",
+    "test:cron": "node scripts/test-cron.mjs",
+    "test:google-ads": "node scripts/test-google-ads.mjs"
+  },
+  "dependencies": {
+    "next": "^15.4.5",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "@portabletext/react": "^4.0.3",
+    "@sanity/client": "^7.27.0",
+    "@sanity/icons": "^3.8.0",
+    "@sanity/image-url": "^1.2.0",
+    "@sanity/ui": "^3.5.5",
+    "sanity": "^4.22.1",
+    "server-only": "^0.0.1",
+    "styled-components": "^6.5.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "typescript": "^5.7.2"
+  }
+}
