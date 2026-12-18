@@ -28,25 +28,29 @@ export default function HomeClassic({
       {/* ============ SERVICES GALLERY ============ */}
       <GallerySection cards={content.services} columns={3} />
 
-      {/* ============ LIVING: Piano Black editorial band (intro + proof stats) ============ */}
-      <section className="living" aria-labelledby="living-title">
+      {/* ============ MEET MIKE: Piano Black band (portrait, bio, proof stats) ============ */}
+      <section className="living" id="about" aria-labelledby="about-title">
         <div className="living__grid lp-container">
-          {content.intro.image && (
-            <figure className="living__media reveal">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={content.intro.image} alt="" loading="lazy" />
-            </figure>
-          )}
+          <figure className="living__media reveal">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={content.about.image} alt={content.brand.name} loading="lazy" />
+          </figure>
           <div className="living__text">
-            {content.intro.eyebrow && <span className="living__eyebrow reveal">{content.intro.eyebrow}</span>}
-            <h2 className="living__title reveal" id="living-title">{content.intro.title}</h2>
+            <h2 className="living__title reveal" id="about-title">{content.about.title}</h2>
+            <p className="living__sub reveal">{content.about.subtitle}</p>
             <div className="living__copy reveal" data-delay="100">
-              {content.intro.paragraphs.map((text, i) => (
-                <p key={i}>{text}</p>
-              ))}
+              {content.about.blocks.map((block, i) =>
+                block.heading ? (
+                  <p key={i}>
+                    <strong>{block.heading}.</strong> {block.text}
+                  </p>
+                ) : (
+                  <p key={i} className="living__lead">{block.text}</p>
+                ),
+              )}
             </div>
-            <a href={content.intro.ctaHref} className="living__link reveal" data-delay="200">
-              {content.intro.ctaLabel}
+            <a href={content.cta.buttonHref} className="living__link reveal" data-delay="200">
+              {content.cta.buttonLabel}
             </a>
           </div>
         </div>
@@ -88,32 +92,6 @@ export default function HomeClassic({
       ) : (
         <GallerySection cards={content.areas} columns={2} variant="overlay" />
       )}
-
-      {/* ============ ABOUT — circular portrait, text flows around it ============ */}
-      <section className="solid-section" id="about">
-        <div className="about-flow lp-vertical-paddings">
-          <div className="lp-container">
-            <div className="about-flow__body reveal">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={content.about.image}
-                alt={content.about.title}
-                className={content.about.imageStyle === "photo" ? "about-flow__photo" : "about-flow__portrait"}
-              />
-              <h2 className="lp-h2">{content.about.title}</h2>
-              <div className="lp-text--subtitle">
-                <h5>{content.about.subtitle}</h5>
-                {content.about.blocks.map((block, i) => (
-                  <div key={i}>
-                    {block.heading && <p><strong>{block.heading}</strong></p>}
-                    <p>{block.text}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* ============ CTA (parallax) ============ */}
       <section

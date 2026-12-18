@@ -5,7 +5,8 @@ import { communityTagLabels, type Community, type CommunityTag } from "@/content
 import { MAP_VIEWBOX, mapRegions, type MapRegion } from "@/content/lwr-map";
 
 /* ==========================================================================
-   "Our Areas of Expertise": interactive Lakewood Ranch map.
+   "Our Areas of Expertise": the Lakewood Ranch map beside a grid of Mike's
+   ten communities.
    Every village from Mike's old map is drawn as context; his ten priority
    communities are solid Coldwell Banker Blue and clickable. Hovering a
    community on the map or in the list lifts it in Piano Black and updates
@@ -76,7 +77,7 @@ export default function CommunityExplorer({
   shortlistHref?: string;
 }) {
   const [filter, setFilter] = useState<Filter>("all");
-  const [activeSlug, setActiveSlug] = useState(communities[0]?.slug);
+  const [hovered, setHovered] = useState<string | null>(null);
   const [inView, setInView] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
 
@@ -90,7 +91,6 @@ export default function CommunityExplorer({
     () => FILTERS.filter((f) => f === "all" || communities.some((c) => c.tags.includes(f))),
     [communities],
   );
-  const active = visible.find((c) => c.slug === activeSlug) ?? visible[0];
 
   // Featured regions draw last so a lifted region never slips under a neighbour
   const ordered = useMemo(() => {
@@ -118,25 +118,24 @@ export default function CommunityExplorer({
     return () => io.disconnect();
   }, []);
 
-  // Touch: first tap on a region selects it, the preview link navigates
+  // Touch: first tap on a region highlights its card, second tap opens it
   const onRegionClick = (e: MouseEvent, slug: string) => {
-    if (typeof window !== "undefined" && !window.matchMedia("(hover: hover)").matches && slug !== active?.slug) {
+    if (typeof window !== "undefined" && !window.matchMedia("(hover: hover)").matches && slug !== hovered) {
       e.preventDefault();
-      setActiveSlug(slug);
-      document.getElementById("lmap-preview")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      setHovered(slug);
+      document.getElementById(`cx-card-${slug}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   };
 
   return (
     <section
       ref={rootRef}
-      className={`cx solid-section${inView ? " is-in" : ""}`}
+      className={`cx solid-section${inView ? " is-in" : ""}${hovered ? " has-hover" : ""}`}
       id="communities"
       aria-labelledby="cx-title"
     >
       <div className="lp-container">
         <header className="cx__head reveal">
-          <span className="cx__eyebrow">{eyebrow}</span>
           <h2 className="cx__title" id="cx-title">{title}</h2>
           {lede && <p className="cx__lede">{lede}</p>}
         </header>
@@ -150,83 +149,28 @@ export default function CommunityExplorer({
               aria-pressed={filter === f}
               onClick={() => setFilter(f)}
             >
-              {f === "all" ? "All Communities" : communityTagLabels[f]}
+              {f === "all" ? "All" : communityTagLabels[f]}
             </button>
           ))}
         </div>
 
         <div className="lmap">
-          {/* ---------- Names + preview ---------- */}
-          <div className="lmap__side">
-            <ul className="lmap__list" key={filter}>
-              {visible.map((c, i) => (
-                <li key={c.slug} style={{ animationDelay: `${i * 35}ms` }}>
-                  <a
-                    href={`/${c.slug}`}
-                    className={`lmap__name${c.slug === active?.slug ? " is-active" : ""}`}
-                    onMouseEnter={() => setActiveSlug(c.slug)}
-                    onFocus={() => setActiveSlug(c.slug)}
-                  >
-                    {c.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            {active && (
-              <div className="lmap__preview" id="lmap-preview" aria-live="polite">
-                <div className="lmap__photo">
-                  {visible.map((c) => (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      key={c.slug}
-                      src={c.image}
-                      alt=""
-                      loading="lazy"
-                      className={c.slug === active.slug ? "is-active" : undefined}
-                    />
-                  ))}
-                </div>
-                <div className="lmap__preview-body" key={active.slug}>
-                  <span className="lmap__preview-tags">
-                    {active.tags.map((t) => communityTagLabels[t]).join(" · ")}
-                  </span>
-                  <strong className="lmap__preview-name">{active.name}</strong>
-                  <span className="lmap__preview-line">{active.tagline}</span>
-                  <span className="lmap__preview-links">
-                    <a href={`/${active.slug}`}>Explore the community</a>
-                    <a href="/listings">Homes for sale</a>
-                  </span>
-                </div>
-              </div>
-            )}
-          </div>
-
           {/* ---------- The map ---------- */}
           <figure className="lmap__figure">
             <svg
               className="lmap__svg"
               viewBox={MAP_VIEWBOX}
               role="group"
-              aria-label="Map of Lakewood Ranch communities. Mike's featured communities are highlighted."
+              aria-label={`Map of ${eyebrow}. Mike's communities are highlighted.`}
             >
               <defs>
                 <filter id="lmap-lift" x="-20%" y="-20%" width="140%" height="140%">
-                  <feDropShadow dx="0" dy="18" stdDeviation="18" floodColor="#000" floodOpacity="0.32" />
+                  <feDropShadow dx="0" dy="18" stdDeviation="18" floodColor="#000" floodOpacity="0.3" />
                 </filter>
-                <pattern id="lmap-grid" width="56" height="56" patternUnits="userSpaceOnUse">
-                  <path d="M56 0H0V56" fill="none" className="lmap__gridline" />
-                </pattern>
               </defs>
 
-              <rect x="0" y="0" width="1670" height="2405" fill="url(#lmap-grid)" className="lmap__paper" />
-
               {ordered.ctx.map((r, i) => (
-                <g
-                  key={r.key}
-                  className="lmap__region lmap__region--context"
-                  style={{ "--i": i } as React.CSSProperties}
-                >
+                <g key={r.key} className="lmap__region lmap__region--context" style={{ "--i": i } as React.CSSProperties}>
                   <title>{r.name}</title>
                   <path d={r.d} className="lmap__shape" />
                   <RegionLabel region={r} featured={false} />
@@ -235,18 +179,19 @@ export default function CommunityExplorer({
 
               {ordered.feat.map((r, i) => {
                 const c = bySlug.get(r.slug!)!;
-                const isActive = c.slug === active?.slug;
                 const dim = !matches(c);
                 return (
                   <a
                     key={r.key}
                     href={`/${c.slug}`}
-                    className={`lmap__region lmap__region--featured${isActive ? " is-active" : ""}${dim ? " is-dim" : ""}`}
-                    style={{ "--i": i + 8, transformOrigin: `${r.x}px ${r.y}px` } as React.CSSProperties}
+                    className={`lmap__region lmap__region--featured${hovered === c.slug ? " is-active" : ""}${dim ? " is-dim" : ""}`}
+                    style={{ "--i": i + 8 } as React.CSSProperties}
                     aria-label={`${c.name}: ${c.tagline}`}
                     tabIndex={dim ? -1 : 0}
-                    onMouseEnter={() => !dim && setActiveSlug(c.slug)}
-                    onFocus={() => setActiveSlug(c.slug)}
+                    onMouseEnter={() => !dim && setHovered(c.slug)}
+                    onMouseLeave={() => setHovered(null)}
+                    onFocus={() => setHovered(c.slug)}
+                    onBlur={() => setHovered(null)}
                     onClick={(e) => onRegionClick(e, c.slug)}
                   >
                     <path d={r.d} className="lmap__shape" />
@@ -255,7 +200,6 @@ export default function CommunityExplorer({
                 );
               })}
 
-              {/* Compass */}
               <g className="lmap__compass" transform="translate(1540 2310)" aria-hidden="true">
                 <path d="M0 -58 L16 0 L0 -12 L-16 0 Z" />
                 <text y="34">N</text>
@@ -263,10 +207,33 @@ export default function CommunityExplorer({
             </svg>
             <figcaption className="lmap__legend">
               <span><i className="lmap__key lmap__key--featured" /> Mike&apos;s communities</span>
-              <span><i className="lmap__key" /> Other Lakewood Ranch villages</span>
-              <span className="lmap__note">Map not to scale</span>
+              <span><i className="lmap__key" /> Other villages</span>
             </figcaption>
           </figure>
+
+          {/* ---------- Community cards ---------- */}
+          <ul className="lmap__cards" key={filter}>
+            {visible.map((c, i) => (
+              <li key={c.slug} style={{ animationDelay: `${i * 40}ms` }}>
+                <a
+                  id={`cx-card-${c.slug}`}
+                  href={`/${c.slug}`}
+                  className={`lmap__card${hovered === c.slug ? " is-active" : ""}`}
+                  onMouseEnter={() => setHovered(c.slug)}
+                  onMouseLeave={() => setHovered(null)}
+                  onFocus={() => setHovered(c.slug)}
+                  onBlur={() => setHovered(null)}
+                >
+                  <span className="lmap__card-media">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={c.image} alt="" loading="lazy" />
+                  </span>
+                  <span className="lmap__card-name">{c.name}</span>
+                  <span className="lmap__card-line">{c.tagline}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <p className="cx__foot reveal">

@@ -391,7 +391,6 @@ export const site: SiteContent = {
   hero: {
     preTitle: "Find your dream home in",
     title: "Lakewood Ranch, Florida",
-    lede: "Deep local expertise, data-driven strategy and personal attention to help you move with confidence.",
     video: { mp4: "/video/hero.mp4" },
     image: "/video/hero-poster.jpg",
   },
@@ -655,12 +654,12 @@ export const site: SiteContent = {
   communitiesSection: {
     eyebrow: "Lakewood Ranch Communities",
     title: "Our Areas of Expertise",
-    lede: "From gated golf communities to new lakefront living, these are the neighborhoods I know street by street.",
+    lede: "From gated golf communities to new lakefront living, these are the neighborhoods Mike knows street by street.",
   },
   about: {
     title: "Meet Mike Novak",
     subtitle: "Your Lakewood Ranch Real Estate Expert",
-    image: "/photos/mike-novak-headshot.jpg",
+    image: "/photos/mike-novak-portrait.jpg",
     blocks: [
       {
         text: "With more than 28 years of experience and a family legacy in real estate, Mike Novak brings real passion and knowledge to every client. Clients know him for integrity, clear communication and results.",

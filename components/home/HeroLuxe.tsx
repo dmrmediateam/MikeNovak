@@ -5,9 +5,9 @@ import type { SiteContent } from "@/content/site";
 import type { Community } from "@/content/communities";
 
 /* ==========================================================================
-   Homepage hero: full-height aerial film, editorial headline set low and
-   left, a real search box, the agent card, and a quiet strip of Mike's
-   communities along the bottom edge.
+   Homepage hero: full-height aerial film, one centered headline
+   ("Find your dream home in / Lakewood Ranch, Florida") and a search box.
+   Nothing else competes with it.
 
    Poster first: the still frame is plain server HTML (fast LCP); the video is
    attached after the page has loaded and fades in on its first frame. Visitors
@@ -59,9 +59,6 @@ export default function HeroLuxe({
     window.location.href = `/listings?${params.toString()}`;
   };
 
-  const phone = content.contact?.phone;
-  const [line1, line2] = hero.title.includes(",") ? hero.title.split(/,\s*/) : [hero.title, ""];
-
   return (
     <section className="video-section hx" aria-label="Welcome">
       <div className="hx__media" aria-hidden="true">
@@ -84,77 +81,31 @@ export default function HeroLuxe({
       </div>
       <div className="hx__shade" aria-hidden="true" />
 
-      <div className="hx__inner lp-container">
-        <div className="hx__copy">
-          <p className="hx__eyebrow">{hero.preTitle}</p>
-          <h1 className="hx__title">
-            {line1}
-            {line2 && (
-              <>
-                ,<br />
-                <span>{line2}</span>
-              </>
-            )}
-          </h1>
-          {hero.lede && <p className="hx__lede">{hero.lede}</p>}
+      <div className="hx__inner">
+        <h1 className="hx__title">
+          <span className="hx__title-lead">{hero.preTitle}</span>
+          <span className="hx__title-place">{hero.title}</span>
+        </h1>
 
-          <form className="hx__search" role="search" onSubmit={onSearch}>
-            <label htmlFor="hx-q" className="hx__sr">Search homes</label>
-            <svg className="hx__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <path d="M20 20l-4-4" />
-            </svg>
-            <input
-              id="hx-q"
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={content.searchBar.placeholder}
-              autoComplete="off"
-              list="hx-communities"
-            />
-            <datalist id="hx-communities">
-              {communities.map((c) => (
-                <option key={c.slug} value={c.name} />
-              ))}
-            </datalist>
-            <button type="submit">Search<span className="hx__btn-more"> homes</span></button>
-          </form>
-
-          <div className="hx__links">
-            <a href="/sell">What&apos;s my home worth?</a>
-            <a href="#communities">Explore neighborhoods</a>
-          </div>
-        </div>
-
-        <aside className="hx__agent" aria-label="Your agent">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={content.about.image} alt="" />
-          <div>
-            <strong>{content.brand.name}</strong>
-            <span>{content.brand.tagline}</span>
-            {phone && (
-              <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>Call or text {phone}</a>
-            )}
-          </div>
-        </aside>
-      </div>
-
-      {communities.length > 0 && (
-        <nav className="hx__strip" aria-label="Featured communities">
-          <div className="hx__strip-track">
-            {[0, 1].map((copy) => (
-              <ul key={copy} aria-hidden={copy === 1 ? true : undefined}>
-                {communities.map((c) => (
-                  <li key={c.slug}>
-                    <a href={`/${c.slug}`} tabIndex={copy === 1 ? -1 : undefined}>{c.name}</a>
-                  </li>
-                ))}
-              </ul>
+        <form className="hx__search" role="search" onSubmit={onSearch}>
+          <label htmlFor="hx-q" className="hx__sr">Search homes</label>
+          <input
+            id="hx-q"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={content.searchBar.placeholder}
+            autoComplete="off"
+            list="hx-communities"
+          />
+          <datalist id="hx-communities">
+            {communities.map((c) => (
+              <option key={c.slug} value={c.name} />
             ))}
-          </div>
-        </nav>
-      )}
+          </datalist>
+          <button type="submit">Search</button>
+        </form>
+      </div>
     </section>
   );
 }
