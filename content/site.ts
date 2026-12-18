@@ -152,6 +152,8 @@ export interface SiteContent {
   hero: {
     preTitle: string;
     title: string;
+    /** Supporting line under the headline */
+    lede?: string;
     /** Optional background video; the image is used as poster/fallback */
     video?: {
       webm?: string;
@@ -389,11 +391,12 @@ export const site: SiteContent = {
   hero: {
     preTitle: "Find your dream home in",
     title: "Lakewood Ranch, Florida",
+    lede: "Deep local expertise, data-driven strategy and personal attention to help you move with confidence.",
     video: { mp4: "/video/hero.mp4" },
     image: "/video/hero-poster.jpg",
   },
   searchBar: {
-    placeholder: "Search by address, community or ZIP",
+    placeholder: "Address, community or ZIP",
     ctaLabel: "Let's Talk",
     ctaHref: "/connect",
   },

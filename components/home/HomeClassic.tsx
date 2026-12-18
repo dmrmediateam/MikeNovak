@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import SiteChrome from "@/components/SiteChrome";
 import ListingsGrid from "@/components/ListingsGrid";
 import CommunityExplorer from "@/components/home/CommunityExplorer";
+import HeroLuxe from "@/components/home/HeroLuxe";
 import type { GalleryCard, Listing, SiteContent } from "@/content/site";
 
 /* ==========================================================================
@@ -21,43 +22,8 @@ export default function HomeClassic({
   const featuredListings = liveListings ?? content.featured?.listings ?? [];
   return (
     <SiteChrome content={content} animateIn>
-      {/* ============ HERO (fullscreen video or image) ============ */}
-      <section className="video-section">
-        <div className="video-wrapper">
-          {content.hero.video ? (
-            <video poster={content.hero.image} loop muted autoPlay playsInline>
-              {content.hero.video.webm && <source src={content.hero.video.webm} type="video/webm" />}
-              {content.hero.video.mp4 && <source src={content.hero.video.mp4} type="video/mp4" />}
-            </video>
-          ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={content.hero.image} alt="" />
-          )}
-        </div>
-        <div className="overlay-component"></div>
-        <div className="middle-content-wrapper">
-          <div className="text-section">
-            <h5 className="pre-title">{content.hero.preTitle}</h5>
-            <h1 className="lp-h1">{content.hero.title}</h1>
-          </div>
-        </div>
-      </section>
-
-      {/* ============ STICKY SEARCH BAR ============ */}
-      <section className="search-bar-section" id="search-bar">
-        <div className="search-bar">
-          <div className="search-input-container">
-            <svg className="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
-            <input type="text" placeholder={content.searchBar.placeholder} className="search-input" />
-          </div>
-          <a href={content.searchBar.ctaHref} className="contact-section">
-            <span className="link-label">{content.searchBar.ctaLabel}</span>
-            <span className="icon-style" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 12h15" /><path d="M13 6l6 6-6 6" /></svg>
-            </span>
-          </a>
-        </div>
-      </section>
+      {/* ============ HERO ============ */}
+      <HeroLuxe content={content} communities={content.communities} />
 
       {/* ============ SERVICES GALLERY ============ */}
       <GallerySection cards={content.services} columns={3} />
