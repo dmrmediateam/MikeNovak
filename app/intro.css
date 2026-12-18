@@ -90,7 +90,7 @@ html[data-intro="leaving"] .intro__stage {
   max-height: 26vh;
 }
 .intro__name {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--display-font);
   font-size: clamp(30px, 5vw, 52px);
   letter-spacing: 0.04em;
   line-height: 1.1;

@@ -1,3 +1,25 @@
+// Old /communities/lakewood-ranch/<slug>/ pages -> new /<slug> community pages.
+// Kept in sync with legacySlugs in content/communities.ts.
+const legacyCommunities = {
+  "country-club-east": "country-club-east",
+  "the-country-club": "the-country-club",
+  "the-lake-club": "the-lake-club",
+  "waterside-lakehouse-cove": "lakehouse-cove",
+  "lakehouse-cove": "lakehouse-cove",
+  "wild-blue": "wild-blue",
+  "esplanade-at-azario": "esplanade-at-azario",
+  "azario-at-esplanade": "esplanade-at-azario",
+  "star-farms": "star-farms",
+  "lorraine-lakes": "lorraine-lakes",
+  "mallory-park": "mallory-park",
+  "the-isles": "the-isles",
+};
+const legacyCommunityRedirects = Object.entries(legacyCommunities).map(([from, to]) => ({
+  source: `/communities/lakewood-ranch/${from}`,
+  destination: `/${to}`,
+  permanent: true,
+}));
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -23,6 +45,21 @@ nextConfig.redirects = async () => [
   // One search page. /search was a stub form that only handed off to
   // /listings; old links and printed material still land in the right place.
   { source: "/search", destination: "/listings", permanent: true },
+  // Legacy AgentFire URLs from lakewoodranchlifestyle.com (keep their search equity)
+  ...legacyCommunityRedirects,
+  { source: "/communities", destination: "/#communities", permanent: true },
+  { source: "/communities/lakewood-ranch", destination: "/#communities", permanent: true },
+  { source: "/contact-us", destination: "/connect", permanent: true },
+  { source: "/buy-with-us", destination: "/buy", permanent: true },
+  { source: "/sell-with-us", destination: "/sell", permanent: true },
+  { source: "/home-valuation", destination: "/sell", permanent: true },
+  { source: "/whats-my-home-worth", destination: "/sell", permanent: true },
+  { source: "/vip-home-search", destination: "/listings", permanent: true },
+  { source: "/my-listings", destination: "/listings", permanent: true },
+  { source: "/sold-listings", destination: "/listings", permanent: true },
+  { source: "/perfect-home-finder", destination: "/buy", permanent: true },
+  { source: "/mike-novak", destination: "/#about", permanent: true },
+  { source: "/testimonials", destination: "/#about", permanent: true },
 ];
 
 export default nextConfig;

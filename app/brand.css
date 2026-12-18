@@ -1,0 +1,443 @@
+/* ==========================================================================
+   Mike Novak · Coldwell Banker Realty brand layer (loaded after globals.css)
+   Source: "Mike Novak - Website Style Sheet" v5 (DMR Media, Dec 18 2026)
+   - Coldwell Sans throughout, no other fonts (CB licensed font, CB clients only)
+   - Coldwell Banker Blue leads (site.theme.primary -> --navy), generous white space
+   - Black for headlines and body copy; Celestial Blue and grays used sparingly
+   - Buttons: solid CB Blue, sentence case, ~4px radius; hover Piano Black
+   ========================================================================== */
+
+@font-face { font-family: "Coldwell Sans"; src: url("/fonts/ColdwellSans-Light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Coldwell Sans"; src: url("/fonts/ColdwellSans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Coldwell Sans"; src: url("/fonts/ColdwellSans-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Coldwell Sans"; src: url("/fonts/ColdwellSans-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Coldwell Sans"; src: url("/fonts/ColdwellSans-Semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Coldwell Sans"; src: url("/fonts/ColdwellSans-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  --display-font: "Coldwell Sans", "Helvetica Neue", Arial, sans-serif;
+  --heading-font: "Coldwell Sans", "Helvetica Neue", Arial, sans-serif;
+  --body-font: "Coldwell Sans", "Helvetica Neue", Arial, sans-serif;
+  /* Brand tokens from the style sheet (the theme supplies --navy / --taupe / --cream) */
+  --ink: #000000;          /* Flat Black: headlines, body */
+  --piano: #2D2926;        /* Piano Black: button hover, dark accents */
+  --celestial: #418FDE;    /* Celestial Blue: icons, highlights */
+  --cool-gray: #63666A;    /* secondary text */
+  --pewter: #B7B9BA;       /* lines, borders */
+  --cement: #E6DDD1;       /* warm accent */
+  --navy-05: color-mix(in srgb, var(--navy) 5%, white);
+  --navy-10: color-mix(in srgb, var(--navy) 10%, white);
+  /* Mike prefers boxy, sharp corners sitewide (Dec 18 2026) */
+  --radius: 0;
+}
+
+body { color: var(--ink); font-size: 17px; line-height: 1.6; }
+
+/* ---------- Type scale (H1 48/1.1 · H2 36/1.15 · H3 26/1.2 · H4 19/1.3) ---------- */
+.lp-h1 {
+  font-weight: 700;
+  font-size: clamp(38px, 4.4vw, 60px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+.lp-h2 {
+  font-weight: 700;
+  font-size: clamp(28px, 2.6vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+.pre-title { font-weight: 500; letter-spacing: 0.22em; }
+
+/* ---------- Buttons ---------- */
+.lp-btn,
+.btn {
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  border-radius: var(--radius);
+  padding: 15px 28px;
+}
+.lp-btn--outline { border-width: 1.5px; }
+.lp-btn--outline:hover { background: var(--navy); border-color: var(--navy); }
+.btn--primary-light:hover { background: var(--piano); }
+
+.cb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 13px 26px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--navy);
+  background: var(--navy);
+  color: #fff;
+  font-family: var(--body-font);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.2;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.cb-btn:hover { background: var(--piano); border-color: var(--piano); }
+.cb-btn--secondary { background: transparent; color: var(--navy); }
+.cb-btn--secondary:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+.cb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--navy);
+}
+.cb-link svg { width: 16px; height: 16px; transition: transform 0.25s ease; }
+.cb-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.cb-link:hover svg { transform: translateX(3px); }
+
+/* ---------- Stats band: CB blue numbers ---------- */
+.stats-band__value { font-weight: 700; color: var(--navy); }
+.stats-band__label { color: var(--cool-gray); }
+
+/* ==========================================================================
+   Community Explorer (components/home/CommunityExplorer.tsx)
+   ========================================================================== */
+
+.cx { padding: clamp(64px, 8vw, 120px) 0; background: #fff; scroll-margin-top: 80px; }
+
+.cx__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 48px;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+.cx__intro { max-width: 620px; }
+.cx__eyebrow {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--celestial);
+}
+.cx__title {
+  font-family: var(--display-font);
+  font-weight: 700;
+  font-size: clamp(32px, 3.4vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.cx__lede { margin-top: 16px; font-size: 17px; line-height: 1.6; color: var(--cool-gray); }
+
+.cx__filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.cx__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--pewter);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+  font: 500 15px/1 var(--body-font);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.cx__chip:hover { border-color: var(--navy); }
+.cx__chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.cx__chip-count {
+  min-width: 22px;
+  padding: 3px 6px;
+  border-radius: var(--radius);
+  background: var(--navy-10);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+.cx__chip[aria-pressed="true"] .cx__chip-count { background: rgba(255, 255, 255, 0.18); color: #fff; }
+.cx__chip:focus-visible,
+.cx__item:focus-visible,
+.cx__rcard:focus-visible { outline: 2px solid var(--celestial); outline-offset: 2px; }
+
+/* ---------- Desktop: list + sticky stage ---------- */
+.cx__body {
+  display: grid;
+  grid-template-columns: minmax(300px, 5fr) 7fr;
+  gap: clamp(32px, 4vw, 72px);
+  align-items: start;
+}
+
+.cx__list { list-style: none; border-top: 1px solid var(--pewter); }
+.cx__row { border-bottom: 1px solid var(--pewter); animation: cx-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes cx-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.cx__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr 24px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 18px 12px 18px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--ink);
+  font-family: var(--body-font);
+  cursor: pointer;
+}
+.cx__item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  background: var(--navy);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.cx__item.is-active::before { transform: scaleX(1); }
+.cx__num {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--pewter);
+  transition: color 0.3s ease;
+}
+.cx__item-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cx__name {
+  font-size: clamp(19px, 1.6vw, 24px);
+  font-weight: 700;
+  line-height: 1.2;
+  transition: color 0.3s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.cx__tagline {
+  font-size: 15px;
+  color: var(--cool-gray);
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
+}
+.cx__item-arrow { color: var(--navy); opacity: 0; transform: translateX(-8px); transition: opacity 0.3s ease, transform 0.3s ease; }
+.cx__item-arrow svg { width: 20px; height: 20px; }
+.cx__item:hover .cx__name { color: var(--navy); }
+.cx__item.is-active .cx__num { color: var(--celestial); }
+.cx__item.is-active .cx__name { color: var(--navy); transform: translateX(4px); }
+.cx__item.is-active .cx__tagline { max-height: 48px; opacity: 1; }
+.cx__item.is-active .cx__item-arrow { opacity: 1; transform: none; }
+
+.cx__stage { position: sticky; top: 96px; }
+.cx__frame {
+  position: relative;
+  height: clamp(320px, 50vh, 540px);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--navy-05);
+}
+.cx__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.7s ease, transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.cx__img.is-active { opacity: 1; transform: scale(1); }
+.cx__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, color-mix(in srgb, var(--navy) 35%, transparent) 100%);
+  pointer-events: none;
+}
+.cx__counter {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.cx__counter span { color: var(--cool-gray); font-weight: 500; }
+
+.cx__card {
+  position: relative;
+  margin: -72px 28px 0;
+  padding: 28px 32px 24px;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--navy) 28%, transparent), 0 2px 8px rgba(0, 0, 0, 0.04);
+  animation: cx-card 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes cx-card { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.cx__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.cx__tag {
+  padding: 5px 10px;
+  border-radius: var(--radius);
+  background: var(--navy-05);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.cx__card-title { font-size: clamp(22px, 2vw, 26px); font-weight: 700; line-height: 1.2; color: var(--ink); }
+.cx__summary { margin-top: 10px; font-size: 16px; line-height: 1.6; color: #2b2b2b; }
+.cx__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--navy-10);
+  list-style: none;
+}
+.cx__facts li { position: relative; padding-left: 16px; font-size: 14px; font-weight: 500; color: var(--cool-gray); }
+.cx__facts li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: var(--radius);
+  background: var(--celestial);
+}
+.cx__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 20px; }
+
+/* ---------- Phones: swipe rail ---------- */
+.cx__rail { display: none; }
+
+.cx__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-top: clamp(40px, 5vw, 72px);
+  padding: 24px 28px;
+  border-radius: var(--radius);
+  background: var(--navy-05);
+}
+.cx__foot p { max-width: 640px; font-size: 17px; color: var(--ink); }
+
+@media (max-width: 960px) {
+  .cx__body { display: none; }
+  .cx__rail {
+    display: flex;
+    gap: 14px;
+    margin: 0 -25px;
+    padding: 4px 25px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 25px;
+    scrollbar-width: none;
+  }
+  .cx__rail::-webkit-scrollbar { display: none; }
+  .cx__rcard {
+    flex: 0 0 min(82%, 340px);
+    display: flex;
+    flex-direction: column;
+    scroll-snap-align: start;
+    border: 1px solid var(--navy-10);
+    border-radius: var(--radius);
+    background: #fff;
+    overflow: hidden;
+    animation: cx-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .cx__rmedia { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--navy-05); }
+  .cx__rmedia img { width: 100%; height: 100%; object-fit: cover; }
+  .cx__rbody { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 10px; }
+  .cx__rbody .cx__tags { margin-bottom: 6px; }
+  .cx__rname { font-size: 21px; font-weight: 700; line-height: 1.2; color: var(--ink); }
+  .cx__rtag { font-size: 15px; color: var(--cool-gray); }
+  .cx__filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -25px; padding: 0 25px; scrollbar-width: none; }
+  .cx__filters::-webkit-scrollbar { display: none; }
+  .cx__chip { flex: none; }
+  .cx__foot { padding: 20px; }
+  .cx__foot .cb-btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx__row, .cx__card, .cx__rcard { animation: none; }
+  .cx__img, .cx__item::before, .cx__name, .cx__tagline { transition: none; }
+}
+
+/* ==========================================================================
+   Header / hero refinements
+   ========================================================================== */
+
+/* Seal always reads larger than Mike's name (Global Luxury rule): the wordmark
+   is wide, so it is capped well below the seal's height */
+.header__logo .brand-lockup--co .brand-lockup__brokerage { height: 60px; }
+.header__logo .brand-lockup--co .brand-lockup__agent { height: 19px; }
+.footer__logo .brand-lockup--co .brand-lockup__brokerage { height: 104px; }
+.footer__logo .brand-lockup--co .brand-lockup__agent { height: 34px; }
+@media (max-width: 900px) {
+  .header__logo .brand-lockup--co .brand-lockup__brokerage { height: 46px; }
+  .header__logo .brand-lockup--co .brand-lockup__agent { height: 17px; }
+}
+
+/* No flat gray wash over the aerials: a light top scrim for the nav and a
+   CB-blue fade low in the frame for the headline */
+.overlay-component {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0) 22%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, color-mix(in srgb, var(--navy) 55%, transparent) 100%);
+}
+.video-section .lp-h1 { text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25); }
+
+/* Footer lockup: seal first and larger, name beside it (SiteChrome renders
+   name then seal in a column with the seal at 100% width) */
+.footer__logo { flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 20px; }
+.footer__logo > img:not(.footer__brokerage) { height: 26px; max-width: 220px; }
+.footer__logo .footer__brokerage { width: auto; height: 84px; }
+@media (max-width: 900px) {
+  .footer__logo .footer__brokerage { height: 68px; }
+  .footer__logo > img:not(.footer__brokerage) { height: 21px; }
+}
+
+/* ==========================================================================
+   Sharp corners sitewide (client preference). Prefixed with html so these win
+   over landing.css whatever the stylesheet order. True circles (headshot,
+   seal, social icons) stay round: they have no corners to sharpen.
+   ========================================================================== */
+html .connect-btn,
+html .searchbar,
+html .searchbar__popover,
+html .searchbar__submit,
+html .fieldmenu__list,
+html .fieldmenu__list button,
+html .range-slider__fill,
+html .lp-header__phone,
+html .lp-card,
+html .lp-input,
+html .lp-auto__menu,
+html .lp-tile,
+html .lp-cta__btn,
+html .bq-card,
+html .bq-price,
+html .bq-input,
+html .bq-btn,
+html .cb-btn,
+html .lp-btn,
+html .btn,
+html input,
+html select,
+html textarea,
+html button:not(.cx__item) { border-radius: 0; }

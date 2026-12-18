@@ -4,12 +4,13 @@ import IntroSplash, { introEnabled, introLogo, introScript } from "@/components/
 import { site } from "@/content/site";
 import "./globals.css";
 import "./intro.css";
+import "./brand.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.meta.siteUrl ?? "https://example.com"),
   title: site.meta.title,
   description: site.meta.description,
-  icons: { icon: "data:," },
+  icons: { icon: "/brand/cb-global-luxury-seal.svg" },
 };
 
 /** Convert "#RRGGBB" to "r, g, b" for rgba() variants */
@@ -39,21 +40,9 @@ export default function RootLayout({
             It sets data-intro on <html>, hence suppressHydrationWarning above. */}
         {intro && <script dangerouslySetInnerHTML={{ __html: introScript(site) }} />}
         {intro && introLogo(site) && <link rel="preload" as="image" href={introLogo(site)} />}
-        {/* Jost ≈ Futura, Montserrat ≈ Avenir LT Std (the original loads these same fallbacks) */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css?family=Jost:300,400,500,600,700&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
-          rel="stylesheet"
-        />
+        {/* Coldwell Sans only (brand rule): preload the two weights above the fold */}
+        <link rel="preload" href="/fonts/ColdwellSans-Bold.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/ColdwellSans-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>
         {intro && <IntroSplash content={site} />}

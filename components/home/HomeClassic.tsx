@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import SiteChrome from "@/components/SiteChrome";
 import ListingsGrid from "@/components/ListingsGrid";
+import CommunityExplorer from "@/components/home/CommunityExplorer";
 import type { GalleryCard, Listing, SiteContent } from "@/content/site";
 
 /* ==========================================================================
@@ -107,11 +108,20 @@ export default function HomeClassic({
         </section>
       )}
 
-      {/* ============ AREAS GALLERY (overlay cards, hover reveal) ============ */}
-      <GallerySection cards={content.areas} columns={2} variant="overlay" />
+      {/* ============ AREAS: Community Explorer when configured, else overlay cards ============ */}
+      {content.communities?.length ? (
+        <CommunityExplorer
+          communities={content.communities}
+          eyebrow={content.communitiesSection?.eyebrow}
+          title={content.communitiesSection?.title}
+          lede={content.communitiesSection?.lede}
+        />
+      ) : (
+        <GallerySection cards={content.areas} columns={2} variant="overlay" />
+      )}
 
       {/* ============ ABOUT — circular portrait, text flows around it ============ */}
-      <section className="solid-section">
+      <section className="solid-section" id="about">
         <div className="about-flow lp-vertical-paddings">
           <div className="lp-container">
             <div className="about-flow__body reveal">
