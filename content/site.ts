@@ -288,6 +288,10 @@ export interface SiteContent {
   services: GalleryCard[];
   intro: {
     title: string;
+    /** Small caps line above the title */
+    eyebrow?: string;
+    /** Photograph beside the intro band */
+    image?: string;
     paragraphs: string[];
     ctaLabel: string;
     ctaHref: string;
@@ -628,7 +632,9 @@ export const site: SiteContent = {
     },
   ],
   intro: {
+    eyebrow: "Life in Lakewood Ranch",
     title: "More Than Beautiful Homes, a Way of Living",
+    image: "/photos/lakeside-pavilion.jpg",
     paragraphs: [
       "Lakewood Ranch is one of Florida's most desirable places to call home: award-winning golf, top-rated schools, farmers markets, local restaurants and year-round sunshine, all a short drive from the Gulf beaches.",
       "As a Lakewood Ranch resident and Realtor® with Coldwell Banker Realty, I help buyers and sellers move with confidence, combining deep local knowledge, data-driven strategy and personal attention at every step.",

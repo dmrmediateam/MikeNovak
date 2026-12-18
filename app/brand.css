@@ -372,3 +372,150 @@ html input,
 html select,
 html textarea,
 html button:not(.cx__item) { border-radius: 0; }
+
+/* ==========================================================================
+   Header: solid Coldwell Banker Blue in every state, white type and logos
+   ========================================================================== */
+html .navbar,
+html .navbar.scrolled {
+  background-color: var(--navy);
+  color: #fff;
+}
+html .navbar.scrolled { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 30px -12px rgba(0, 0, 0, 0.45); }
+html .navbar .logo-img--light,
+html .navbar.scrolled .logo-img--light { display: block; }
+html .navbar .logo-img--dark,
+html .navbar.scrolled .logo-img--dark { display: none; }
+html .navbar.scrolled .logo-brokerage--light { display: block !important; }
+html .navbar.scrolled .logo-brokerage--dark { display: none !important; }
+html .navbar .brand-lockup__rule { opacity: 0.35; }
+/* the hero sits under a solid bar now, so drop the top scrim */
+.overlay-component {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 35%, color-mix(in srgb, var(--navy) 55%, transparent) 100%);
+}
+
+/* ==========================================================================
+   Piano Black accents
+   ========================================================================== */
+
+/* "Life in Lakewood Ranch" editorial band (HomeClassic) */
+.living {
+  background: var(--piano);
+  color: #fff;
+  padding: clamp(80px, 10vw, 150px) 0 clamp(56px, 6vw, 88px);
+}
+.living__grid {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: clamp(40px, 7vw, 120px);
+  align-items: center;
+}
+.living__media { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; }
+.living__media img { width: 100%; height: 100%; object-fit: cover; }
+.living__eyebrow {
+  display: block;
+  margin-bottom: 22px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--cement);
+}
+.living__title {
+  font-family: var(--display-font);
+  font-size: clamp(34px, 3.8vw, 56px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.living__copy { margin-top: 30px; max-width: 540px; }
+.living__copy p { font-size: 17px; line-height: 1.75; color: rgba(255, 255, 255, 0.74); }
+.living__copy p + p { margin-top: 16px; }
+.living__link {
+  display: inline-block;
+  margin-top: 34px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--cement);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #fff;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+.living__link:hover { color: var(--cement); }
+.living__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: clamp(64px, 8vw, 110px);
+}
+.living__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 36px 24px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+.living__stat + .living__stat { padding-left: clamp(20px, 3vw, 44px); border-left: 1px solid rgba(255, 255, 255, 0.16); }
+.living__stat-value {
+  font-family: var(--display-font);
+  font-size: clamp(40px, 4.4vw, 64px);
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+}
+.living__stat-label {
+  max-width: 260px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1.7;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+@media (max-width: 900px) {
+  .living__grid { grid-template-columns: 1fr; }
+  .living__media { aspect-ratio: 4 / 3; }
+  .living__stats { grid-template-columns: 1fr; }
+  .living__stat { padding: 24px 0; }
+  .living__stat + .living__stat { padding-left: 0; border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.16); }
+}
+
+/* Footer on Piano Black */
+html footer { background: var(--piano); color: rgba(255, 255, 255, 0.72); }
+html .footer__nav a { color: rgba(255, 255, 255, 0.82); }
+html .footer__nav a:hover { color: #fff; }
+html .footer__contact { color: rgba(255, 255, 255, 0.72); }
+html .footer__contact > a { color: #fff; }
+html .footer__address { color: rgba(255, 255, 255, 0.6); }
+html .socials svg { color: #fff; }
+html .footer__logo > img:not(.footer__brokerage) { filter: brightness(0) invert(1); }
+html .footer__bottom,
+html .footer__legal,
+html .footer__legal-panel { border-color: rgba(255, 255, 255, 0.12); }
+html .footer__bottom { color: rgba(255, 255, 255, 0.55); }
+html .footer__credit { color: rgba(255, 255, 255, 0.4); }
+html .footer__credit a:hover { color: #fff; }
+html .footer__legal-links a { color: rgba(255, 255, 255, 0.6); }
+html .footer__legal-links a:hover,
+html .footer__legal-panel summary:hover { color: #fff; }
+html .footer__legal-panel summary { color: rgba(255, 255, 255, 0.55); }
+html .footer__legal-panel p { color: rgba(255, 255, 255, 0.5); }
+html .footer__legal-panel a { color: rgba(255, 255, 255, 0.75); }
+html .footer__eho img { filter: brightness(0) invert(1); opacity: 0.6; }
+
+/* Floating contact button + small dark details */
+html .connect-btn { background: var(--piano); }
+html .connect-btn:hover { background: var(--navy); }
+html .search-bar .contact-section { background: var(--piano); color: #fff; padding: 0 32px; border-left: 0; transition: background-color 0.25s ease; }
+html .search-bar .contact-section:hover { background: var(--navy); }
+html .lp-btn--outline { color: var(--piano); border-color: var(--piano); }
+html .lp-btn--outline:hover { background: var(--piano); border-color: var(--piano); color: #fff; }
+.cx__tab[aria-pressed="true"] { color: var(--piano); }
+.cx__tab::after { background: var(--piano); }
+.cx__name:hover,
+.cx__name.is-active { color: var(--piano); }
+.cx__foot a { color: var(--piano); border-color: var(--piano); }
+html .search-bar { padding-right: 0; }
+html .connect-btn { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22), 0 10px 30px rgba(0, 0, 0, 0.25); }

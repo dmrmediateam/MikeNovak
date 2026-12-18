@@ -62,36 +62,39 @@ export default function HomeClassic({
       {/* ============ SERVICES GALLERY ============ */}
       <GallerySection cards={content.services} columns={3} />
 
-      {/* ============ INTRO TEXT ============ */}
-      <section className="solid-section">
-        <div className="boxed-text lp-vertical-paddings">
-          <div className="lp-container">
-            <h2 className="lp-h2 reveal">{content.intro.title}</h2>
-            <div className="boxed-text__description reveal" data-delay="100">
+      {/* ============ LIVING: Piano Black editorial band (intro + proof stats) ============ */}
+      <section className="living" aria-labelledby="living-title">
+        <div className="living__grid lp-container">
+          {content.intro.image && (
+            <figure className="living__media reveal">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={content.intro.image} alt="" loading="lazy" />
+            </figure>
+          )}
+          <div className="living__text">
+            {content.intro.eyebrow && <span className="living__eyebrow reveal">{content.intro.eyebrow}</span>}
+            <h2 className="living__title reveal" id="living-title">{content.intro.title}</h2>
+            <div className="living__copy reveal" data-delay="100">
               {content.intro.paragraphs.map((text, i) => (
                 <p key={i}>{text}</p>
               ))}
             </div>
-            <div className="boxed-text__btn reveal" data-delay="200">
-              <a href={content.intro.ctaHref} className="lp-btn lp-btn--outline">{content.intro.ctaLabel}</a>
-            </div>
+            <a href={content.intro.ctaHref} className="living__link reveal" data-delay="200">
+              {content.intro.ctaLabel}
+            </a>
           </div>
         </div>
-      </section>
-
-      {/* ============ STATS BAND ============ */}
-      {content.stats && (
-        <section className="solid-section">
-          <div className="stats-band lp-container reveal">
+        {content.stats && (
+          <div className="living__stats lp-container reveal">
             {content.stats.map((stat) => (
-              <div className="stats-band__item" key={stat.label}>
-                <span className="stats-band__value">{stat.value}</span>
-                <span className="stats-band__label">{stat.label}</span>
+              <div className="living__stat" key={stat.label}>
+                <span className="living__stat-value">{stat.value}</span>
+                <span className="living__stat-label">{stat.label}</span>
               </div>
             ))}
           </div>
-        </section>
-      )}
+        )}
+      </section>
 
       {/* ============ FEATURED PROPERTIES (client's own listings) ============ */}
       {content.featured && featuredListings.length > 0 && (
