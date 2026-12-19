@@ -128,7 +128,14 @@ export interface SiteContent {
    * `logo` overrides the image; `tagline` adds a small caps line beneath.
    * Turn it off with `splash: { enabled: false }`.
    */
-  splash?: { enabled?: boolean; theme?: "light" | "dark"; logo?: string; tagline?: string };
+  splash?: {
+    enabled?: boolean;
+    theme?: "light" | "dark";
+    logo?: string;
+    tagline?: string;
+    /** Show the agent wordmark beside `logo` (brokerage seal + name lockup) */
+    lockup?: boolean;
+  };
   meta: {
     title: string;
     description: string;
@@ -381,7 +388,7 @@ export const site: SiteContent = {
       alt: "Coldwell Banker Global Luxury",
     },
   },
-  splash: { theme: "light", logo: "/brand/cb-global-luxury-seal.svg", tagline: "Lakewood Ranch, Florida" },
+  splash: { theme: "light", logo: "/brand/cb-global-luxury-seal.svg", lockup: true, tagline: "Lakewood Ranch, Florida" },
   meta: {
     siteUrl: "https://lakewoodranchlifestyle.com",
     title: "Lakewood Ranch Homes for Sale | Mike Novak, Realtor®",

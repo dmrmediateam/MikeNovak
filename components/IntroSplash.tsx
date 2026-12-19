@@ -21,7 +21,7 @@ import type { SiteContent } from "@/content/site";
    ========================================================================== */
 
 const HOLD_MS = 2400; // fade starts; + FADE_MS = 3s total
-const FADE_MS = 600;
+const FADE_MS = 950; // panel lift; matches .intro transition in app/brand.css
 
 export function introEnabled(content: SiteContent): boolean {
   return content.splash?.enabled !== false;
@@ -52,15 +52,24 @@ addEventListener("keydown",leave,{once:true});
 export default function IntroSplash({ content }: { content: SiteContent }) {
   const logo = introLogo(content);
   const tagline = content.splash?.tagline;
+  const dark = content.splash?.theme === "dark";
+  const wordmark = content.splash?.lockup ? (dark ? content.brand.logo?.light : content.brand.logo?.dark) : undefined;
   return (
-    <div className={`intro intro--${content.splash?.theme ?? "light"}`} aria-hidden="true">
+    <div className={`intro intro--${content.splash?.theme ?? "light"}${wordmark ? " intro--lockup" : ""}`} aria-hidden="true">
       <div className="intro__stage">
         <span className="intro__mark">
           {logo ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={logo} alt="" decoding="sync" />
+            <img src={logo} alt="" decoding="sync" className="intro__logo" />
           ) : (
             <span className="intro__name">{content.brand.name}</span>
+          )}
+          {wordmark && (
+            <>
+              <span className="intro__divider" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={wordmark} alt="" decoding="sync" className="intro__wordmark" />
+            </>
           )}
         </span>
         <span className="intro__line">
@@ -68,7 +77,7 @@ export default function IntroSplash({ content }: { content: SiteContent }) {
           <span className="intro__dot" />
           <span className="intro__rule intro__rule--r" />
         </span>
-        {tagline &&<span className="intro__tagline">{tagline}</span>}
+        {tagline && <span className="intro__tagline">{tagline}</span>}
       </div>
     </div>
   );

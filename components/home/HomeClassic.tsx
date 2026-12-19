@@ -28,44 +28,6 @@ export default function HomeClassic({
       {/* ============ SERVICES GALLERY ============ */}
       <GallerySection cards={content.services} columns={3} />
 
-      {/* ============ MEET MIKE: Piano Black band (portrait, bio, proof stats) ============ */}
-      <section className="living" id="about" aria-labelledby="about-title">
-        <div className="living__grid lp-container">
-          <figure className="living__media reveal">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={content.about.image} alt={content.brand.name} loading="lazy" />
-          </figure>
-          <div className="living__text">
-            <h2 className="living__title reveal" id="about-title">{content.about.title}</h2>
-            <p className="living__sub reveal">{content.about.subtitle}</p>
-            <div className="living__copy reveal" data-delay="100">
-              {content.about.blocks.map((block, i) =>
-                block.heading ? (
-                  <p key={i}>
-                    <strong>{block.heading}.</strong> {block.text}
-                  </p>
-                ) : (
-                  <p key={i} className="living__lead">{block.text}</p>
-                ),
-              )}
-            </div>
-            <a href={content.cta.buttonHref} className="living__link reveal" data-delay="200">
-              {content.cta.buttonLabel}
-            </a>
-          </div>
-        </div>
-        {content.stats && (
-          <div className="living__stats lp-container reveal">
-            {content.stats.map((stat) => (
-              <div className="living__stat" key={stat.label}>
-                <span className="living__stat-value">{stat.value}</span>
-                <span className="living__stat-label">{stat.label}</span>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
-
       {/* ============ FEATURED PROPERTIES (client's own listings) ============ */}
       {content.featured && featuredListings.length > 0 && (
         <section className="solid-section">
@@ -107,6 +69,53 @@ export default function HomeClassic({
             <div className="description reveal" data-delay="100">{content.cta.description}</div>
             <div className="btn-container reveal" data-delay="200">
               <a href={content.cta.buttonHref} className="btn btn--primary-light">{content.cta.buttonLabel}</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ MEET MIKE: Piano Black band, flows into the footer ============ */}
+      <section className="living" id="about" aria-labelledby="about-title">
+        <div className="living__grid lp-container">
+          <figure className="living__media reveal">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={content.about.image} alt={content.brand.name} loading="lazy" />
+          </figure>
+          <div className="living__text">
+            <p className="living__sub reveal">{content.about.subtitle}</p>
+            <h2 className="living__title reveal" id="about-title">{content.about.title}</h2>
+            {content.about.blocks
+              .filter((b) => !b.heading)
+              .map((block, i) => (
+                <p key={i} className="living__lead reveal" data-delay="100">{block.text}</p>
+              ))}
+            <ul className="living__points reveal" data-delay="150">
+              {content.about.blocks
+                .filter((b) => b.heading)
+                .map((block) => (
+                  <li key={block.heading}>
+                    <h3>{block.heading}</h3>
+                    <p>{block.text}</p>
+                  </li>
+                ))}
+            </ul>
+            {content.stats && (
+              <dl className="living__stats reveal" data-delay="200">
+                {content.stats.map((stat) => (
+                  <div className="living__stat" key={stat.label}>
+                    <dt className="living__stat-value">{stat.value}</dt>
+                    <dd className="living__stat-label">{stat.label}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <div className="living__actions reveal" data-delay="250">
+              <a href={content.cta.buttonHref} className="living__btn">{content.cta.buttonLabel}</a>
+              {content.contact?.phone && (
+                <a href={`tel:${content.contact.phone.replace(/[^0-9+]/g, "")}`} className="living__phone">
+                  {content.contact.phone}
+                </a>
+              )}
             </div>
           </div>
         </div>
