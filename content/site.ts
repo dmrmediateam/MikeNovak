@@ -619,25 +619,31 @@ export const site: SiteContent = {
   ],
   services: [
     {
-      preTitle: "Relocation and Local Buyers",
+      preTitle: "Relocation and local buyers",
       title: "Buy with Mike",
-      cta: "Learn More",
+      description:
+        "Moving to Lakewood Ranch or across town, Mike narrows the villages to the few that fit, then guides every showing, offer and closing step.",
+      cta: "Start your search",
       href: "/buy",
-      image: "/photos/home-dusk.jpg",
+      image: "/photos/lake-dock.jpg",
     },
     {
-      preTitle: "Free Home Valuation",
+      preTitle: "Free home valuation",
       title: "Sell with Mike",
-      cta: "What's My Home Worth?",
+      description:
+        "Start with a free valuation built on recent Lakewood Ranch sales, then a marketing plan that puts your home in front of the right buyers.",
+      cta: "What's my home worth?",
       href: "/sell",
       image: "/photos/home-exterior.jpg",
     },
     {
       preTitle: "Updated from the MLS",
       title: "Search Homes",
-      cta: "View Properties",
+      description:
+        "Browse homes for sale across Lakewood Ranch and filter by community, price, beds and more.",
+      cta: "View properties",
       href: "/listings",
-      image: "/photos/resort-pool.jpg",
+      image: "/photos/clubhouse-aerial.jpg",
     },
   ],
   intro: {

@@ -73,7 +73,7 @@ export default function HomeClassic({
       </section>
 
       {/* ============ SERVICES GALLERY ============ */}
-      <GallerySection cards={content.services} columns={3} />
+      <ServicePanels cards={content.services} />
 
       {/* ============ FEATURED PROPERTIES (client's own listings) ============ */}
       {content.featured && featuredListings.length > 0 && (
@@ -122,6 +122,47 @@ export default function HomeClassic({
       </section>
 
     </SiteChrome>
+  );
+}
+
+/* Buy / Sell / Search: three tall photo panels; the hovered one widens and
+   reveals its line of copy (always shown on touch / narrow screens). */
+function ServicePanels({ cards }: { cards: GalleryCard[] }) {
+  return (
+    <section className="solid-section sp" aria-labelledby="sp-title">
+      <div className="lp-container">
+        <div className="sp__head reveal">
+          <h2 className="sp__title" id="sp-title">How can Mike help?</h2>
+          <p className="sp__lede">Buying, selling or just browsing, start here.</p>
+        </div>
+        <div className="sp__row reveal" data-delay="100">
+          {cards.map((card) => (
+            <a className="sp__panel" href={card.href} key={card.title}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="sp__img" src={card.image} alt="" loading="lazy" />
+              <span className="sp__shade" aria-hidden="true" />
+              <span className="sp__body">
+                {card.preTitle && <span className="sp__pre">{card.preTitle}</span>}
+                <span className="sp__name">{card.title}</span>
+                {card.description && (
+                  <span className="sp__desc">
+                    <span>{card.description}</span>
+                  </span>
+                )}
+                {card.cta && (
+                  <span className="sp__cta">
+                    {card.cta}
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                      <path d="M4 12h15M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
+                )}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
