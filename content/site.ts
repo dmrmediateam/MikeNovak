@@ -614,7 +614,7 @@ export const site: SiteContent = {
   },
   stats: [
     { value: "28+", label: "Years in Real Estate" },
-    { value: "1,164", label: "Homes Sold by the Joe Murphy Team (15 yrs)" },
+    { value: "1,164", label: "Homes Sold" },
     { value: "99", label: "Five-Star Reviews" },
   ],
   services: [
