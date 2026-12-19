@@ -412,12 +412,11 @@ html .navbar .brand-lockup__rule { opacity: 0.35; }
    Piano Black accents
    ========================================================================== */
 
-/* "Meet Mike Novak" band (HomeClassic): last section, flows into the footer */
+/* "Meet Mike Novak" band (HomeClassic): first section under the hero */
 .living {
   background: var(--piano);
   color: #fff;
-  padding: clamp(88px, 10vw, 150px) 0 clamp(72px, 8vw, 120px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: clamp(88px, 10vw, 150px) 0;
 }
 .living__grid {
   display: grid;
@@ -739,12 +738,12 @@ html[data-intro="leaving"] .intro--lockup .intro__stage {
 @keyframes mnSplashTag { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* ==========================================================================
-   Side menu: Piano Black panel, seal + name lockup, staggered type
+   Side menu: CB navy panel (matches the header), seal + name lockup, staggered type
    ========================================================================== */
 html .sidemenu {
   width: min(500px, 100vw);
   padding: 34px clamp(32px, 5vw, 64px) 40px;
-  background: var(--piano);
+  background: var(--navy);
   color: #fff;
   transition: transform 0.75s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s linear 0.75s;
   visibility: hidden;
