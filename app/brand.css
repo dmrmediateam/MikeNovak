@@ -224,7 +224,10 @@ body { color: var(--ink); font-size: 17px; line-height: 1.6; }
   transition: fill 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.35s ease;
 }
 .lmap__region--context .lmap__shape { fill: var(--map-context); }
-.lmap__region--context:hover .lmap__shape { fill: var(--map-context-hover); }
+.lmap__region--context { cursor: pointer; outline: none; }
+.lmap__region--context:hover .lmap__shape,
+.lmap__region--context:focus-visible .lmap__shape { fill: var(--map-context-hover); }
+.lmap__region--context:focus-visible .lmap__label--tiny { opacity: 1; }
 .lmap__region--featured { cursor: pointer; outline: none; }
 .lmap__region--featured .lmap__shape { fill: var(--navy); }
 .lmap__region--featured:hover .lmap__shape,

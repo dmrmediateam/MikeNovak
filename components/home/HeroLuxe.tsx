@@ -17,9 +17,12 @@ import type { Community } from "@/content/communities";
 export default function HeroLuxe({
   content,
   communities = [],
+  moreCommunities = [],
 }: {
   content: SiteContent;
   communities?: Community[];
+  /** Every other Lakewood Ranch community on the map, searched by subdivision */
+  moreCommunities?: string[];
 }) {
   const { hero } = content;
   const [showVideo, setShowVideo] = useState(false);
@@ -54,11 +57,12 @@ export default function HeroLuxe({
       window.location.href = "/listings";
       return;
     }
-    const community = communities.find((c) => c.name.toLowerCase() === q.toLowerCase())
-      ?? communities.find((c) => c.name.toLowerCase().includes(q.toLowerCase()));
+    const names = [...communities.map((c) => c.name), ...moreCommunities];
+    const lower = q.toLowerCase();
+    const community = names.find((n) => n.toLowerCase() === lower) ?? names.find((n) => n.toLowerCase().includes(lower));
     const params = new URLSearchParams();
     if (/^\d{5}$/.test(q)) params.set("postalCode", q);
-    else if (community) params.set("subdivision", community.name.replace(/ at Waterside$/, ""));
+    else if (community) params.set("subdivision", community.replace(/ at Waterside$/, ""));
     else params.set("address", q);
     window.location.href = `/listings?${params.toString()}`;
   };
@@ -70,7 +74,14 @@ export default function HeroLuxe({
     const matches = communities
       .filter((c) => !q || c.name.toLowerCase().includes(q) || c.tagline.toLowerCase().includes(q))
       .map<Option>((c) => ({ key: c.slug, label: c.name, meta: c.tagline, value: c.name, kind: "community" }));
-    const exact = matches.some((m) => m.label.toLowerCase() === q);
+    // The rest of the Ranch only appears once the visitor types
+    const more = q
+      ? moreCommunities
+          .filter((n) => n.toLowerCase().includes(q))
+          .map<Option>((n) => ({ key: `more-${n}`, label: n, meta: "Lakewood Ranch community", value: n, kind: "community" }))
+      : [];
+    const all = [...matches, ...more];
+    const exact = all.some((m) => m.label.toLowerCase() === q);
     const typed: Option[] = q && !exact
       ? [{
           key: "__q",
@@ -80,8 +91,8 @@ export default function HeroLuxe({
           kind: "query",
         }]
       : [];
-    return [...typed, ...matches];
-  }, [communities, query]);
+    return [...typed, ...all];
+  }, [communities, moreCommunities, query]);
 
   useEffect(() => {
     if (!open) return;

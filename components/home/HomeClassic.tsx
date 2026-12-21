@@ -3,6 +3,7 @@ import SiteChrome from "@/components/SiteChrome";
 import ListingsGrid from "@/components/ListingsGrid";
 import CommunityExplorer from "@/components/home/CommunityExplorer";
 import HeroLuxe from "@/components/home/HeroLuxe";
+import { mapRegions } from "@/content/lwr-map";
 import type { GalleryCard, Listing, SiteContent } from "@/content/site";
 
 /* ==========================================================================
@@ -23,7 +24,11 @@ export default function HomeClassic({
   return (
     <SiteChrome content={content} animateIn>
       {/* ============ HERO ============ */}
-      <HeroLuxe content={content} communities={content.communities} />
+      <HeroLuxe
+        content={content}
+        communities={content.communities}
+        moreCommunities={mapRegions.filter((r) => !r.slug).map((r) => r.name).sort((a, b) => a.localeCompare(b))}
+      />
 
       {/* ============ MEET MIKE: Piano Black band, right under the hero ============ */}
       <section className="living" id="about" aria-labelledby="about-title">

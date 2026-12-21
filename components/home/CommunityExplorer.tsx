@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { communityTagLabels, type Community, type CommunityTag } from "@/content/communities";
-import { MAP_VIEWBOX, mapRegions, type MapRegion } from "@/content/lwr-map";
+import { MAP_VIEWBOX, communitySearchHref, mapRegions, type MapRegion } from "@/content/lwr-map";
 
 /* ==========================================================================
    "Our Areas of Expertise": the Lakewood Ranch map beside a grid of Mike's
@@ -161,7 +161,7 @@ export default function CommunityExplorer({
               className="lmap__svg"
               viewBox={MAP_VIEWBOX}
               role="group"
-              aria-label={`Map of ${eyebrow}. Mike's communities are highlighted.`}
+              aria-label={`Map of ${eyebrow}. Mike's communities are highlighted; every community links to homes for sale.`}
             >
               <defs>
                 <filter id="lmap-lift" x="-20%" y="-20%" width="140%" height="140%">
@@ -170,11 +170,17 @@ export default function CommunityExplorer({
               </defs>
 
               {ordered.ctx.map((r, i) => (
-                <g key={r.key} className="lmap__region lmap__region--context" style={{ "--i": i } as React.CSSProperties}>
-                  <title>{r.name}</title>
+                <a
+                  key={r.key}
+                  href={communitySearchHref(r.name)}
+                  className="lmap__region lmap__region--context"
+                  style={{ "--i": i } as React.CSSProperties}
+                  aria-label={`Search homes in ${r.name}`}
+                >
+                  <title>{`${r.name}: search homes`}</title>
                   <path d={r.d} className="lmap__shape" />
                   <RegionLabel region={r} featured={false} />
-                </g>
+                </a>
               ))}
 
               {ordered.feat.map((r, i) => {
@@ -207,7 +213,7 @@ export default function CommunityExplorer({
             </svg>
             <figcaption className="lmap__legend">
               <span><i className="lmap__key lmap__key--featured" /> Mike&apos;s communities</span>
-              <span><i className="lmap__key" /> Other villages</span>
+              <span><i className="lmap__key" /> More communities: tap to search homes</span>
             </figcaption>
           </figure>
 
