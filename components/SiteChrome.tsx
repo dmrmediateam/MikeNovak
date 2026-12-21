@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { MAP_VIEWBOX, mapRegions } from "@/content/lwr-map";
 import Script from "next/script";
 import BrandLogos from "@/components/BrandLogos";
 import SiteEffects from "@/components/SiteEffects";
@@ -98,6 +99,14 @@ export default function SiteChrome({
           // eslint-disable-next-line @next/next/no-img-element
           <img className="sidemenu__decal" src={content.brand.decal} alt="" aria-hidden="true" />
         )}
+        {/* Lakewood Ranch map line drawing, draws in when the menu opens */}
+        <div className="sidemenu__map" aria-hidden="true">
+          <svg viewBox={MAP_VIEWBOX} focusable="false">
+            {mapRegions.map((r, i) => (
+              <path key={r.key} d={r.d} pathLength={1} style={{ ["--i" as string]: i } as CSSProperties} />
+            ))}
+          </svg>
+        </div>
         <button className="sidemenu__close" id="sidemenu-close" aria-label="Close menu">
           <span aria-hidden="true" />
         </button>

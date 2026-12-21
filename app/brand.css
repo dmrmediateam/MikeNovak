@@ -1796,3 +1796,39 @@ html .ld__facts--top { margin-top: 0; gap: 10px 36px; }
 @media (max-width: 900px) {
   .lmap__stage { overflow-clip-margin: 1px; }
 }
+
+/* ---- Side menu: Lakewood Ranch map decal on the right ---- */
+html .sidemenu > div.sidemenu__map.sidemenu__map {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sidemenu__map svg {
+  position: absolute;
+  top: 6%;
+  right: -34%;
+  width: 92%;
+  height: auto;
+  transform: rotate(-8deg) scale(0.96);
+  transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sidemenu.open .sidemenu__map svg { transform: rotate(-8deg) scale(1); }
+.sidemenu__map path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-opacity: 0.12;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.3s ease;
+}
+.sidemenu.open .sidemenu__map path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2.2s cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: calc(0.25s + var(--i, 0) * 30ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidemenu__map path, .sidemenu.open .sidemenu__map path { stroke-dashoffset: 0; transition: none; }
+}
