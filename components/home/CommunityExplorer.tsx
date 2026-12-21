@@ -69,14 +69,24 @@ export default function CommunityExplorer({
   title = "Our Areas of Expertise",
   lede,
   shortlistHref = "/connect",
+  morePages = [],
 }: {
   communities: Community[];
+  /** Every other community with its own page: map key, page slug, name */
+  morePages?: { key: string; slug: string; name: string }[];
   eyebrow?: string;
   title?: string;
   lede?: string;
   shortlistHref?: string;
 }) {
   const [filter, setFilter] = useState<Filter>("all");
+  const pageByKey = useMemo(() => new Map(morePages.map((p) => [p.key, p])), [morePages]);
+  const index = useMemo(
+    () =>
+      [...communities.map((c) => ({ slug: c.slug, name: c.name, mike: true })), ...morePages.map((p) => ({ slug: p.slug, name: p.name, mike: false }))]
+        .sort((a, b) => a.name.replace(/^The /, "").localeCompare(b.name.replace(/^The /, ""))),
+    [communities, morePages],
+  );
   const [hovered, setHovered] = useState<string | null>(null);
   const [inView, setInView] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
@@ -172,12 +182,12 @@ export default function CommunityExplorer({
               {ordered.ctx.map((r, i) => (
                 <a
                   key={r.key}
-                  href={communitySearchHref(r.name)}
+                  href={pageByKey.get(r.key) ? `/${pageByKey.get(r.key)!.slug}` : communitySearchHref(r.name)}
                   className="lmap__region lmap__region--context"
                   style={{ "--i": i } as React.CSSProperties}
-                  aria-label={`Search homes in ${r.name}`}
+                  aria-label={pageByKey.get(r.key) ? `${r.name} community guide` : `Search homes in ${r.name}`}
                 >
-                  <title>{`${r.name}: search homes`}</title>
+                  <title>{r.name}</title>
                   <path d={r.d} className="lmap__shape" />
                   <RegionLabel region={r} featured={false} />
                 </a>
@@ -213,7 +223,7 @@ export default function CommunityExplorer({
             </svg>
             <figcaption className="lmap__legend">
               <span><i className="lmap__key lmap__key--featured" /> Mike&apos;s communities</span>
-              <span><i className="lmap__key" /> More communities: tap to search homes</span>
+              <span><i className="lmap__key" /> More Lakewood Ranch communities</span>
             </figcaption>
           </figure>
 
@@ -241,6 +251,19 @@ export default function CommunityExplorer({
             ))}
           </ul>
         </div>
+
+        {morePages.length > 0 && (
+          <div className="cx__index reveal">
+            <h3 className="cx__index-title">Every Lakewood Ranch community</h3>
+            <ul className="cx__index-list">
+              {index.map((c) => (
+                <li key={c.slug}>
+                  <a href={`/${c.slug}`} className={c.mike ? "is-mike" : undefined}>{c.name}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <p className="cx__foot reveal">
           Not sure which neighborhood fits? <a href={shortlistHref}>Ask Mike for a short list</a>

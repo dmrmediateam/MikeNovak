@@ -4,6 +4,7 @@ import ListingsGrid from "@/components/ListingsGrid";
 import CommunityExplorer from "@/components/home/CommunityExplorer";
 import HeroLuxe from "@/components/home/HeroLuxe";
 import { mapRegions } from "@/content/lwr-map";
+import { moreCommunities } from "@/content/communities-more";
 import type { GalleryCard, Listing, SiteContent } from "@/content/site";
 
 /* ==========================================================================
@@ -99,6 +100,11 @@ export default function HomeClassic({
       {content.communities?.length ? (
         <CommunityExplorer
           communities={content.communities}
+          morePages={moreCommunities.map((c) => ({
+            key: c.legacySlugs.find((k) => mapRegions.some((r) => r.key === k)) ?? c.slug,
+            slug: c.slug,
+            name: c.name,
+          }))}
           eyebrow={content.communitiesSection?.eyebrow}
           title={content.communitiesSection?.title}
           lede={content.communitiesSection?.lede}

@@ -1,4 +1,5 @@
-import { communities, type Community } from "@/content/communities";
+import { communities, type Community } from "@/content/communities"
+import { moreCommunities } from "@/content/communities-more";
 /* ==========================================================================
    Site content — everything rendered on the page lives here.
    Swap this file's values per client; no component edits needed.
@@ -352,11 +353,18 @@ export interface SiteContent {
    Fill every field below for this client; see CLAUDE.md for the playbook.
    -------------------------------------------------------------------------- */
 
-const communityPages: SubPage[] = communities.map((c) => ({
+/* Entrance-sign photos under ~1200px wide stay on cards only; their pages get
+   the sharp Lakewood Ranch aerial as the header instead of a blurry crop. */
+const lowResSigns = new Set([
+  "alcove", "avanti", "calusa-country-club", "del-webb", "greenbrook", "monterey",
+  "nautique", "polo-run", "riverwalk", "shellstone", "summerfield", "windward",
+]);
+
+const communityPages: SubPage[] = [...communities, ...moreCommunities].map((c) => ({
   slug: c.slug,
   title: c.name,
   preTitle: "Lakewood Ranch Neighborhood",
-  heroImage: c.heroImage ?? c.image,
+  heroImage: c.heroImage ?? (lowResSigns.has(c.slug) ? "/video/hero-poster.jpg" : c.image),
   intro: c.page.intro,
   sections: c.page.sections,
   searchPanel: { kicker: "Homes for Sale", title: `Search ${c.name}` },

@@ -49,21 +49,16 @@ export default async function ListingsPage({ searchParams }: Params) {
     const one = (k: string) => (typeof params[k] === "string" ? (params[k] as string) : "");
     return (
       <SiteChrome content={site}>
-        <section className="idx-page-head">
-          <div className="lp-container">
-            <span className="idx-page-head__eyebrow">{site.landing?.serviceArea ?? "Property Search"}</span>
-            <h1>Find a home that feels like yours.</h1>
-            <p className="idx-page-head__sub">
-              Explore homes {site.footer.agentName} has represented, with full MLS search coming soon.
-            </p>
-          </div>
-        </section>
-        <section className="solid-section">
+        <SearchHero
+          community={one("subdivision")}
+          sub={`Browse homes ${site.footer.agentName.split(" ")[0]} has represented. Full MLS search across Lakewood Ranch is coming soon.`}
+        />
+        <section className="solid-section sx-body">
           <div className="lp-container adv-search-wrap">
             <ListingsSearchPlaceholder
               listings={site.featured?.listings ?? []}
               initial={{
-                city: one("city"), minPrice: one("minPrice"), maxPrice: one("maxPrice"),
+                city: one("subdivision") || one("city") || one("address") || one("postalCode"), minPrice: one("minPrice"), maxPrice: one("maxPrice"),
                 propertyTypes: one("propertyTypes"), minBeds: one("minBeds"),
                 minBaths: one("minBaths"), minSqFt: one("minSqFt"), status: one("status"),
               }}
@@ -81,17 +76,12 @@ export default async function ListingsPage({ searchParams }: Params) {
 
   return (
     <SiteChrome content={site}>
-      <section className="idx-page-head">
-        <div className="lp-container">
-          <span className="idx-page-head__eyebrow">{site.landing?.serviceArea ?? "Property Search"}</span>
-          <h1>Find a home that feels like yours.</h1>
-          <p className="idx-page-head__sub">
-            Search every active listing{areaNames ? ` across ${areaNames} and beyond` : " in the market"}.
-          </p>
-        </div>
-      </section>
-      <section className="solid-section">
-        <div className="lp-container lp-vertical-paddings" style={{ paddingTop: 24 }}>
+      <SearchHero
+        community={typeof params.subdivision === "string" ? params.subdivision : ""}
+        sub="Every active listing across Lakewood Ranch, updated from the MLS."
+      />
+      <section className="solid-section sx-body">
+        <div className="lp-container lp-vertical-paddings" style={{ paddingTop: 0 }}>
           <Suspense>
             <ListingsBrowser initialFilters={initialFilters} initialResponse={initialResponse} propertyTypeOptions={propertyTypeOptions} />
           </Suspense>
@@ -111,5 +101,43 @@ export default async function ListingsPage({ searchParams }: Params) {
         />
       )}
     </SiteChrome>
+  );
+}
+
+/* Page header: aerial band with the search panel overlapping its lower edge,
+   plus quick links to Mike's communities. A community param retitles it. */
+function SearchHero({ community, sub }: { community: string; sub: string }) {
+  const featured = site.communities ?? [];
+  return (
+    <section className="sx-hero" aria-labelledby="sx-title">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="sx-hero__img" src="/photos/clubhouse-aerial.jpg" alt="" fetchPriority="high" />
+      <div className="sx-hero__shade" aria-hidden="true" />
+      <div className="lp-container sx-hero__inner">
+        <p className="sx-hero__kicker">{community ? "Lakewood Ranch community" : "Lakewood Ranch, Florida"}</p>
+        <h1 className="sx-hero__title" id="sx-title">
+          {community ? <>Homes for sale in {community}</> : <>Lakewood Ranch homes for sale</>}
+        </h1>
+        <p className="sx-hero__sub">{sub}</p>
+        {featured.length > 0 && (
+          <nav className="sx-hero__chips" aria-label="Search by community">
+            {featured.map((c) => {
+              const active = community && c.name.toLowerCase() === community.toLowerCase();
+              return (
+                <a
+                  key={c.slug}
+                  href={`/listings?subdivision=${encodeURIComponent(c.name)}`}
+                  className={`sx-chip${active ? " is-active" : ""}`}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {c.name}
+                </a>
+              );
+            })}
+            <a href="/#communities" className="sx-chip sx-chip--all">All communities</a>
+          </nav>
+        )}
+      </div>
+    </section>
   );
 }

@@ -92,6 +92,9 @@ export default function ListingsSearchPlaceholder({
   const [draft, setDraft] = useState<PlaceholderFilters>({ ...EMPTY, ...initial });
   const [applied, setApplied] = useState<PlaceholderFilters>({ ...EMPTY, ...initial });
   const [page, setPage] = useState(1);
+  const [more, setMore] = useState(
+    () => !!(initial?.propertyTypes || initial?.minBaths || initial?.minSqFt || initial?.status),
+  );
 
   const set = (key: keyof PlaceholderFilters) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setDraft((d) => ({ ...d, [key]: e.target.value }));
@@ -142,7 +145,7 @@ export default function ListingsSearchPlaceholder({
 
   return (
     <>
-      <form className={`adv-search${compact ? " adv-search--compact" : ""}`} onSubmit={submit} role="search">
+      <form className={`adv-search${compact ? " adv-search--compact" : ""}${more ? " is-more" : ""}`} onSubmit={submit} role="search">
         <div className="adv-search__grid">
           <div className="adv-search__field adv-search__field--wide">
             <label htmlFor="adv-city">Location</label>
@@ -150,7 +153,7 @@ export default function ListingsSearchPlaceholder({
               id="adv-city"
               type="text"
               list="adv-towns"
-              placeholder="City, neighborhood, or address"
+              placeholder="Community, city, ZIP or address"
               value={draft.city}
               onChange={set("city")}
             />
@@ -158,28 +161,40 @@ export default function ListingsSearchPlaceholder({
           </div>
           {field("minPrice", "Min Price", PRICES, "No Min")}
           {field("maxPrice", "Max Price", PRICES, "No Max")}
-          {field("propertyTypes", "Property Type", TYPES, "Any Type")}
           {field("minBeds", "Bedrooms", counts, "Any")}
-          {field("minBaths", "Bathrooms", counts, "Any")}
-          {!compact && field("minSqFt", "Min Sq Ft", SQFT, "Any Size")}
-          {!compact && field("status", "Status", [["active", "Active"], ["sold", "Sold"]], "Active & Sold")}
+          <div className="adv-search__go">
+            <button type="submit" className="adv-search__submit">Search</button>
+          </div>
         </div>
-        <div className="adv-search__foot">
-          {!compact && (
-            <button type="button" className="adv-search__reset" onClick={reset}>Clear filters</button>
-          )}
-          <button type="submit" className="adv-search__submit">Search Listings</button>
-        </div>
+        {!compact && (
+          <div className="adv-search__more" hidden={!more}>
+            {field("propertyTypes", "Property Type", TYPES, "Any Type")}
+            {field("minBaths", "Bathrooms", counts, "Any")}
+            {field("minSqFt", "Min Sq Ft", SQFT, "Any Size")}
+            {field("status", "Status", [["active", "Active"], ["sold", "Sold"]], "Active & Sold")}
+          </div>
+        )}
+        {!compact && (
+          <div className="adv-search__foot">
+            <button type="button" className="adv-search__toggle" aria-expanded={more} onClick={() => setMore((m) => !m)}>
+              {more ? "Fewer filters" : "More filters"}
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <path d={more ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"} />
+              </svg>
+            </button>
+            <button type="button" className="adv-search__reset" onClick={reset}>Clear all</button>
+          </div>
+        )}
       </form>
 
       {!compact && (
         <div className="adv-results">
           <div className="adv-results__head">
             <div>
-              <span className="adv-results__eyebrow">{site.footer.agentName.split(" ")[0]}&apos;s Active &amp; Recently Sold Homes</span>
               <p className="adv-results__count">
-                {results.length} {results.length === 1 ? "property" : "properties"}
+                {results.length} {results.length === 1 ? "home" : "homes"}
               </p>
+              <span className="adv-results__eyebrow">{site.footer.agentName.split(" ")[0]}&apos;s active and recently sold homes</span>
             </div>
             {results.length > 0 && (
               <span className="adv-results__range">
