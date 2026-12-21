@@ -5,8 +5,7 @@ import { normalizeListingSummary, RawIdxListing } from './normalize';
 import { AddressSuggestion, IdxApiError, ListingSummary, SearchFilters, SearchResponse } from './types';
 import { CORE_MARKET_CITIES, MARKET_CITIES } from './config';
 import { getResidentialTypes } from './propertyTypeIndex';
-import { getLocationIndex } from './locations';
-import { communityTerms, LWR_ZIPS, resolveCommunity, subdivisionMatches } from '@/lib/communityMls';
+import { communityTerms, LWR_ZIPS, resolveCommunity } from '@/lib/communityMls';
 
 const SEARCH_REVALIDATE_SECONDS = 900;
 const POOL_REVALIDATE_SECONDS = 3600;
@@ -79,62 +78,42 @@ const cachedTargetedSearch = unstable_cache(
 );
 
 /*
- * Community search: a marketing name ("Country Club East") expanded to every
- * MLS subdivision that belongs to it (see lib/communityMls.ts).
- *
- * First the include terms go straight to aw_subdivision. If the feed treats
- * that as an exact match and nothing comes back, the MLS's own subdivision
- * list is filtered with the same terms and each real name is queried. Results
- * are then held to the community (exclude terms) and to Lakewood Ranch ZIPs.
- * Cached for 30 minutes per community and status, so a community page and
- * every filter change on it share one set of API calls.
+ * Community search: a marketing name ("Country Club East") expanded to its
+ * MLS subdivision records (see lib/communityMls.ts). aw_subdivision is a
+ * contains match and zipcode[] narrows to Lakewood Ranch on the server, so
+ * one small request per term covers every phase. Exclude terms are fetched
+ * the same way and subtracted. Cached 30 minutes per community and status.
  */
 const COMMUNITY_REVALIDATE_SECONDS = 1800;
-const COMMUNITY_MAX_SUBDIVISIONS = 10;
 
-async function querySubdivisions(names: string[], propStatus: string | undefined): Promise<ListingSummary[]> {
-  const lists: ListingSummary[][] = [];
-  for (let i = 0; i < names.length; i += POOL_CONCURRENCY) {
-    const batch = names.slice(i, i + POOL_CONCURRENCY);
-    lists.push(
-      ...(await Promise.all(
-        batch.map((name) =>
-          idxRequest<Record<string, unknown>>('/clients/searchquery', {
-            query: { aw_subdivision: name, propStatus, limit: IDX_RESULT_CAP },
-            retries: 1,
-          })
-            .then(rawToListings)
-            .catch((error) => {
-              if (isRateLimitedError(error)) throw error;
-              return [] as ListingSummary[];
-            }),
-        ),
-      )),
-    );
-  }
+async function queryCommunityTerms(terms: string[], propStatus: string | undefined): Promise<ListingSummary[]> {
+  const lists = await Promise.all(
+    terms.map((term) =>
+      idxRequest<Record<string, unknown>>('/clients/searchquery', {
+        query: { aw_subdivision: term, 'zipcode[]': LWR_ZIPS, propStatus, limit: IDX_RESULT_CAP },
+        retries: 1,
+      })
+        .then(rawToListings)
+        .catch((error) => {
+          if (isRateLimitedError(error)) throw error;
+          return [] as ListingSummary[];
+        }),
+    ),
+  );
   return deduplicate(lists);
 }
 
 const cachedCommunitySearch = unstable_cache(
   async (slug: string, propStatus: string | undefined) => {
-    const { include } = communityTerms(slug);
-    let listings = await querySubdivisions(include, propStatus);
-    let belongs = listings.filter((l) => subdivisionMatches(slug, l.address.subdivision));
-    if (belongs.length === 0) {
-      const index = await getLocationIndex().catch(() => ({ neighborhoods: [] as string[] }));
-      const names = index.neighborhoods
-        .filter((n) => subdivisionMatches(slug, n))
-        .slice(0, COMMUNITY_MAX_SUBDIVISIONS);
-      if (names.length) {
-        listings = await querySubdivisions(names, propStatus);
-        belongs = listings.filter((l) => !l.address.subdivision || subdivisionMatches(slug, l.address.subdivision));
-      }
-    }
-    // Keep to Lakewood Ranch ZIPs unless that would empty an otherwise good set
-    const inRanch = belongs.filter((l) => LWR_ZIPS.has(l.address.postalCode.slice(0, 5)));
-    return inRanch.length ? inRanch : belongs;
+    const { include, exclude } = communityTerms(slug);
+    const [listings, excluded] = await Promise.all([
+      queryCommunityTerms(include, propStatus),
+      exclude?.length ? queryCommunityTerms(exclude, propStatus) : Promise.resolve([] as ListingSummary[]),
+    ]);
+    const drop = new Set(excluded.map((l) => `${l.idxId}!${l.listingId}`));
+    return listings.filter((l) => !drop.has(`${l.idxId}!${l.listingId}`));
   },
-  ['idx-community-search-v1'],
+  ['idx-community-search-v2'],
   { revalidate: COMMUNITY_REVALIDATE_SECONDS, tags: ['idx-search'] },
 );
 

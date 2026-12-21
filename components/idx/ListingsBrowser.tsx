@@ -38,6 +38,30 @@ export default function ListingsBrowser({
   const skipInitialFetchRef = useRef(initialResponse !== null);
   const abortRef = useRef<AbortController | null>(null);
 
+  /*
+   * Results already seen (or prefetched on hover) answer instantly: a chip
+   * hover starts the request, so by the click it has usually landed.
+   */
+  const cacheRef = useRef(new Map<string, Promise<SearchResponse>>());
+  const request = useCallback((next: SearchFilters, signal?: AbortSignal) => {
+    const key = paramsFromFilters({ ...next, page: next.page ?? 1 }).toString();
+    const cached = cacheRef.current.get(key);
+    if (cached) return cached;
+    const promise = fetch(`/api/listings?${key}`, { signal }).then((res) => {
+      if (!res.ok) throw new Error(`Search failed (${res.status})`);
+      return res.json() as Promise<SearchResponse>;
+    });
+    cacheRef.current.set(key, promise);
+    promise.catch(() => cacheRef.current.delete(key));
+    return promise;
+  }, []);
+  const prefetch = useCallback(
+    (next: Partial<SearchFilters>) => {
+      request({ ...filters, ...next, page: 1 }).catch(() => undefined);
+    },
+    [filters, request],
+  );
+
   const fetchResults = useCallback(async (next: SearchFilters) => {
     abortRef.current?.abort();
     const controller = new AbortController();
@@ -45,11 +69,8 @@ export default function ListingsBrowser({
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(`/api/listings?${paramsFromFilters(next).toString()}`, {
-        signal: controller.signal,
-      });
-      if (!res.ok) throw new Error(`Search failed (${res.status})`);
-      const data: SearchResponse = await res.json();
+      const data = await request(next);
+      if (controller.signal.aborted) return;
       setResponse(data);
     } catch (err) {
       if ((err as Error).name !== "AbortError") {
@@ -60,9 +81,9 @@ export default function ListingsBrowser({
         );
       }
     } finally {
-      setLoading(false);
+      if (!controller.signal.aborted) setLoading(false);
     }
-  }, []);
+  }, [request]);
 
   useEffect(() => {
     if (skipInitialFetchRef.current) {
@@ -128,8 +149,10 @@ export default function ListingsBrowser({
 
   const community = resolveCommunity(filters.subdivision);
   const placeName = community?.name ?? filters.subdivision ?? filters.city ?? undefined;
-  const pickCommunity = (name?: string) =>
-    applyFilters({ address: undefined, city: undefined, cityId: undefined, postalCode: undefined, subdivision: name });
+  const communityFilters = (name?: string): Partial<SearchFilters> => ({
+    address: undefined, city: undefined, cityId: undefined, postalCode: undefined, subdivision: name,
+  });
+  const pickCommunity = (name?: string) => applyFilters(communityFilters(name));
 
   return (
     <div className="idx-browser">
@@ -141,6 +164,7 @@ export default function ListingsBrowser({
           type="button"
           className={`sx-chip${!filters.subdivision && !filters.city && !filters.address ? " is-active" : ""}`}
           onClick={() => pickCommunity(undefined)}
+          onPointerEnter={() => prefetch(communityFilters(undefined))}
         >
           All of Lakewood Ranch
         </button>
@@ -153,6 +177,8 @@ export default function ListingsBrowser({
               className={`sx-chip${active ? " is-active" : ""}`}
               aria-pressed={active}
               onClick={() => pickCommunity(c.name)}
+              onPointerEnter={() => prefetch(communityFilters(c.name))}
+              onFocus={() => prefetch(communityFilters(c.name))}
             >
               {c.name}
             </button>

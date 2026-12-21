@@ -1437,3 +1437,205 @@ html .sidemenu__contact span { margin-top: 10px; font-size: 10.5px; letter-spaci
 
 /* location menu: community rows a touch stronger than raw MLS records */
 .loc__option--community { font-weight: 500; color: var(--navy); }
+
+/* Homepage dropdown, text only: a navy edge slides in on the active row and
+   the live count sits on the right. No icons. */
+.hx__suggest ul { padding: 4px 0 8px; max-height: min(400px, 52vh); }
+.hx__opt {
+  position: relative;
+  min-height: 58px;
+  padding: 10px 24px;
+  gap: 16px;
+  transition: background-color 0.25s ease, padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hx__opt + .hx__opt { border-top: 0; }
+.hx__opt::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--navy);
+  transform: scaleY(0);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hx__opt.is-active { background: var(--navy-05); padding-left: 30px; }
+.hx__opt.is-active::before { transform: scaleY(1); }
+.hx__opt-label { font-size: 16px; }
+.hx__opt--query .hx__opt-label { color: var(--navy); }
+.hx__opt-count {
+  flex: none;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cool-gray);
+  transition: color 0.25s ease;
+}
+.hx__opt.is-active .hx__opt-count { color: var(--navy); }
+.hx__suggest-head { padding: 18px 24px 6px; }
+@media (max-width: 600px) {
+  .hx__opt { padding: 10px 16px; }
+  .hx__opt.is-active { padding-left: 22px; }
+  .hx__opt-count { font-size: 11px; letter-spacing: 0.04em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx__opt, .hx__opt::before { transition: none; }
+}
+
+/* ==========================================================================
+   Meet Mike v3: circular portrait in a turning text ring, smooth points,
+   Lakewood Ranch map decal behind the white.
+   ========================================================================== */
+.living { position: relative; overflow: hidden; isolation: isolate; }
+.living__grid { position: relative; z-index: 1; }
+.living__media { display: flex; justify-content: center; }
+
+.orbit {
+  position: relative;
+  width: min(100%, 460px);
+  aspect-ratio: 1;
+  margin: 0;
+}
+.orbit__photo {
+  position: absolute;
+  inset: 13%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--navy-05);
+  box-shadow: 0 30px 70px rgba(1, 33, 105, 0.18);
+  clip-path: circle(0% at 50% 50%);
+  transition: clip-path 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+.orbit__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.12);
+  transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+.orbit.animated .orbit__photo { clip-path: circle(50% at 50% 50%); }
+.orbit.animated .orbit__photo img { transform: scale(1); }
+.orbit__ring,
+.orbit__text { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.orbit__ring circle {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 1.2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transform: rotate(-90deg);
+  transform-origin: 200px 200px;
+  transition: stroke-dashoffset 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.35s;
+}
+.orbit.animated .orbit__ring circle { stroke-dashoffset: 0; }
+.orbit__text {
+  opacity: 0;
+  transition: opacity 1.2s ease 0.9s;
+  animation: orbit-spin 70s linear infinite;
+}
+.orbit.animated .orbit__text { opacity: 1; }
+.orbit__text text {
+  font-family: var(--body-font);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  fill: var(--navy);
+}
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+.orbit:hover .orbit__text { animation-duration: 24s; }
+
+/* points: one opens at a time while its line fills */
+.ap { list-style: none; margin: 14px 0 0; padding: 0; }
+.ap__item {
+  position: relative;
+  padding: 0 0 0 22px;
+  border-bottom: 1px solid var(--pewter);
+}
+.ap__rail { position: absolute; left: 0; top: 18px; bottom: 18px; width: 2px; background: color-mix(in srgb, var(--navy) 12%, white); overflow: hidden; }
+.ap__fill { position: absolute; inset: 0; background: var(--navy); transform: scaleY(0); transform-origin: top; }
+.ap__item.is-active .ap__fill { transform: scaleY(1); transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.ap.is-running .ap__item.is-active .ap__fill { animation: ap-fill var(--ap-ms, 6500ms) linear both; transition: none; }
+@keyframes ap-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.ap__head {
+  display: block;
+  width: 100%;
+  padding: 18px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-family: var(--display-font);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--cool-gray);
+  cursor: pointer;
+  transition: color 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ap__item.is-active .ap__head { color: var(--ink); transform: translateX(4px); }
+.ap__head:focus-visible { outline: 2px solid var(--celestial); outline-offset: 2px; }
+.ap__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+}
+.ap__body > p {
+  overflow: hidden;
+  min-height: 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: #4a4a4a;
+  transform: translateY(-6px);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), padding 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ap__item.is-active .ap__body { grid-template-rows: 1fr; opacity: 1; }
+.ap__item.is-active .ap__body > p { padding-bottom: 20px; transform: none; }
+
+/* Lakewood Ranch map line drawing behind white sections */
+.has-decal { position: relative; overflow: hidden; isolation: isolate; }
+.has-decal > :not(.lwr-decal) { position: relative; z-index: 1; }
+.lwr-decal {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  height: auto;
+  overflow: visible;
+}
+.lwr-decal path {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 2.2;
+  stroke-opacity: 0.06;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.6s cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: calc(var(--i, 0) * 40ms);
+}
+.lwr-decal.animated path { stroke-dashoffset: 0; }
+.lwr-decal--about { width: min(52vw, 760px); right: -8vw; top: 50%; }
+.lwr-decal--about.reveal, .lwr-decal--about.reveal.animated { transform: translateY(-50%) rotate(-8deg); }
+.lwr-decal--featured { width: min(40vw, 560px); left: -10vw; bottom: -18%; }
+.lwr-decal--featured.reveal, .lwr-decal--featured.reveal.animated { transform: rotate(12deg); }
+.lwr-decal--featured path { stroke-opacity: 0.06; }
+
+@media (max-width: 900px) {
+  .orbit { width: min(86vw, 380px); }
+  .orbit__text text { font-size: 13px; }
+  .lwr-decal--about { width: 120vw; right: -40vw; top: auto; bottom: -10%; }
+  .lwr-decal--about.reveal, .lwr-decal--about.reveal.animated { transform: rotate(-8deg); }
+  .lwr-decal--featured { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit__photo { clip-path: none; transition: none; }
+  .orbit__photo img { transform: none; transition: none; }
+  .orbit__ring circle, .lwr-decal path { stroke-dashoffset: 0; transition: none; }
+  .orbit__text { animation: none; opacity: 1; }
+  .ap__body, .ap__body > p, .ap__head, .ap__fill { transition: none; }
+}
+@media (max-width: 900px) {
+  .living__grid { grid-template-columns: 1fr; gap: 48px; }
+}

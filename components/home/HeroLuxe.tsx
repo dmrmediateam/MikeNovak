@@ -3,7 +3,11 @@
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import type { SiteContent } from "@/content/site";
 import type { Community } from "@/content/communities";
-import { resolveCommunity } from "@/lib/communityMls";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { allCommunities, resolveCommunity } from "@/lib/communityMls";
+
+const TOWNS = ["Lakewood Ranch", "Sarasota", "Bradenton", "University Park", "Parrish"];
 
 const PRICES: { label: string; min?: number; max?: number }[] = [
   { label: "Any price" },
@@ -43,7 +47,21 @@ export default function HeroLuxe({
   const [active, setActive] = useState(-1);
   const [price, setPrice] = useState(0);
   const [priceOpen, setPriceOpen] = useState(false);
+  const [counts, setCounts] = useState<Record<string, number> | null>(null);
+  const router = useRouter();
+  const warmed = useRef(false);
   const boxRef = useRef<HTMLFormElement>(null);
+
+  // First interaction: prefetch the search page and pull live community counts
+  const warm = () => {
+    if (warmed.current) return;
+    warmed.current = true;
+    router.prefetch("/listings");
+    fetch("/api/community-counts")
+      .then((r) => (r.ok ? r.json() : {}))
+      .then(setCounts)
+      .catch(() => undefined);
+  };
   const listId = useId();
 
   useEffect(() => {
@@ -80,36 +98,67 @@ export default function HeroLuxe({
     const band = PRICES[price];
     if (band.min) params.set("minPrice", String(band.min));
     if (band.max) params.set("maxPrice", String(band.max));
-    const qs = params.toString();
-    window.location.href = qs ? `/listings?${qs}` : "/listings";
+    navigate(params);
   };
 
-  // Suggestions: matching communities, plus a "search for what you typed" row
-  type Option = { key: string; label: string; meta: string; value: string; kind: "query" | "community" };
+  const navigate = (params: URLSearchParams) => {
+    const band = PRICES[price];
+    if (band.min && !params.has("minPrice")) params.set("minPrice", String(band.min));
+    if (band.max && !params.has("maxPrice")) params.set("maxPrice", String(band.max));
+    const qs = params.toString();
+    setOpen(false);
+    router.push(qs ? `/listings?${qs}` : "/listings");
+  };
+
+  const pick = (o: Option) => {
+    setQuery(o.label);
+    if (o.kind === "query") return go(o.value);
+    navigate(new URLSearchParams(o.kind === "town" ? { city: o.value } : { subdivision: o.value }));
+  };
+
+  // Suggestions: Mike's communities when empty; every community and nearby
+  // town as the visitor types, plus a "search what you typed" row.
+  type Option = { key: string; label: string; meta: string; value: string; kind: "query" | "community" | "town"; slug?: string };
   const options = useMemo<Option[]>(() => {
     const q = query.trim().toLowerCase();
-    const matches = communities
-      .filter((c) => !q || c.name.toLowerCase().includes(q) || c.tagline.toLowerCase().includes(q))
-      .map<Option>((c) => ({ key: c.slug, label: c.name, meta: c.tagline, value: c.name, kind: "community" }));
-    // The rest of the Ranch only appears once the visitor types
-    const more = q
-      ? moreCommunities
-          .filter((n) => n.toLowerCase().includes(q))
-          .map<Option>((n) => ({ key: `more-${n}`, label: n, meta: "Lakewood Ranch community", value: n, kind: "community" }))
+    const tagline = (slug: string) => communities.find((c) => c.slug === slug)?.tagline;
+    const list = (q
+      ? allCommunities.filter((c) => c.name.toLowerCase().includes(q))
+      : allCommunities.filter((c) => c.mike)
+    )
+      .sort((a, b) => {
+        const as = a.name.toLowerCase().replace(/^the /, "").startsWith(q) ? 0 : 1;
+        const bs = b.name.toLowerCase().replace(/^the /, "").startsWith(q) ? 0 : 1;
+        return as - bs || Number(b.mike) - Number(a.mike) || a.name.localeCompare(b.name);
+      })
+      .slice(0, q ? 8 : 10)
+      .map<Option>((c) => ({
+        key: c.slug,
+        label: c.name,
+        meta: tagline(c.slug) ?? "Lakewood Ranch community",
+        value: c.name,
+        kind: "community",
+        slug: c.slug,
+      }));
+    const towns = q
+      ? TOWNS.filter((t) => t.toLowerCase().includes(q)).map<Option>((t) => ({
+          key: `town-${t}`, label: t, meta: "All homes in town", value: t, kind: "town",
+        }))
       : [];
-    const all = [...matches, ...more];
+    const all = [...list, ...towns];
     const exact = all.some((m) => m.label.toLowerCase() === q);
     const typed: Option[] = q && !exact
       ? [{
           key: "__q",
           label: query.trim(),
-          meta: /^\d{5}$/.test(q) ? "Homes in this ZIP code" : "Search by address or keyword",
+          meta: /^\d{5}$/.test(q) ? "Homes in this ZIP code" : /\d/.test(q) ? "Search this address" : "Search by keyword",
           value: query.trim(),
           kind: "query",
         }]
       : [];
-    return [...typed, ...all];
-  }, [communities, moreCommunities, query]);
+    return [...all, ...typed];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [communities, query]);
 
   useEffect(() => {
     if (!open && !priceOpen) return;
@@ -125,7 +174,7 @@ export default function HeroLuxe({
 
   const onSearch = (e: FormEvent) => {
     e.preventDefault();
-    if (open && active >= 0 && options[active]) go(options[active].value);
+    if (open && active >= 0 && options[active]) pick(options[active]);
     else go(query);
   };
 
@@ -203,6 +252,7 @@ export default function HeroLuxe({
               setActive(-1);
             }}
             onFocus={() => {
+              warm();
               setOpen(true);
               setPriceOpen(false);
             }}
@@ -261,43 +311,35 @@ export default function HeroLuxe({
 
           {expanded && (
             <div className="hx__suggest">
-              {!query.trim() && <p className="hx__suggest-head">Mike&apos;s communities</p>}
+              <p className="hx__suggest-head">{query.trim() ? "Suggestions" : "Mike's communities"}</p>
               <ul id={listId} role="listbox" aria-label="Search suggestions">
-                {options.map((o, i) => (
-                  <li
-                    key={o.key}
-                    id={`${listId}-${i}`}
-                    role="option"
-                    aria-selected={i === active}
-                    className={`hx__opt hx__opt--${o.kind}${i === active ? " is-active" : ""}`}
-                    onPointerEnter={() => setActive(i)}
-                    onPointerDown={(e) => e.preventDefault()}
-                    onClick={() => {
-                      setQuery(o.value);
-                      setOpen(false);
-                      go(o.value);
-                    }}
-                  >
-                    <span className="hx__opt-icon" aria-hidden="true">
-                      {o.kind === "query" ? (
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6">
-                          <circle cx="11" cy="11" r="6.5" />
-                          <path d="M16 16l4.5 4.5" />
-                        </svg>
-                      ) : (
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6">
-                          <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" />
-                          <circle cx="12" cy="10" r="2.3" />
-                        </svg>
+                {options.map((o, i) => {
+                  const n = o.slug && counts ? counts[o.slug] : undefined;
+                  return (
+                    <li
+                      key={o.key}
+                      id={`${listId}-${i}`}
+                      role="option"
+                      aria-selected={i === active}
+                      className={`hx__opt hx__opt--${o.kind}${i === active ? " is-active" : ""}`}
+                      onPointerEnter={() => setActive(i)}
+                      onPointerDown={(e) => e.preventDefault()}
+                      onClick={() => pick(o)}
+                    >
+                      <span className="hx__opt-text">
+                        <span className="hx__opt-label">
+                          {o.kind === "query" ? <>Search &ldquo;{o.label}&rdquo;</> : highlight(o.label)}
+                        </span>
+                        <span className="hx__opt-meta">{o.meta}</span>
+                      </span>
+                      {n !== undefined && (
+                        <span className="hx__opt-count">
+                          {n === 0 ? "No homes listed" : `${n} ${n === 1 ? "home" : "homes"}`}
+                        </span>
                       )}
-                    </span>
-                    <span className="hx__opt-text">
-                      <span className="hx__opt-label">{o.kind === "query" ? <>Search &ldquo;{o.label}&rdquo;</> : highlight(o.label)}</span>
-                      <span className="hx__opt-meta">{o.meta}</span>
-                    </span>
-                    <span className="hx__opt-go" aria-hidden="true">&rarr;</span>
-                  </li>
-                ))}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}
@@ -306,11 +348,11 @@ export default function HeroLuxe({
         <nav className="hx__quick" aria-label="Popular searches">
           <span className="hx__quick-label">Popular</span>
           {QUICK.map((name) => (
-            <a key={name} href={`/listings?subdivision=${encodeURIComponent(name)}`}>
+            <Link key={name} href={`/listings?subdivision=${encodeURIComponent(name)}`}>
               {name.replace(/ at Waterside$/, "")}
-            </a>
+            </Link>
           ))}
-          <a href="/listings?sort=newest">Newest listings</a>
+          <Link href="/listings?sort=newest">Newest listings</Link>
         </nav>
       </div>
     </section>

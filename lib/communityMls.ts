@@ -32,26 +32,28 @@ export interface CommunityTerms {
 }
 
 /** Lakewood Ranch spans Manatee and Sarasota counties across these ZIPs */
-export const LWR_ZIPS = new Set(["34202", "34203", "34211", "34212", "34219", "34240", "34241", "34243"]);
+export const LWR_ZIPS = ["34202", "34203", "34211", "34212", "34240", "34241", "34243"];
 
+/*
+ * Checked against Stellar MLS on 2026-12-21. The feed's aw_subdivision is a
+ * contains match, so one term covers every phase record ("Country Club East
+ * At Lakewd Rnch", "Clubside At Country Club East Ph V", ...). Exclude terms
+ * name communities whose records contain this one's term; their listings are
+ * subtracted (Country Club East from The Country Club, Park East from Azario).
+ */
 const TERMS: Record<string, CommunityTerms> = {
-  "the-country-club": { include: ["lakewood ranch country club", "country club village", "lakewood ranch cc"], exclude: ["east"] },
-  "country-club-east": { include: ["country club east", "cc east"] },
+  "the-country-club": { include: ["lakewood ranch country club"], exclude: ["country club east"] },
+  "country-club-east": { include: ["country club east"] },
   "the-lake-club": { include: ["lake club"] },
-  "lakehouse-cove": { include: ["lakehouse cove", "lake house cove"] },
+  "lakehouse-cove": { include: ["lakehouse cove"] },
   "wild-blue": { include: ["wild blue"] },
-  "esplanade-at-azario": { include: ["azario"] },
-  "star-farms": { include: ["star farms"] },
-  "lorraine-lakes": { include: ["lorraine lakes"] },
-  "mallory-park": { include: ["mallory park"] },
-  "the-isles": { include: ["isles at lakewood ranch", "the isles"] },
-  esplanade: { include: ["esplanade golf", "esplanade at lakewood ranch", "esplanade lakewood ranch"], exclude: ["azario"] },
+  "esplanade-at-azario": { include: ["azario"], exclude: ["park east"] },
+  "the-isles": { include: ["isles at lakewood"] },
+  esplanade: { include: ["esplanade"], exclude: ["azario"] },
   "del-webb": { include: ["del webb"], exclude: ["catalina"] },
   "del-webb-catalina": { include: ["catalina"] },
-  savanna: { include: ["savanna"] },
-  "calusa-country-club": { include: ["calusa"] },
-  "sapphire-point": { include: ["sapphire point"] },
-  edgewater: { include: ["edgewater"] },
+  "calusa-country-club": { include: ["calusa country club"] },
+  "woodleaf-hammock": { include: ["woodleaf"] },
 };
 
 const ALIASES: Record<string, string> = {

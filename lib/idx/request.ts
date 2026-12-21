@@ -8,7 +8,8 @@ const inFlightGetRequests = new Map<string, Promise<unknown>>();
 
 interface IdxRequestOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
-  query?: Record<string, string | number | boolean | undefined>;
+  /** Arrays repeat the key, e.g. { 'zipcode[]': ['34202', '34211'] } */
+  query?: Record<string, string | number | boolean | string[] | undefined>;
   body?: Record<string, string | number | boolean | undefined>;
   timeoutMs?: number;
   revalidateSeconds?: number;
@@ -34,7 +35,8 @@ function buildUrl(path: string, query?: IdxRequestOptions['query']): string {
   const url = new URL(BASE_URL + path);
   if (query) {
     for (const [key, value] of Object.entries(query)) {
-      if (value !== undefined) url.searchParams.set(key, String(value));
+      if (Array.isArray(value)) value.forEach((v) => url.searchParams.append(key, v));
+      else if (value !== undefined) url.searchParams.set(key, String(value));
     }
   }
   return url.toString();
