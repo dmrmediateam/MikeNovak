@@ -1639,3 +1639,82 @@ html .sidemenu__contact span { margin-top: 10px; font-size: 10.5px; letter-spaci
 @media (max-width: 900px) {
   .living__grid { grid-template-columns: 1fr; gap: 48px; }
 }
+
+/* ==========================================================================
+   Footer: three tidy columns. Brand | Explore (two short columns, read top
+   to bottom in config order) | Contact. Labels over each column.
+   ========================================================================== */
+.footer__top {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: 48px 64px;
+}
+.footer__label {
+  margin: 0 0 18px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+html .footer__nav {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  justify-content: start;
+  gap: 12px 56px;
+}
+html .footer__nav a {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+html .footer__contact { align-items: flex-start; text-align: left; gap: 6px; }
+html .footer__contact .socials { margin-top: 16px; }
+@media (max-width: 960px) {
+  .footer__top { grid-template-columns: 1fr 1fr; justify-items: start; text-align: left; gap: 40px 32px; }
+  .footer__logo { grid-column: 1 / -1; align-items: flex-start; }
+  html .footer__contact { align-items: flex-start; text-align: left; }
+}
+@media (max-width: 560px) {
+  .footer__top { grid-template-columns: 1fr; }
+  html .footer__nav { gap: 14px 40px; }
+}
+
+/* ---- Listing detail: details top left, calmer photo ---- */
+.ld__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+  flex-wrap: wrap;
+  padding-top: 40px;
+  padding-bottom: 28px;
+}
+.ld__top .ld__address { margin-top: 6px; font-size: clamp(24px, 2.6vw, 34px); }
+.ld__price {
+  margin-top: 12px;
+  font-family: var(--display-font);
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+  color: var(--piano, #0e0f10);
+}
+.ld__top .ld__locality { margin-top: 6px; }
+html .ld__facts--top { margin-top: 0; gap: 10px 36px; }
+.ld__facts--top dt { font-size: 22px; }
+.ld__gallery .lg { background: transparent; }
+.ld__gallery .lg__main { aspect-ratio: 16 / 9; max-height: 480px; }
+.ld__gallery .lg__thumbs { padding: 8px 0 0; background: transparent; }
+.ld__gallery .lg__thumb { flex-basis: 108px; }
+.ld .ld__layout { padding-top: 48px; }
+@media (max-width: 768px) {
+  .ld__top { padding-top: 24px; padding-bottom: 18px; align-items: flex-start; }
+  .ld__gallery .lg__main { aspect-ratio: 4 / 3; max-height: 50vh; }
+  .ld__gallery { padding-left: 0; padding-right: 0; }
+  .ld__gallery .lg__thumbs { padding: 8px 16px 0; }
+}

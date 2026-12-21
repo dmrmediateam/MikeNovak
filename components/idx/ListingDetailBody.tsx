@@ -49,7 +49,6 @@ export default function ListingDetailBody({
     listing.beds ? { value: String(listing.beds), label: listing.beds === 1 ? "Bedroom" : "Bedrooms" } : null,
     listing.baths ? { value: String(listing.baths), label: listing.baths === 1 ? "Bathroom" : "Bathrooms" } : null,
     listing.sqFt ? { value: formatSqFt(listing.sqFt), label: "Sq. Ft." } : null,
-    { value: formatPrice(listing.price), label: status },
   ].filter(Boolean) as Array<{ value: string; label: string }>;
 
   return (
@@ -63,6 +62,31 @@ export default function ListingDetailBody({
           url: listing.detailUrl,
         }}
       />
+      {/* Price and address first, top left; the photos follow at a calmer size */}
+      <header className="lp-container ld__top">
+        <div className="ld__top-main">
+          <p className="ld__mls">{status} · MLS® {listing.mlsNumber}</p>
+          <p className="ld__price">{formatPrice(listing.price)}</p>
+          <h1 className="ld__address">{listing.address.street}</h1>
+          <p className="ld__locality">
+            {[listing.address.city, listing.address.state, listing.address.postalCode]
+              .filter(Boolean)
+              .join(", ")}
+          </p>
+        </div>
+        {keyFacts.length > 0 && (
+          <dl className="ld__facts ld__facts--top">
+            {keyFacts.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.value}</dt>
+                <dd>{fact.label}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </header>
+
+      <div className="lp-container ld__gallery">
       <ListingGallery
         photos={listing.photos}
         alt={listing.address.full}
@@ -80,27 +104,10 @@ export default function ListingDetailBody({
           />
         }
       />
+      </div>
 
       <div className="lp-container ld__layout">
         <div className="ld__main">
-          <header className="ld__head">
-            <p className="ld__mls">MLS® {listing.mlsNumber} · {status}</p>
-            <h1 className="ld__address">{listing.address.street}</h1>
-            <p className="ld__locality">
-              {[listing.address.city, listing.address.state, listing.address.postalCode]
-                .filter(Boolean)
-                .join(", ")}
-            </p>
-
-            <dl className="ld__facts">
-              {keyFacts.map((fact) => (
-                <div key={fact.label}>
-                  <dt>{fact.value}</dt>
-                  <dd>{fact.label}</dd>
-                </div>
-              ))}
-            </dl>
-          </header>
 
           {listing.description && (
             <section className="ld__section">

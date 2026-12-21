@@ -157,12 +157,16 @@ export default function SiteChrome({
                 <img className="footer__brokerage" src={content.brand.brokerageLogo.dark} alt={content.brand.tagline} />
               )}
             </a>
-            <nav className="footer__nav" aria-label="Footer">
-              {content.footer.links.map((link) => (
-                <a href={link.href} key={link.label}>{link.label}</a>
-              ))}
-            </nav>
+            <div className="footer__col">
+              <p className="footer__label">Explore</p>
+              <nav className="footer__nav" aria-label="Footer">
+                {content.footer.links.map((link) => (
+                  <a href={link.href} key={link.label}>{link.label}</a>
+                ))}
+              </nav>
+            </div>
             <div className="footer__contact">
+              <p className="footer__label">Contact</p>
               {content.contact?.phone && (
                 <a href={`tel:${content.contact.phone.replace(/[^+\d]/g, "")}`}>{content.contact.phone}</a>
               )}
