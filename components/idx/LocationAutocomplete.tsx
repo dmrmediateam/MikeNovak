@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { allCommunities, normalizeName, resolveCommunity, subdivisionMatches } from "@/lib/communityMls";
 
 /* ==========================================================================
    Location field for MLS search.
@@ -21,10 +22,11 @@ export interface LocationSelection {
   city?: string;
   subdivision?: string;
   address?: string;
+  postalCode?: string;
 }
 
 interface CityOption { id: string; name: string; state?: string }
-interface Suggestion { kind: "city" | "neighborhood"; label: string; cityId?: string }
+interface Suggestion { kind: "city" | "community" | "neighborhood"; label: string; cityId?: string }
 
 const MAX_PER_GROUP = 6;
 
@@ -38,9 +40,15 @@ function loadIndex() {
   return indexPromise;
 }
 
-/** Free text: digits usually mean a street address, otherwise a city name. */
+/**
+ * Free text: a Lakewood Ranch community name searches that community, five
+ * digits a ZIP, other digits a street address, anything else a city name.
+ */
 export function freeTextSelection(value: string): LocationSelection {
   const trimmed = value.trim();
+  const community = resolveCommunity(trimmed);
+  if (community) return { label: community.name, subdivision: community.name };
+  if (/^\d{5}$/.test(trimmed)) return { label: trimmed, postalCode: trimmed };
   const isAddress = /\d/.test(trimmed);
   return {
     label: trimmed,
@@ -97,19 +105,21 @@ export default function LocationAutocomplete({
     const term = debounced.trim().toLowerCase();
     if (term.length < 2) {
       // Nothing typed yet: offer the market's towns so the visitor can tap one.
-      if (defaultAreas.length === 0) return [];
-      return defaultAreas.map<Suggestion>((name) => {
+      const towns = defaultAreas.map<Suggestion>((name) => {
         const match = index?.cities.find((c) => c.name.toLowerCase() === name.toLowerCase());
         return { kind: "city", label: match?.state ? `${match.name}, ${match.state}` : name, cityId: match?.id };
       });
+      const featured = allCommunities
+        .filter((c) => c.mike)
+        .map<Suggestion>((c) => ({ kind: "community", label: c.name }));
+      return [...featured, ...towns];
     }
-    if (!index) return [];
     const startsFirst = (a: string, b: string) => {
       const aStarts = a.toLowerCase().startsWith(term) ? 0 : 1;
       const bStarts = b.toLowerCase().startsWith(term) ? 0 : 1;
       return aStarts - bStarts || a.localeCompare(b);
     };
-    const cities = index.cities
+    const cities = (index?.cities ?? [])
       .filter((c) => c.name.toLowerCase().includes(term))
       .sort((a, b) => startsFirst(a.name, b.name))
       .slice(0, MAX_PER_GROUP)
@@ -118,12 +128,21 @@ export default function LocationAutocomplete({
         label: c.state ? `${c.name}, ${c.state}` : c.name,
         cityId: c.id,
       }));
-    const neighborhoods = index.neighborhoods
+    // Lakewood Ranch communities by their everyday names come first; the raw
+    // MLS subdivision records that belong to them are left out of the list.
+    const communities = allCommunities
+      .filter((c) => normalizeName(c.name).includes(normalizeName(term)))
+      .sort((a, b) => startsFirst(a.name, b.name))
+      .slice(0, MAX_PER_GROUP)
+      .map<Suggestion>((c) => ({ kind: "community", label: c.name }));
+    const covered = allCommunities.filter((c) => communities.some((s) => s.label === c.name));
+    const neighborhoods = (index?.neighborhoods ?? [])
       .filter((n) => n.toLowerCase().includes(term))
+      .filter((n) => !covered.some((c) => subdivisionMatches(c.slug, n)))
       .sort(startsFirst)
       .slice(0, MAX_PER_GROUP)
       .map<Suggestion>((n) => ({ kind: "neighborhood", label: n }));
-    return [...cities, ...neighborhoods];
+    return [...communities, ...cities, ...neighborhoods];
   }, [index, debounced, defaultAreas]);
 
   useEffect(() => { setActive(-1); }, [debounced]);
@@ -147,6 +166,8 @@ export default function LocationAutocomplete({
       s.kind === "city"
         ? { label, cityId: s.cityId, city: label }
         : { label, subdivision: s.label },
+      // community and MLS subdivision both search by subdivision; the server
+      // expands a community name to all of its MLS records
     );
   }
 
@@ -172,7 +193,6 @@ export default function LocationAutocomplete({
     if (e.key === "Escape") { setOpen(false); setActive(-1); }
   }
 
-  const cityCount = suggestions.filter((s) => s.kind === "city").length;
   const showList = open && suggestions.length > 0;
   const browsing = debounced.trim().length < 2;
 
@@ -202,41 +222,34 @@ export default function LocationAutocomplete({
 
       {showList && (
         <ul className="loc__menu" id={listId} role="listbox" aria-label="Locations">
-          {cityCount > 0 && <li className="loc__group" role="presentation">{browsing ? "Browse by Town" : "Cities"}</li>}
-          {suggestions.map((s, i) =>
-            s.kind === "neighborhood" && i === cityCount ? (
-              <li key="nb-head-and-first" role="presentation" className="loc__group-wrap">
-                <span className="loc__group" role="presentation">Neighborhoods</span>
-                <button
-                  type="button"
-                  id={`${inputId}-opt-${i}`}
-                  role="option"
-                  aria-selected={i === active}
-                  className={`loc__option${i === active ? " is-active" : ""}`}
-                  onMouseEnter={() => setActive(i)}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => choose(s)}
-                >
-                  {s.label}
-                </button>
-              </li>
-            ) : (
-              <li key={`${s.kind}-${s.label}`} role="presentation">
-                <button
-                  type="button"
-                  id={`${inputId}-opt-${i}`}
-                  role="option"
-                  aria-selected={i === active}
-                  className={`loc__option${i === active ? " is-active" : ""}`}
-                  onMouseEnter={() => setActive(i)}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => choose(s)}
-                >
-                  {s.label}
-                </button>
-              </li>
-            ),
-          )}
+          {suggestions.map((s, i) => {
+            const groupStart = i === 0 || suggestions[i - 1].kind !== s.kind;
+            const group =
+              s.kind === "community"
+                ? "Lakewood Ranch Communities"
+                : s.kind === "city"
+                  ? browsing ? "Browse by Town" : "Cities"
+                  : "MLS Subdivisions";
+            return (
+              <Fragment key={`${s.kind}-${s.label}`}>
+                {groupStart && <li className="loc__group" role="presentation">{group}</li>}
+                <li role="presentation">
+                  <button
+                    type="button"
+                    id={`${inputId}-opt-${i}`}
+                    role="option"
+                    aria-selected={i === active}
+                    className={`loc__option loc__option--${s.kind}${i === active ? " is-active" : ""}`}
+                    onMouseEnter={() => setActive(i)}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => choose(s)}
+                  >
+                    {s.label}
+                  </button>
+                </li>
+              </Fragment>
+            );
+          })}
         </ul>
       )}
     </div>

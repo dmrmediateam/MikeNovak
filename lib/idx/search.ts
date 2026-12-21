@@ -5,6 +5,8 @@ import { normalizeListingSummary, RawIdxListing } from './normalize';
 import { AddressSuggestion, IdxApiError, ListingSummary, SearchFilters, SearchResponse } from './types';
 import { CORE_MARKET_CITIES, MARKET_CITIES } from './config';
 import { getResidentialTypes } from './propertyTypeIndex';
+import { getLocationIndex } from './locations';
+import { communityTerms, LWR_ZIPS, resolveCommunity, subdivisionMatches } from '@/lib/communityMls';
 
 const SEARCH_REVALIDATE_SECONDS = 900;
 const POOL_REVALIDATE_SECONDS = 3600;
@@ -75,6 +77,72 @@ const cachedTargetedSearch = unstable_cache(
   ['idx-targeted-search-v1'],
   { revalidate: SEARCH_REVALIDATE_SECONDS, tags: ['idx-search'] },
 );
+
+/*
+ * Community search: a marketing name ("Country Club East") expanded to every
+ * MLS subdivision that belongs to it (see lib/communityMls.ts).
+ *
+ * First the include terms go straight to aw_subdivision. If the feed treats
+ * that as an exact match and nothing comes back, the MLS's own subdivision
+ * list is filtered with the same terms and each real name is queried. Results
+ * are then held to the community (exclude terms) and to Lakewood Ranch ZIPs.
+ * Cached for 30 minutes per community and status, so a community page and
+ * every filter change on it share one set of API calls.
+ */
+const COMMUNITY_REVALIDATE_SECONDS = 1800;
+const COMMUNITY_MAX_SUBDIVISIONS = 10;
+
+async function querySubdivisions(names: string[], propStatus: string | undefined): Promise<ListingSummary[]> {
+  const lists: ListingSummary[][] = [];
+  for (let i = 0; i < names.length; i += POOL_CONCURRENCY) {
+    const batch = names.slice(i, i + POOL_CONCURRENCY);
+    lists.push(
+      ...(await Promise.all(
+        batch.map((name) =>
+          idxRequest<Record<string, unknown>>('/clients/searchquery', {
+            query: { aw_subdivision: name, propStatus, limit: IDX_RESULT_CAP },
+            retries: 1,
+          })
+            .then(rawToListings)
+            .catch((error) => {
+              if (isRateLimitedError(error)) throw error;
+              return [] as ListingSummary[];
+            }),
+        ),
+      )),
+    );
+  }
+  return deduplicate(lists);
+}
+
+const cachedCommunitySearch = unstable_cache(
+  async (slug: string, propStatus: string | undefined) => {
+    const { include } = communityTerms(slug);
+    let listings = await querySubdivisions(include, propStatus);
+    let belongs = listings.filter((l) => subdivisionMatches(slug, l.address.subdivision));
+    if (belongs.length === 0) {
+      const index = await getLocationIndex().catch(() => ({ neighborhoods: [] as string[] }));
+      const names = index.neighborhoods
+        .filter((n) => subdivisionMatches(slug, n))
+        .slice(0, COMMUNITY_MAX_SUBDIVISIONS);
+      if (names.length) {
+        listings = await querySubdivisions(names, propStatus);
+        belongs = listings.filter((l) => !l.address.subdivision || subdivisionMatches(slug, l.address.subdivision));
+      }
+    }
+    // Keep to Lakewood Ranch ZIPs unless that would empty an otherwise good set
+    const inRanch = belongs.filter((l) => LWR_ZIPS.has(l.address.postalCode.slice(0, 5)));
+    return inRanch.length ? inRanch : belongs;
+  },
+  ['idx-community-search-v1'],
+  { revalidate: COMMUNITY_REVALIDATE_SECONDS, tags: ['idx-search'] },
+);
+
+/** Active listings in one Lakewood Ranch community (by slug), newest first */
+export async function getCommunityListings(slug: string, limit = 6): Promise<{ listings: ListingSummary[]; total: number }> {
+  const all = await searchListings({ subdivision: slug, status: 'active', sort: 'newest', pageSize: limit });
+  return { listings: all.listings, total: all.totalCount };
+}
 
 function deduplicate(lists: ListingSummary[][]): ListingSummary[] {
   const seen = new Set<string>();
@@ -179,8 +247,12 @@ export async function searchListings(filters: SearchFilters): Promise<SearchResp
 
   let listings: ListingSummary[];
 
+  const community = filters.subdivision ? resolveCommunity(filters.subdivision) : undefined;
+
   try {
-    if (hasLocationFilter) {
+    if (community) {
+      listings = await cachedCommunitySearch(community.slug, statusParam(status));
+    } else if (hasLocationFilter) {
       // One targeted request powers both the results and autocomplete. Next's
       // data cache also deduplicates repeated searches for the same term.
       listings = await cachedTargetedSearch({

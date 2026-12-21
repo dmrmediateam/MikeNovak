@@ -31,12 +31,18 @@ export default function HomeClassic({
         moreCommunities={mapRegions.filter((r) => !r.slug).map((r) => r.name).sort((a, b) => a.localeCompare(b))}
       />
 
-      {/* ============ MEET MIKE: Piano Black band, right under the hero ============ */}
+      {/* ============ MEET MIKE: white editorial band, right under the hero ============ */}
       <section className="living" id="about" aria-labelledby="about-title">
         <div className="living__grid lp-container">
           <figure className="living__media reveal">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={content.about.image} alt={content.brand.name} loading="lazy" />
+            <div className="living__photo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={content.about.image} alt={content.brand.name} loading="lazy" />
+            </div>
+            <figcaption className="living__caption">
+              <strong>{content.brand.name}</strong>
+              <span>{content.brand.tagline}</span>
+            </figcaption>
           </figure>
           <div className="living__text">
             <p className="living__sub reveal">{content.about.subtitle}</p>
@@ -46,7 +52,17 @@ export default function HomeClassic({
               .map((block, i) => (
                 <p key={i} className="living__lead reveal" data-delay="100">{block.text}</p>
               ))}
-            <ul className="living__points reveal" data-delay="150">
+            {content.stats && (
+              <dl className="living__stats reveal" data-delay="150">
+                {content.stats.map((stat) => (
+                  <div className="living__stat" key={stat.label}>
+                    <dt className="living__stat-value">{stat.value}</dt>
+                    <dd className="living__stat-label">{stat.label}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <ul className="living__points reveal" data-delay="200">
               {content.about.blocks
                 .filter((b) => b.heading)
                 .map((block) => (
@@ -56,21 +72,11 @@ export default function HomeClassic({
                   </li>
                 ))}
             </ul>
-            {content.stats && (
-              <dl className="living__stats reveal" data-delay="200">
-                {content.stats.map((stat) => (
-                  <div className="living__stat" key={stat.label}>
-                    <dt className="living__stat-value">{stat.value}</dt>
-                    <dd className="living__stat-label">{stat.label}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
             <div className="living__actions reveal" data-delay="250">
               <a href={content.cta.buttonHref} className="living__btn">{content.cta.buttonLabel}</a>
               {content.contact?.phone && (
                 <a href={`tel:${content.contact.phone.replace(/[^0-9+]/g, "")}`} className="living__phone">
-                  {content.contact.phone}
+                  <span>Call or text</span> {content.contact.phone}
                 </a>
               )}
             </div>

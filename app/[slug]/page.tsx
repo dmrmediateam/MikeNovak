@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import SubPageView from "@/components/SubPageView";
 import { getFeaturedListings, mergeFeatured } from "@/lib/idxbroker";
 import { idxConfigured } from "@/lib/idx/config";
+import { getCommunityListings } from "@/lib/idx/search";
 import { site } from "@/content/site";
 
 export function generateStaticParams() {
@@ -12,6 +13,9 @@ export function generateStaticParams() {
 }
 
 export const dynamicParams = false;
+
+// Community pages carry live MLS listings; rebuild them every 30 minutes
+export const revalidate = 1800;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -30,5 +34,17 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     page.type === "listings" || page.showListings
       ? mergeFeatured(await getFeaturedListings(), site.featured?.listings)
       : null;
-  return <SubPageView idxEnabled={idxConfigured()} liveListings={liveListings} content={site} page={page} />;
+  const communityHomes =
+    page.community && idxConfigured()
+      ? await getCommunityListings(page.community, 6).catch(() => null)
+      : null;
+  return (
+    <SubPageView
+      idxEnabled={idxConfigured()}
+      liveListings={liveListings}
+      communityHomes={communityHomes}
+      content={site}
+      page={page}
+    />
+  );
 }

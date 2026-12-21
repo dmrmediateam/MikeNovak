@@ -77,8 +77,9 @@ export default async function ListingsPage({ searchParams }: Params) {
   return (
     <SiteChrome content={site}>
       <SearchHero
-        community={typeof params.subdivision === "string" ? params.subdivision : ""}
-        sub="Every active listing across Lakewood Ranch, updated from the MLS."
+        community=""
+        chips={false}
+        sub="Every active listing across Lakewood Ranch, Sarasota and Bradenton, updated from Stellar MLS."
       />
       <section className="solid-section sx-body">
         <div className="lp-container lp-vertical-paddings" style={{ paddingTop: 0 }}>
@@ -106,8 +107,8 @@ export default async function ListingsPage({ searchParams }: Params) {
 
 /* Page header: aerial band with the search panel overlapping its lower edge,
    plus quick links to Mike's communities. A community param retitles it. */
-function SearchHero({ community, sub }: { community: string; sub: string }) {
-  const featured = site.communities ?? [];
+function SearchHero({ community, sub, chips = true }: { community: string; sub: string; chips?: boolean }) {
+  const featured = chips ? site.communities ?? [] : [];
   return (
     <section className="sx-hero" aria-labelledby="sx-title">
       {/* eslint-disable-next-line @next/next/no-img-element */}

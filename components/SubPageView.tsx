@@ -5,7 +5,9 @@ import ListingsSearchPlaceholder from "@/components/ListingsSearchPlaceholder";
 import RecentClosings from "@/components/RecentClosings";
 import PropertySearchExperience from "@/components/PropertySearchExperience";
 import ValuationWizard from "@/components/ValuationWizard";
+import CommunityHomes from "@/components/CommunityHomes";
 import type { Listing, SiteContent, SubPage } from "@/content/site";
+import type { ListingSummary } from "@/lib/idx/types";
 
 /** Interior page: banner hero + editorial sections, or search/connect/listings variants */
 export default function SubPageView({
@@ -13,12 +15,15 @@ export default function SubPageView({
   page,
   liveListings,
   idxEnabled = false,
+  communityHomes = null,
 }: {
   content: SiteContent;
   page: SubPage;
   liveListings?: Listing[] | null;
   /** True when the deployment has an IDX Broker key configured */
   idxEnabled?: boolean;
+  /** Live MLS listings for a community page (null before IDX is connected) */
+  communityHomes?: { listings: ListingSummary[]; total: number } | null;
 }) {
   const listings = liveListings ?? content.featured?.listings ?? [];
   const searchHref = content.pages.find((p) => p.type === "search")
@@ -71,6 +76,9 @@ export default function SubPageView({
           </div>
         </section>
       )}
+
+      {/* ============ COMMUNITY LISTINGS (live MLS) ============ */}
+      {page.community && <CommunityHomes name={page.title} homes={communityHomes} />}
 
       {/* ============ BODY ============ */}
       {page.type === "search" ? (

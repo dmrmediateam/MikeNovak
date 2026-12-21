@@ -10,6 +10,9 @@ import { filtersFromParams, paramsFromFilters } from "@/lib/idx/filterParams";
 import { trackSearch } from "@/lib/tracking/useTracking";
 import type { SearchFilters, SearchResponse } from "@/lib/idx/types";
 import { site } from "@/content/site";
+import { allCommunities, resolveCommunity } from "@/lib/communityMls";
+
+const MIKE_COMMUNITIES = allCommunities.filter((c) => c.mike);
 
 /* ==========================================================================
    Search results browser. The page SSRs the first response for SEO; this
@@ -123,9 +126,50 @@ export default function ListingsBrowser({
   const first = totalCount === 0 ? 0 : (page - 1) * pageSize + 1;
   const last = Math.min(page * pageSize, totalCount);
 
+  const community = resolveCommunity(filters.subdivision);
+  const placeName = community?.name ?? filters.subdivision ?? filters.city ?? undefined;
+  const pickCommunity = (name?: string) =>
+    applyFilters({ address: undefined, city: undefined, cityId: undefined, postalCode: undefined, subdivision: name });
+
   return (
     <div className="idx-browser">
+
       <SearchFiltersBar filters={filters} onApply={applyFilters} propertyTypeOptions={propertyTypeOptions} />
+
+      <nav className="idx-communities" aria-label="Search by community">
+        <button
+          type="button"
+          className={`sx-chip${!filters.subdivision && !filters.city && !filters.address ? " is-active" : ""}`}
+          onClick={() => pickCommunity(undefined)}
+        >
+          All of Lakewood Ranch
+        </button>
+        {MIKE_COMMUNITIES.map((c) => {
+          const active = community?.slug === c.slug;
+          return (
+            <button
+              type="button"
+              key={c.slug}
+              className={`sx-chip${active ? " is-active" : ""}`}
+              aria-pressed={active}
+              onClick={() => pickCommunity(c.name)}
+            >
+              {c.name}
+            </button>
+          );
+        })}
+      </nav>
+
+      <div className="idx-results-head">
+        <h2 className="idx-results-head__title">
+          {placeName ? <>Homes for sale in {placeName}</> : <>Homes for sale across Lakewood Ranch</>}
+        </h2>
+        {community?.hasPage && (
+          <a className="idx-results-head__link" href={`/${community.slug}`}>
+            About {community.name} &rarr;
+          </a>
+        )}
+      </div>
 
       {response?.rateLimited && (
         <p className="idx-browser__notice">
@@ -153,10 +197,12 @@ export default function ListingsBrowser({
             : "No listings match these filters yet. Adjust the filters or reach out and we will search the full MLS for you."}
       </p>
 
-      <div className={`listings-grid${loading ? " listings-grid--loading" : ""}`}>
-        {response?.listings.map((listing) => (
-          <IdxListingCard listing={listing} key={`${listing.idxId}-${listing.listingId}`} />
-        ))}
+      <div className={`listings-grid${loading ? " listings-grid--loading" : ""}`} aria-busy={loading}>
+        {loading && !response?.listings.length
+          ? Array.from({ length: 6 }, (_, i) => <div className="idx-skeleton" key={i} aria-hidden="true" />)
+          : response?.listings.map((listing) => (
+              <IdxListingCard listing={listing} key={`${listing.idxId}-${listing.listingId}`} />
+            ))}
       </div>
 
       {response && response.totalPages > 1 && (
@@ -188,17 +234,18 @@ function SearchFiltersBar({
   onApply: (next: Partial<SearchFilters>) => void;
   propertyTypeOptions?: string[];
 }) {
-  const [location, setLocation] = useState(
-    filters.subdivision ?? filters.city ?? filters.address ?? "",
-  );
+  const locationLabel = () =>
+    resolveCommunity(filters.subdivision)?.name ?? filters.subdivision ?? filters.city ?? filters.address ?? filters.postalCode ?? "";
+  const [location, setLocation] = useState(locationLabel);
 
   useEffect(() => {
-    setLocation(filters.subdivision ?? filters.city ?? filters.address ?? "");
-  }, [filters.subdivision, filters.city, filters.address]);
+    setLocation(locationLabel());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filters.subdivision, filters.city, filters.address, filters.postalCode]);
 
   /** Replace the whole location group so a new pick never stacks on the old */
   const applyLocation = (next: Partial<SearchFilters>) =>
-    onApply({ address: undefined, city: undefined, cityId: undefined, subdivision: undefined, ...next });
+    onApply({ address: undefined, city: undefined, cityId: undefined, subdivision: undefined, postalCode: undefined, ...next });
 
   return (
     <div className="idx-filters">
@@ -212,14 +259,14 @@ function SearchFiltersBar({
           }
           onSubmit={(raw) => {
             const sel = freeTextSelection(raw);
-            applyLocation({ city: sel.city, address: sel.address });
+            applyLocation({ city: sel.city, address: sel.address, subdivision: sel.subdivision, postalCode: sel.postalCode });
           }}
         />
         <button
           type="button"
           onClick={() => {
             const sel = freeTextSelection(location);
-            applyLocation({ city: sel.city, address: sel.address });
+            applyLocation({ city: sel.city, address: sel.address, subdivision: sel.subdivision, postalCode: sel.postalCode });
           }}
           aria-label="Search"
         >

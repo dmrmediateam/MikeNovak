@@ -3,6 +3,17 @@
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import type { SiteContent } from "@/content/site";
 import type { Community } from "@/content/communities";
+import { resolveCommunity } from "@/lib/communityMls";
+
+const PRICES: { label: string; min?: number; max?: number }[] = [
+  { label: "Any price" },
+  { label: "Under $600K", max: 600000 },
+  { label: "$600K – $1M", min: 600000, max: 1000000 },
+  { label: "$1M – $2M", min: 1000000, max: 2000000 },
+  { label: "$2M+", min: 2000000 },
+];
+
+const QUICK = ["Country Club East", "The Lake Club", "Esplanade at Azario", "Wild Blue at Waterside"];
 
 /* ==========================================================================
    Homepage hero: full-height aerial film, one centered headline
@@ -30,6 +41,8 @@ export default function HeroLuxe({
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
+  const [price, setPrice] = useState(0);
+  const [priceOpen, setPriceOpen] = useState(false);
   const boxRef = useRef<HTMLFormElement>(null);
   const listId = useId();
 
@@ -50,21 +63,25 @@ export default function HeroLuxe({
     };
   }, [hero.video]);
 
-  // Community names go to the subdivision filter, ZIPs to postalCode, the rest to address
+  // Community names go to the subdivision filter (the server expands them to
+  // every MLS subdivision record), ZIPs to postalCode, the rest to address.
   const go = (q: string) => {
     q = q.trim();
-    if (!q) {
-      window.location.href = "/listings";
-      return;
-    }
-    const names = [...communities.map((c) => c.name), ...moreCommunities];
-    const lower = q.toLowerCase();
-    const community = names.find((n) => n.toLowerCase() === lower) ?? names.find((n) => n.toLowerCase().includes(lower));
     const params = new URLSearchParams();
-    if (/^\d{5}$/.test(q)) params.set("postalCode", q);
-    else if (community) params.set("subdivision", community.replace(/ at Waterside$/, ""));
-    else params.set("address", q);
-    window.location.href = `/listings?${params.toString()}`;
+    if (q) {
+      const community =
+        resolveCommunity(q) ??
+        resolveCommunity([...communities.map((c) => c.name), ...moreCommunities].find((n) => n.toLowerCase().includes(q.toLowerCase())));
+      if (/^\d{5}$/.test(q)) params.set("postalCode", q);
+      else if (community) params.set("subdivision", community.name);
+      else if (/\d/.test(q)) params.set("address", q);
+      else params.set("city", q);
+    }
+    const band = PRICES[price];
+    if (band.min) params.set("minPrice", String(band.min));
+    if (band.max) params.set("maxPrice", String(band.max));
+    const qs = params.toString();
+    window.location.href = qs ? `/listings?${qs}` : "/listings";
   };
 
   // Suggestions: matching communities, plus a "search for what you typed" row
@@ -95,13 +112,16 @@ export default function HeroLuxe({
   }, [communities, moreCommunities, query]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open && !priceOpen) return;
     const onDown = (e: PointerEvent) => {
-      if (!boxRef.current?.contains(e.target as Node)) setOpen(false);
+      if (!boxRef.current?.contains(e.target as Node)) {
+        setOpen(false);
+        setPriceOpen(false);
+      }
     };
     document.addEventListener("pointerdown", onDown);
     return () => document.removeEventListener("pointerdown", onDown);
-  }, [open]);
+  }, [open, priceOpen]);
 
   const onSearch = (e: FormEvent) => {
     e.preventDefault();
@@ -182,7 +202,10 @@ export default function HeroLuxe({
               setOpen(true);
               setActive(-1);
             }}
-            onFocus={() => setOpen(true)}
+            onFocus={() => {
+              setOpen(true);
+              setPriceOpen(false);
+            }}
             onKeyDown={onKeyDown}
             placeholder={content.searchBar.placeholder}
             autoComplete="off"
@@ -192,7 +215,49 @@ export default function HeroLuxe({
             aria-autocomplete="list"
             aria-activedescendant={expanded && active >= 0 ? `${listId}-${active}` : undefined}
           />
-          <button type="submit">Search</button>
+          <div className="hx__price">
+            <button
+              type="button"
+              className="hx__price-btn"
+              aria-haspopup="listbox"
+              aria-expanded={priceOpen}
+              onClick={() => {
+                setPriceOpen((v) => !v);
+                setOpen(false);
+              }}
+              onKeyDown={(e) => e.key === "Escape" && setPriceOpen(false)}
+            >
+              <span>{PRICES[price].label}</span>
+              <svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
+            </button>
+            {priceOpen && (
+              <ul className="hx__price-menu" role="listbox" aria-label="Price range">
+                {PRICES.map((p, i) => (
+                  <li
+                    key={p.label}
+                    role="option"
+                    aria-selected={i === price}
+                    className={i === price ? "is-selected" : undefined}
+                    tabIndex={0}
+                    onClick={() => {
+                      setPrice(i);
+                      setPriceOpen(false);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setPrice(i);
+                        setPriceOpen(false);
+                      } else if (e.key === "Escape") setPriceOpen(false);
+                    }}
+                  >
+                    {p.label}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <button type="submit" className="hx__go">Search</button>
 
           {expanded && (
             <div className="hx__suggest">
@@ -237,6 +302,16 @@ export default function HeroLuxe({
             </div>
           )}
         </form>
+
+        <nav className="hx__quick" aria-label="Popular searches">
+          <span className="hx__quick-label">Popular</span>
+          {QUICK.map((name) => (
+            <a key={name} href={`/listings?subdivision=${encodeURIComponent(name)}`}>
+              {name.replace(/ at Waterside$/, "")}
+            </a>
+          ))}
+          <a href="/listings?sort=newest">Newest listings</a>
+        </nav>
       </div>
     </section>
   );

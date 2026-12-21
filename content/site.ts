@@ -63,6 +63,8 @@ export interface SubPage {
   /** Alternating image/text split sections */
   sections?: { heading: string; text: string; image?: string }[];
   cta?: { label: string; href: string };
+  /** Lakewood Ranch community slug: the page shows that community's live MLS listings */
+  community?: string;
   /** Append the client's listings grid to a standard page (e.g. buy) */
   showListings?: boolean;
   /** Render the working property search (filters + results) on this page */
@@ -367,7 +369,7 @@ const communityPages: SubPage[] = [...communities, ...moreCommunities].map((c) =
   heroImage: c.heroImage ?? (lowResSigns.has(c.slug) ? "/video/hero-poster.jpg" : c.image),
   intro: c.page.intro,
   sections: c.page.sections,
-  searchPanel: { kicker: "Homes for Sale", title: `Search ${c.name}` },
+  community: c.slug,
   cta: { label: `Ask Mike About ${c.name}`, href: "/connect" },
 }));
 
