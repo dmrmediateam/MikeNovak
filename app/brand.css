@@ -1718,3 +1718,81 @@ html .ld__facts--top { margin-top: 0; gap: 10px 36px; }
   .ld__gallery { padding-left: 0; padding-right: 0; }
   .ld__gallery .lg__thumbs { padding: 8px 16px 0; }
 }
+
+/* ---- Areas map: zoom out to see the whole state ---- */
+.lmap__stage { position: relative; width: 100%; overflow: clip; overflow-clip-margin: 40px; touch-action: pan-x pan-y; }
+.lmap__layer-lwr, .lmap__fl { will-change: transform, opacity; }
+.lmap__fl { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lmap__legend { transition: opacity 0.4s ease; }
+.is-out .lmap__legend { opacity: 0; }
+.lmap__zoom {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--pewter);
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(14, 15, 16, 0.08);
+}
+.lmap__zoom button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  font: 300 26px/1 var(--body-font);
+  color: var(--navy);
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.lmap__zoom button + button { border-top: 1px solid var(--pewter); }
+.lmap__zoom button:hover:not(:disabled) { background: var(--navy); color: #fff; }
+.lmap__zoom button:disabled { color: var(--pewter); cursor: default; }
+.lmap__fl-land path { fill: var(--map-context); stroke: #fff; stroke-width: 2.5; stroke-linejoin: round; }
+.lmap__fl-land path.is-home { fill: color-mix(in srgb, var(--navy) 22%, white); }
+.lmap__fl-sea {
+  font: italic 400 38px var(--display-font);
+  letter-spacing: 0.12em;
+  text-anchor: middle;
+  fill: color-mix(in srgb, var(--cool-gray) 60%, white);
+}
+.lmap__fl-city circle { fill: var(--cool-gray); }
+.lmap__fl-city text {
+  font: 600 32px var(--body-font);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-anchor: middle;
+  fill: var(--cool-gray);
+}
+.lmap__fl-home { cursor: zoom-in; outline: none; }
+.lmap__fl-home circle { fill: var(--navy); stroke: #fff; stroke-width: 5; }
+.lmap__fl-home .lmap__fl-pulse {
+  fill: var(--navy);
+  stroke: none;
+  opacity: 0.3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fl-pulse 2.4s ease-out infinite;
+}
+.lmap__fl-city.is-left text { text-anchor: end; }
+.lmap__fl-home text {
+  font: 700 46px var(--display-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  fill: var(--piano);
+  stroke: #fff;
+  stroke-width: 8px;
+  paint-order: stroke;
+}
+.lmap__fl-home:focus-visible circle { stroke: var(--celestial); }
+@keyframes fl-pulse {
+  0% { transform: scale(1); opacity: 0.35; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lmap__fl-home .lmap__fl-pulse { animation: none; }
+}
+@media (max-width: 900px) {
+  .lmap__stage { overflow-clip-margin: 1px; }
+}

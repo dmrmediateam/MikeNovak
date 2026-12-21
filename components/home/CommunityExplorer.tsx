@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { communityTagLabels, type Community, type CommunityTag } from "@/content/communities";
 import { MAP_VIEWBOX, communitySearchHref, mapRegions, type MapRegion } from "@/content/lwr-map";
+import { FL_CITIES, FL_COUNTIES, FL_LWR, FL_VIEWBOX } from "@/content/florida-map";
 
 /* ==========================================================================
    "Our Areas of Expertise": the Lakewood Ranch map beside a grid of Mike's
@@ -63,6 +64,127 @@ function RegionLabel({ region, featured }: { region: MapRegion; featured: boolea
   );
 }
 
+
+/* ---------- Zoom: Lakewood Ranch out to the whole state ----------
+   One value t runs from 0 (the community map) to 1 (all of Florida). The
+   state map scales down from 14x around Lakewood Ranch while the community
+   map shrinks into the Lakewood Ranch dot, so zooming reads as one camera
+   pulling back. Buttons ease to the next step; trackpad pinch (ctrl+wheel)
+   and two-finger touch pinch drive t directly. Plain scrolling is left alone. */
+const FL_ZOOM = 14;
+const FX = (FL_LWR[0] / 1670) * 100;
+const FY = (FL_LWR[1] / 2405) * 100;
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+const smooth = (a: number, b: number, v: number) => {
+  const x = clamp01((v - a) / (b - a));
+  return x * x * (3 - 2 * x);
+};
+
+function useMapZoom() {
+  const [t, setT] = useState(0);
+  const tRef = useRef(0);
+  const raf = useRef(0);
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  const set = (v: number) => {
+    tRef.current = clamp01(v);
+    setT(tRef.current);
+  };
+  const animateTo = (target: number) => {
+    cancelAnimationFrame(raf.current);
+    const from = tRef.current;
+    const to = clamp01(target);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const dur = reduce ? 1 : 900 * Math.max(0.35, Math.abs(to - from));
+    const start = performance.now();
+    const tick = (now: number) => {
+      const k = Math.min(1, (now - start) / dur);
+      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      set(from + (to - from) * e);
+      if (k < 1) raf.current = requestAnimationFrame(tick);
+    };
+    raf.current = requestAnimationFrame(tick);
+  };
+  const step = (dir: 1 | -1) => {
+    const stops = [0, 0.5, 1];
+    const cur = tRef.current;
+    const next = dir > 0 ? stops.find((s) => s > cur + 0.01) ?? 1 : [...stops].reverse().find((s) => s < cur - 0.01) ?? 0;
+    animateTo(next);
+  };
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    // Trackpad pinch arrives as ctrl+wheel; ordinary wheel scrolling passes through
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      cancelAnimationFrame(raf.current);
+      set(tRef.current + e.deltaY * 0.01);
+    };
+    const pts = new Map<number, { x: number; y: number }>();
+    let base = 0;
+    let baseT = 0;
+    const dist = () => {
+      const [a, b] = [...pts.values()];
+      return Math.hypot(a.x - b.x, a.y - b.y);
+    };
+    const down = (e: PointerEvent) => {
+      if (e.pointerType !== "touch") return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2) {
+        base = dist();
+        baseT = tRef.current;
+        cancelAnimationFrame(raf.current);
+      }
+    };
+    const move = (e: PointerEvent) => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2 && base > 0) {
+        // fingers together = zoom out; a full pinch covers the whole range
+        set(baseT + Math.log(base / dist()) / Math.log(FL_ZOOM) * 2.2);
+      }
+    };
+    const up = (e: PointerEvent) => {
+      pts.delete(e.pointerId);
+      if (pts.size < 2 && base > 0) {
+        base = 0;
+        // settle on the nearer end so the map never rests half-faded
+        const v = tRef.current;
+        if (v > 0.02 && v < 0.98) animateTo(v < 0.5 ? 0 : 1);
+      }
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    el.addEventListener("pointerdown", down);
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("pointerdown", down);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointercancel", up);
+      cancelAnimationFrame(raf.current);
+    };
+  }, []);
+
+  const cam = Math.pow(FL_ZOOM, 1 - t); // state map scale
+  const lwrStyle: React.CSSProperties = {
+    transform: `translate(${t * (FX - 50)}%, ${t * (FY - 50)}%) scale(${cam / FL_ZOOM})`,
+    opacity: 1 - smooth(0.18, 0.5, t),
+    pointerEvents: t < 0.4 ? undefined : "none",
+  };
+  const flStyle: React.CSSProperties = {
+    transformOrigin: `${FX}% ${FY}%`,
+    transform: `scale(${cam})`,
+    opacity: smooth(0.12, 0.45, t),
+    pointerEvents: t > 0.4 ? "auto" : "none",
+  };
+  return { t, out: t > 0.4, step, animateTo, stageRef, lwrStyle, flStyle };
+}
+
 export default function CommunityExplorer({
   communities,
   eyebrow = "Lakewood Ranch Communities",
@@ -88,6 +210,7 @@ export default function CommunityExplorer({
     [communities, morePages],
   );
   const [hovered, setHovered] = useState<string | null>(null);
+  const zoom = useMapZoom();
   const [inView, setInView] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
 
@@ -166,9 +289,12 @@ export default function CommunityExplorer({
 
         <div className="lmap">
           {/* ---------- The map ---------- */}
-          <figure className="lmap__figure">
+          <figure className={`lmap__figure${zoom.out ? " is-out" : ""}`}>
+            <div className="lmap__stage" ref={zoom.stageRef}>
             <svg
-              className="lmap__svg"
+              className="lmap__svg lmap__layer-lwr"
+              style={zoom.lwrStyle}
+              aria-hidden={zoom.out || undefined}
               viewBox={MAP_VIEWBOX}
               role="group"
               aria-label={`Map of ${eyebrow}. Mike's communities are highlighted; every community links to homes for sale.`}
@@ -221,6 +347,55 @@ export default function CommunityExplorer({
                 <text y="34">N</text>
               </g>
             </svg>
+
+            {/* Zoomed out: where Lakewood Ranch sits in Florida */}
+            <svg
+              className="lmap__fl"
+              viewBox={FL_VIEWBOX}
+              role="img"
+              aria-label="Map of Florida showing Lakewood Ranch in Manatee and Sarasota counties, between Tampa and Sarasota"
+              style={zoom.flStyle}
+              aria-hidden={!zoom.out || undefined}
+            >
+              <g className="lmap__fl-land">
+                {FL_COUNTIES.map((c) => (
+                  <path key={c.id} d={c.d} className={c.name ? "is-home" : undefined} />
+                ))}
+              </g>
+              <text className="lmap__fl-sea" x="560" y="1420">Gulf of Mexico</text>
+              <text className="lmap__fl-sea" x="1560" y="900">Atlantic</text>
+              {FL_CITIES.filter((c) => c.name !== "Sarasota" && c.name !== "Tampa").map((c) => (
+                <g key={c.name} className="lmap__fl-city">
+                  <circle cx={c.x} cy={c.y} r="9" />
+                  <text x={c.x} y={c.y - 22}>{c.name}</text>
+                </g>
+              ))}
+              {FL_CITIES.filter((c) => c.name === "Tampa").map((c) => (
+                <g key={c.name} className="lmap__fl-city is-left">
+                  <circle cx={c.x} cy={c.y} r="9" />
+                  <text x={c.x - 24} y={c.y + 11}>{c.name}</text>
+                </g>
+              ))}
+              <a
+                href="#communities"
+                className="lmap__fl-home"
+                tabIndex={zoom.out ? 0 : -1}
+                aria-label="Zoom back in to Lakewood Ranch"
+                onClick={(e) => {
+                  e.preventDefault();
+                  zoom.animateTo(0);
+                }}
+              >
+                <circle className="lmap__fl-pulse" cx={FL_LWR[0]} cy={FL_LWR[1]} r="26" />
+                <circle cx={FL_LWR[0]} cy={FL_LWR[1]} r="16" />
+                <text x={FL_LWR[0] + 34} y={FL_LWR[1] + 10}>Lakewood Ranch</text>
+              </a>
+            </svg>
+            <div className="lmap__zoom" role="group" aria-label="Map zoom">
+              <button type="button" aria-label="Zoom in" title="Zoom in" disabled={zoom.t <= 0.001} onClick={() => zoom.step(-1)}>+</button>
+              <button type="button" aria-label="Zoom out to see Florida" title="Zoom out" disabled={zoom.t >= 0.999} onClick={() => zoom.step(1)}>&minus;</button>
+            </div>
+            </div>
             <figcaption className="lmap__legend">
               <span><i className="lmap__key lmap__key--featured" /> Mike&apos;s communities</span>
               <span><i className="lmap__key" /> More Lakewood Ranch communities</span>
