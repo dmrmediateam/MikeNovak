@@ -1,0 +1,286 @@
+{
+ "slug": "nosey-neighbor",
+ "kind": "core",
+ "oldUrl": "https://lakewoodranchlifestyle.com/nosey-neighbor/",
+ "title": "Your neighbor just sold their house for $3,600,000",
+ "heroSub": "Your neighbor's recent home sale has caused quite a stir in the neighborhood!",
+ "metaTitle": "Nosey Neighbor - Mike Novak",
+ "metaDescription": "Your neighbor's recent home sale has caused quite a stir in the neighborhood!",
+ "cover": null,
+ "published": "",
+ "modified": "",
+ "blocks": [
+  {
+   "k": "img",
+   "src": "/legacy/mike-novak-200xauto-fit-fd8366.png",
+   "alt": "Mike Novak "
+  },
+  {
+   "k": "ul",
+   "items": [
+    "[THE STORY](#story)",
+    "[OVERVIEW](#overview)",
+    "[GALLERY](#gallery)",
+    "[941-899-5466](tel:941-899-5466)"
+   ]
+  },
+  {
+   "k": "kicker",
+   "text": "{ADDRESS}"
+  },
+  {
+   "k": "h2",
+   "text": "Here's the story"
+  },
+  {
+   "k": "p",
+   "text": "We take pride in our commitment to delivering exceptional results for our clients. The recent sale of 505 Parnassus Ave is a testament to our dedication to excellence in every aspect of the real estate process."
+  },
+  {
+   "k": "img",
+   "src": "/legacy/image-placeholder-28-ed4e45.jpg",
+   "alt": ""
+  },
+  {
+   "k": "h3",
+   "text": "Initial Consultation"
+  },
+  {
+   "k": "p",
+   "text": "It all began with an initial consultation, where we sat down with the homeowners to understand their unique needs, goals, and expectations. Armed with this valuable insight, we devised a tailored marketing strategy designed to showcase the property's best features and attract qualified buyers."
+  },
+  {
+   "k": "img",
+   "src": "/legacy/image-placeholder-291-913948.jpg",
+   "alt": ""
+  },
+  {
+   "k": "h3",
+   "text": "Listing Process"
+  },
+  {
+   "k": "p",
+   "text": "From professional photography and virtual tours to targeted online advertising and open house events, we left no stone unturned in our efforts to maximize exposure and generate interest in the property. Our team worked tirelessly to ensure that every aspect of the selling process was executed with precision and care."
+  },
+  {
+   "k": "img",
+   "src": "/legacy/image-placeholder-10-fe44c9.jpg",
+   "alt": ""
+  },
+  {
+   "k": "h3",
+   "text": "Successful close"
+  },
+  {
+   "k": "p",
+   "text": "Thanks to our strategic approach and meticulous attention to detail, we were able to secure multiple offers for the property. Through skilled negotiation, **we were able to secure a final sale price that exceeded the homeowner's expectations.**"
+  },
+  {
+   "k": "h2",
+   "text": "$350,000 over asking price!"
+  },
+  {
+   "k": "p",
+   "text": "This successful sale is a testament to the dedication, expertise, and unwavering commitment of our team."
+  },
+  {
+   "k": "h3",
+   "text": "60"
+  },
+  {
+   "k": "p",
+   "text": "Professional photos"
+  },
+  {
+   "k": "h3",
+   "text": "2"
+  },
+  {
+   "k": "p",
+   "text": "Property videos"
+  },
+  {
+   "k": "h3",
+   "text": "36"
+  },
+  {
+   "k": "p",
+   "text": "Offers"
+  },
+  {
+   "k": "h3",
+   "text": "18"
+  },
+  {
+   "k": "p",
+   "text": "Days on market"
+  },
+  {
+   "k": "h3",
+   "text": "17,000"
+  },
+  {
+   "k": "p",
+   "text": "Views on social media"
+  },
+  {
+   "k": "h3",
+   "text": "$3,600,000"
+  },
+  {
+   "k": "p",
+   "text": "Sold price"
+  },
+  {
+   "k": "gallery",
+   "images": [
+    {
+     "src": "/legacy/condo-building-placeholder-12-autox320-fit-84be85.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/condo-building-placeholder-04-autox320-fit-f2be32.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/condo-building-placeholder-06-1-autox320-fit-39a7c3.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/image-placeholder-26-1-autox320-fit-110ae1.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/image-placeholder-291-1-autox320-fit-4d4ea6.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/condo-building-placeholder-06-autox320-fit-82f03f.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/image-placeholder-18-autox320-fit-48cdcb.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/condo-building-placeholder-07-autox320-fit-2f7baf.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/image-placeholder-27-1-autox320-fit-829255.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/condo-building-placeholder-09-autox320-fit-dcda05.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/image-placeholder-22-autox320-fit-79cbaf.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/condo-building-placeholder-11-autox320-fit-ef7ad5.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/condo-building-placeholder-12-autox320-fit-84be85.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/condo-building-placeholder-04-autox320-fit-f2be32.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/condo-building-placeholder-06-1-autox320-fit-39a7c3.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/image-placeholder-26-1-autox320-fit-110ae1.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/image-placeholder-291-1-autox320-fit-4d4ea6.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/condo-building-placeholder-06-autox320-fit-82f03f.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/image-placeholder-18-autox320-fit-48cdcb.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/condo-building-placeholder-07-autox320-fit-2f7baf.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/image-placeholder-27-1-autox320-fit-829255.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/condo-building-placeholder-09-autox320-fit-dcda05.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/image-placeholder-22-autox320-fit-79cbaf.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/condo-building-placeholder-11-autox320-fit-ef7ad5.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/condo-building-placeholder-12-autox320-fit-84be85.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/condo-building-placeholder-04-autox320-fit-f2be32.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/condo-building-placeholder-06-1-autox320-fit-39a7c3.jpg",
+     "alt": "Slider Image"
+    },
+    {
+     "src": "/legacy/image-placeholder-26-1-autox320-fit-110ae1.jpg",
+     "alt": "Slider Image"
+    }
+   ]
+  },
+  {
+   "k": "h2",
+   "text": "_\"We are proud to have played a role in helping our clients achieve their real estate goals and look forward to continuing to deliver outstanding results for all our clients in the future.\"_"
+  },
+  {
+   "k": "h2",
+   "text": "Get Your Home's Value Now"
+  },
+  {
+   "k": "img",
+   "src": "/legacy/mike-novak-120xauto-fit-497d8d.jpg",
+   "alt": "Mike_novak"
+  },
+  {
+   "k": "h4",
+   "text": "Mike Novak"
+  },
+  {
+   "k": "kicker",
+   "text": "REALTOR®"
+  },
+  {
+   "k": "h2",
+   "text": "Find Out What Your Home Could Be Worth"
+  },
+  {
+   "k": "p",
+   "text": "Now's the perfect time to find out what your own home could be worth in today's market. Simply fill out the form to receive a complimentary home valuation report and gain valuable insights into the current value of your property. Don't miss out on this opportunity to discover the potential value of your home!"
+  },
+  {
+   "k": "img",
+   "src": "/legacy/mike-novak-1-200xauto-fit-893465.png",
+   "alt": "Mike Novak  (1)"
+  }
+ ]
+}

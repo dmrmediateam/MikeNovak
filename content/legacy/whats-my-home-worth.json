@@ -1,0 +1,64 @@
+{
+ "slug": "whats-my-home-worth",
+ "kind": "core",
+ "oldUrl": "https://lakewoodranchlifestyle.com/whats-my-home-worth/",
+ "title": "Find Out Your Home's Worth",
+ "heroSub": "Curious about your property's market value? Let me provide a comprehensive analysis tailored to your home, giving you the insights needed to make informed decisions and maximize its potential.",
+ "metaTitle": "What’s My Home Worth? | Mike Novak Real Estate",
+ "metaDescription": "Find out your home’s market value with Mike Novak. Get a free, accurate estimate today.",
+ "cover": null,
+ "published": "",
+ "modified": "",
+ "blocks": [
+  {
+   "k": "kicker",
+   "text": "Home Valuation"
+  },
+  {
+   "k": "h2",
+   "text": "Accurate Property Insights"
+  },
+  {
+   "k": "p",
+   "text": "I specialize in delivering precise and detailed home valuations tailored to the local real estate market. Whether you're planning to sell or simply exploring your property's potential, my valuation process ensures you have a clear understanding of its worth."
+  },
+  {
+   "k": "p",
+   "text": "Fill out the form to get started today."
+  },
+  {
+   "k": "h2",
+   "text": "Our Valuation Promise"
+  },
+  {
+   "k": "p",
+   "text": "Discover the Advantages of Partnering with Mike Novak to Value Your Home"
+  },
+  {
+   "k": "steps",
+   "items": [
+    {
+     "n": "01",
+     "title": "Market Insight & Analysis",
+     "text": [
+      "With deep knowledge of the local real estate market, I monitor trends, analyze data, and assess buyer behavior to provide a valuation that aligns with current dynamics."
+     ]
+    },
+    {
+     "n": "02",
+     "title": "Personalized Approach",
+     "text": [
+      "Your goals and needs are my priority. I craft valuation strategies specifically designed to reflect your property’s unique features and market potential."
+     ]
+    },
+    {
+     "n": "03",
+     "title": "Innovative Marketing",
+     "text": [
+      "Highlight your property with visually stunning materials and targeted campaigns. From professional photography to tailored online marketing, I ensure your home captures the attention it deserves."
+     ]
+    }
+   ]
+  }
+ ]
+}

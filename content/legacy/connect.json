@@ -1,0 +1,35 @@
+{
+ "slug": "connect",
+ "kind": "core",
+ "oldUrl": "https://lakewoodranchlifestyle.com/contact-us/",
+ "title": "Get in Touch",
+ "heroSub": "Thank you for considering me for your real estate needs. Whether you're buying, selling, or just exploring your options, I’m here to provide personalized guidance and expert advice.",
+ "metaTitle": "Contact Mike Novak | Real Estate Expert in Lakewood Ranch",
+ "metaDescription": "Get in touch with Mike Novak for all your real estate needs. Experience top-notch service in Lakewood Ranch.",
+ "cover": null,
+ "published": "",
+ "modified": "",
+ "blocks": [
+  {
+   "k": "p",
+   "text": "Feel free to reach out through any of the contact options on this page—I’m always happy to help."
+  },
+  {
+   "k": "slot",
+   "slot": "form",
+   "heading": "Send us a message"
+  },
+  {
+   "k": "h2",
+   "text": "Contact info"
+  },
+  {
+   "k": "ul",
+   "items": [
+    "[Call or text: 941-899-5466](tel:941-899-5466)",
+    "[Email: mikenovakrealtor@gmail.com](mailto:mikenovakrealtor@gmail.com)",
+    "[Address: 8334 Market St, Lakewood Ranch, FL 34202](https://maps.app.goo.gl/kq1vD1BzgE1Ziku89)"
+   ]
+  }
+ ]
+}

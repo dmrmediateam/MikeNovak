@@ -1,0 +1,120 @@
+{
+ "slug": "sell",
+ "kind": "core",
+ "oldUrl": "https://lakewoodranchlifestyle.com/sell-with-us/",
+ "title": "Unlock Your Property's True Potential",
+ "heroSub": "Achieve maximum value with personalized strategies and dedicated support every step of the way.",
+ "metaTitle": "Sell Your Home with Mike Novak | Expert Real Estate Services",
+ "metaDescription": "Trust Mike Novak to sell your home quickly and for the best price. Expert service in Lakewood Ranch.",
+ "cover": null,
+ "published": "",
+ "modified": "",
+ "blocks": [
+  {
+   "k": "img",
+   "src": "/legacy/mike-novak-2-edac32.jpg",
+   "alt": "mike_novak (2)"
+  },
+  {
+   "k": "kicker",
+   "text": "SELL WITH CONFIDENCE"
+  },
+  {
+   "k": "h2",
+   "text": "Effortless Solutions for Selling Your Home"
+  },
+  {
+   "k": "p",
+   "text": "Selling your home is a major milestone, and I am here to make the process smooth, rewarding, and stress-free. With over 28 years of real estate expertise, I provide a personalized and strategic approach that maximizes your property's value while addressing your unique goals."
+  },
+  {
+   "k": "p",
+   "text": "From accurate market analysis to expert guidance throughout the transaction, I ensure every step is handled with care and professionalism, delivering the results you deserve."
+  },
+  {
+   "k": "h2",
+   "text": "MY Selling Process"
+  },
+  {
+   "k": "p",
+   "text": "Guiding you every step of the way."
+  },
+  {
+   "k": "steps",
+   "items": [
+    {
+     "n": "01",
+     "title": "Initial Consultation",
+     "text": [
+      "I’ll work with you to discuss your selling goals, timeline, and preferences to create a plan tailored to your needs."
+     ]
+    },
+    {
+     "n": "02",
+     "title": "Property Preparation",
+     "text": [
+      "After evaluating your property, I’ll coordinate repairs and professional luxury home staging to enhance its appeal and maximize value."
+     ]
+    },
+    {
+     "n": "03",
+     "title": "Strategic Pricing",
+     "text": [
+      "Using market insights and local expertise, I’ll set a competitive listing price to attract buyers and maximize your return."
+     ]
+    },
+    {
+     "n": "04",
+     "title": "Targeted Marketing",
+     "text": [
+      "I’ll design a marketing strategy to showcase your property through professional photography, virtual tours, and strategic advertising."
+     ]
+    },
+    {
+     "n": "05",
+     "title": "Negotiation",
+     "text": [
+      "I’ll handle negotiations with precision, ensuring you get the best possible terms and guiding you through every offer."
+     ]
+    },
+    {
+     "n": "06",
+     "title": "Closing and Beyond",
+     "text": [
+      "From contract to closing, I’ll coordinate with all parties to ensure a smooth process and support you until the sale is finalized."
+     ]
+    }
+   ]
+  },
+  {
+   "k": "img",
+   "src": "/legacy/exterior-70-5a3aa9.jpg",
+   "alt": "exterior (70)"
+  },
+  {
+   "k": "kicker",
+   "text": "Empower Your Real Estate Journey"
+  },
+  {
+   "k": "h2",
+   "text": "Unlocking Maximum Value From Your Home Sale"
+  },
+  {
+   "k": "p",
+   "text": "Selling your home doesn’t have to be overwhelming. Whether it’s your first sale or you’re a seasoned seller, this guide offers expert insights and proven strategies to help you confidently navigate the process and unlock your property’s full potential."
+  },
+  {
+   "k": "slot",
+   "slot": "sold",
+   "heading": "Recently Solds",
+   "intro": "See Some Amazing Properties I Just Sold."
+  },
+  {
+   "k": "slot",
+   "slot": "testimonials",
+   "heading": "What My clients say",
+   "kicker": "Testimonials",
+   "intro": "Discover Stories of Success and Satisfaction"
+  }
+ ]
+}

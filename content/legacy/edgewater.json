@@ -1,0 +1,127 @@
+{
+ "slug": "edgewater",
+ "kind": "community",
+ "oldUrl": "https://lakewoodranchlifestyle.com/communities/lakewood-ranch/edgewater/",
+ "title": "Edgewater",
+ "heroSub": null,
+ "metaTitle": "Edgewater - Mike Novak",
+ "metaDescription": "Explore Edgewater Village in Lakewood Ranch—326 custom homes & luxury condos on 160-acre Lake Uihlein with maintenance-free options.",
+ "cover": null,
+ "published": "",
+ "modified": "",
+ "blocks": [
+  {
+   "k": "kicker",
+   "text": "On the map"
+  },
+  {
+   "k": "h2",
+   "text": "Edgewater, Lakewood Ranch, FL Map"
+  },
+  {
+   "k": "p",
+   "text": "Locals and visitors of the Arbor Grande neighborhood can utilize Arbor Grande Lane in the northern part of the community to enter the area."
+  },
+  {
+   "k": "p",
+   "text": "[Get Driving Directions to Arbor Grande, Lakewood Ranch, FL](https://goo.gl/maps/3SGizTasNLQwEHWc9?coh=178571&entry=tt)"
+  },
+  {
+   "k": "map",
+   "src": "https://www.google.com/maps/d/embed?mid=1mrpKsd-wkPtMzZ9W08ezDkj-OhB_5Ug&ehbc=2E312F"
+  },
+  {
+   "k": "kicker",
+   "text": "Overview"
+  },
+  {
+   "k": "h2",
+   "text": "Edgewater Village, Lakewood Ranch: Intimate Lakeside Living with Five Distinct Neighborhoods"
+  },
+  {
+   "k": "p",
+   "text": "In Lakewood Ranch’s Edgewater Village, 326 custom homes create a close-knit atmosphere across five distinct neighborhoods. This carefully designed residential development emphasizes variety and choice for discerning buyers, offering everything from traditional single-family homes to luxury lakeside condominiums overlooking the expansive 160-acre [Lake Uihlein](https://manatee.wateratlas.usf.edu/waterbodies/lakes/50365/lake-uihlein)."
+  },
+  {
+   "k": "p",
+   "text": "Edgewater Village presents three neighborhoods dedicated to traditional residences: Edgewater Sound, Edgewater Cove, and Edgewater Point. These areas accommodate single-family homes, carriage homes, and paired properties."
+  },
+  {
+   "k": "p",
+   "text": "For those seeking maintenance-free living, Edgewater Village offers two luxury condominium communities: The Moorings and WaterCrest. Developers positioned these developments to capitalize on scenic views of Lake Uihlein."
+  },
+  {
+   "k": "p",
+   "text": "Mike Novak has walked every street in Edgewater Village and knows how it stacks up against other Lakewood Ranch communities. He’ll give you the real story."
+  },
+  {
+   "k": "slot",
+   "slot": "listings",
+   "heading": "Featured Listings",
+   "intro": "Check out the hottest new listings Edgewater has to offer!"
+  },
+  {
+   "k": "h2",
+   "text": "Edgewater Village Lakewood Ranch FAQs"
+  },
+  {
+   "k": "faq",
+   "items": [
+    {
+     "q": "What makes Edgewater Village different from other Lakewood Ranch communities?",
+     "a": [
+      {
+       "k": "p",
+       "text": "Edgewater Village distinguishes itself with its controlled size, five distinct neighborhoods, and proximity to the 160-acre Lake Uihlein."
+      }
+     ]
+    },
+    {
+     "q": "What neighborhoods make up Edgewater Village?",
+     "a": [
+      {
+       "k": "p",
+       "text": "Edgewater Village comprises five distinct neighborhoods. Edgewater Sound, Edgewater Cove, and Edgewater Point feature single-family homes, carriage homes, and paired properties. The Moorings and WaterCrest provide luxury condominium living with views of Lake Uihlein."
+      }
+     ]
+    },
+    {
+     "q": "Are there condominiums available in Edgewater Village?",
+     "a": [
+      {
+       "k": "p",
+       "text": "Yes, Edgewater Village offers two luxury condominium communities: The Moorings and WaterCrest. With expansive views of Lake Uihlein, they offer maintenance-free living with scenic waterfront vistas."
+      }
+     ]
+    },
+    {
+     "q": "What types of homes can I find in Edgewater Village?",
+     "a": [
+      {
+       "k": "p",
+       "text": "Edgewater Village accommodates a variety of residential options, including single-family homes, carriage homes, paired properties, and luxury condominiums."
+      }
+     ]
+    },
+    {
+     "q": "Is Edgewater Village a gated community?",
+     "a": [
+      {
+       "k": "p",
+       "text": "Information about gating and security features varies by neighborhood within Edgewater Village. For specific details about security, access, and amenities in each of the five neighborhoods, contact Mike Novak, who brings extensive knowledge of Lakewood Ranch communities and can answer detailed questions about Edgewater Village’s features."
+      }
+     ]
+    },
+    {
+     "q": "What amenities does Edgewater Village offer?",
+     "a": [
+      {
+       "k": "p",
+       "text": "As an intimate community within the larger Lakewood Ranch master plan, Edgewater Village residents enjoy access to its broader amenities while benefiting from their neighborhood’s close-knit atmosphere and proximity to Lake Uihlein."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

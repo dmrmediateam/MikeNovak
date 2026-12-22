@@ -1,0 +1,852 @@
+[
+ {
+  "slug": "alcove",
+  "kind": "community",
+  "title": "Alcove",
+  "metaTitle": "Alcove - Mike Novak",
+  "metaDescription": "Welcome to The Alcove at Waterside, an exclusive lakeside enclave within the heart of Lakewood Ranch, Florida.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "arbor-grande",
+  "kind": "community",
+  "title": "Arbor Grande",
+  "metaTitle": "Arbor Grande - Mike Novak",
+  "metaDescription": "Discover Arbor Grande, Lakewood Ranch, a gated community that blends resort-style amenities with the warmth of a connected neighborhood.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "avanti",
+  "kind": "community",
+  "title": "Avanti",
+  "metaTitle": "Avanti - Mike Novak",
+  "metaDescription": "With Mike Novak’s in-depth market insight and local expertise, finding your home in Avanti at Waterside becomes a seamless, rewarding experience.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "bridgewater",
+  "kind": "community",
+  "title": "Bridgewater",
+  "metaTitle": "Bridgewater - Mike Novak",
+  "metaDescription": "Welcome to Bridgewater of Lakewood Ranch, a picturesque gated community that captures the charm of Mediterranean design and the warmth of Florida.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "calusa-country-club",
+  "kind": "community",
+  "title": "Calusa Country Club",
+  "metaTitle": "Calusa Country Club - Mike Novak",
+  "metaDescription": "With multiple housing options, Calusa Country Club offers an inclusive, upscale lifestyle designed for active homeowners.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "central-park",
+  "kind": "community",
+  "title": "Central Park",
+  "metaTitle": "Central Park - Mike Novak",
+  "metaDescription": "Central Park is a gated community of 800 homes across 380 acres in Lakewood Ranch, where family-friendly living meets Florida’s natural beauty.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "country-club-east",
+  "kind": "community",
+  "title": "Country Club East",
+  "metaTitle": "Country Club East - Mike Novak",
+  "metaDescription": "Welcome to Country Club East. In this guide we will explore the local market including listings, schools, businesses, and more.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "cresswind",
+  "kind": "community",
+  "title": "Cresswind",
+  "metaTitle": "Cresswind - Mike Novak",
+  "metaDescription": "Discover Cresswind at Lakewood Ranch, active 55+ living with 648 homes, SmartFIT gym, pickleball courts & resort-style lakeside amenities.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "del-webb",
+  "kind": "community",
+  "title": "Del Webb",
+  "metaTitle": "Del Webb - Mike Novak",
+  "metaDescription": "Explore Del Webb Lakewood Ranch, 55+ maintenance-free homes, 21,000 sq ft clubhouse, pickleball, on-site dining & active adult lifestyle.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "del-webb-catalina",
+  "kind": "community",
+  "title": "Del Web Catalina",
+  "metaTitle": "Del Webb Catalina - Mike Novak",
+  "metaDescription": "Del Webb Catalina in Lakewood Ranch is a premier active adult community designed for those seeking a vibrant, active 55+ lifestyle in Southwest Florida.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "edgewater",
+  "kind": "community",
+  "title": "Edgewater",
+  "metaTitle": "Edgewater - Mike Novak",
+  "metaDescription": "Explore Edgewater Village in Lakewood Ranch—326 custom homes & luxury condos on 160-acre Lake Uihlein with maintenance-free options.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "esplanade",
+  "kind": "community",
+  "title": "Esplanade",
+  "metaTitle": "Esplanade - Mike Novak",
+  "metaDescription": "Homes for sale in Esplanade, Lakewood Ranch with options ranging from maintenance-free villas to spacious single-family estates.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "esplanade-at-azario",
+  "kind": "community",
+  "title": "Esplanade at Azario",
+  "metaTitle": "Esplanade at Azario - Mike Novak",
+  "metaDescription": "Azario blends resort-style amenities, luxury homes, and an exceptional golf experience into one of Florida’s most sought-after lifestyles.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "greenbrook",
+  "kind": "community",
+  "title": "Greenbrook",
+  "metaTitle": "Greenbrook - Mike Novak",
+  "metaDescription": "Explore Greenbrook in Lakewood Ranch, 10 villages, eco-friendly homes, Greenbrook Walk condos & Adventure Park near Main Street.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "harmony",
+  "kind": "community",
+  "title": "Harmony",
+  "metaTitle": "Harmony - Mike Novak",
+  "metaDescription": "Discover Harmony at Lakewood Ranch, maintenance-free Mattamy townhomes with resort pool, fitness center & prime location near CORE.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "indigo",
+  "kind": "community",
+  "title": "Indigo",
+  "metaTitle": "Indigo - Mike Novak",
+  "metaDescription": "Explore Indigo in Lakewood Ranch—gated Neal Communities homes (2016–present) with resort pool, fitness center & pickleball courts.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "lakehouse-cove",
+  "kind": "community",
+  "title": "Lakehouse Cove at Waterside",
+  "metaTitle": "Waterside Lakehouse Cove - Mike Novak",
+  "metaDescription": "Discover Waterside Lakehouse Cove in Lakewood Ranch—626 lakefront homes, water taxi to Waterside Place & resort-style amenities on Kingfisher Lake.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "lakewood-national",
+  "kind": "community",
+  "title": "Lakewood National",
+  "metaTitle": "Lakewood National - Mike Novak",
+  "metaDescription": "Lakewood National is a low-maintenance residential golf community in Lakewood Ranch built around the Arnold Palmer–designed championship course.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "lorraine-lakes",
+  "kind": "community",
+  "title": "Lorraine Lakes",
+  "metaTitle": "Lorraine Lakes - Mike Novak",
+  "metaDescription": "Explore Lorraine Lakes at Lakewood Ranch, maintenance-included homes with lawn care, cable & internet plus resort pool, tiki bar & pickleball.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "mallory-park",
+  "kind": "community",
+  "title": "Mallory Park - Mike Novak",
+  "metaTitle": "Mallory Park - Mike Novak",
+  "metaDescription": "Explore Mallory Park in Lakewood Ranch, gated DiVosta homes (2016–2021), resort pool, pickleball & walkable to B.D. Gullett Elementary.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "monterey",
+  "kind": "community",
+  "title": "Monterey",
+  "metaTitle": "Monterey - Mike Novak",
+  "metaDescription": "Explore Monterey at Lakewood Ranch, gated Toll Brothers luxury homes (2,517–4,987 sq ft) with resort pool, fitness center & top schools nearby.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "nautique",
+  "kind": "community",
+  "title": "Nautique",
+  "metaTitle": "Nautique - Mike Novak",
+  "metaDescription": "Nautique is one of the Lakewood Ranch communities where residents can walk to Waterside Place restaurants, shops, farmers markets, and events.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "park-east",
+  "kind": "community",
+  "title": "Park East Azario",
+  "metaTitle": "Park East Azario - Mike Novak",
+  "metaDescription": "Explore Park East at Azario, Taylor Morrison single-family homes with lower HOA fees, resort pool & modern layouts in Lakewood Ranch.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "polo-run",
+  "kind": "community",
+  "title": "Polo Run",
+  "metaTitle": "Polo Run - Mike Novak",
+  "metaDescription": "Explore Polo Run in Lakewood Ranch, gated solar-powered homes by Lennar with maintenance-free living & resort-style amenities.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "riverwalk",
+  "kind": "community",
+  "title": "Riverwalk",
+  "metaTitle": "Riverwalk - Mike Novak",
+  "metaDescription": "Explore Riverwalk in Lakewood Ranch, established Neal Communities homes on larger lots near Main Street with mature trees & lower HOA fees.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "sapphire-point",
+  "kind": "community",
+  "title": "Sapphire Point",
+  "metaTitle": "Sapphire Point - Mike Novak",
+  "metaDescription": "Explore Sapphire Point in Lakewood Ranch, gated Pulte homes (1,433–5,300+ sq ft) with resort pool, clubhouse & scenic lakes.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "savanna",
+  "kind": "community",
+  "title": "Savanna",
+  "metaTitle": "Savanna - Mike Novak",
+  "metaDescription": "Explore Savanna in Lakewood Ranch, gated Meritage & Lennar homes on preserve lots with resort pool & energy-efficient designs.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "shellstone",
+  "kind": "community",
+  "title": "Shellstone",
+  "metaTitle": "Shellstone - Mike Novak",
+  "metaDescription": "Shellstone at Waterside brings distinctive architecture and resort-style amenities in Lakewood Ranch's rapidly growing Waterside district.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "shoreview",
+  "kind": "community",
+  "title": "Waterside Shoreview",
+  "metaTitle": "Waterside Shoreview - Mike Novak",
+  "metaDescription": "Explore Shoreview at Waterside—Pulte lakefront homes with long water views, deeded boat docks & walkable access to Waterside Place.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "solera",
+  "kind": "community",
+  "title": "Solera",
+  "metaTitle": "Solera - Mike Novak",
+  "metaDescription": "For families seeking the Lakewood Ranch lifestyle without stretching their budget, Solera delivers D.R. Horton's winning formula of quality construction and genuine value.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "star-farms",
+  "kind": "community",
+  "title": "Star Farms at Lakewood Ranch",
+  "metaTitle": "Star Farms - Mike Novak",
+  "metaDescription": "Star Farms has grown into Lakewood Ranch's largest gated community, where 2,800 homes across 1,300 acres create a multigenerational resort neighborhood.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "summerfield",
+  "kind": "community",
+  "title": "Summerfield",
+  "metaTitle": "Summerfield - Mike Novak",
+  "metaDescription": "Summerfield holds a special place in Lakewood Ranch history as the first residential village in Southwest Florida's most celebrated community.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "sweetwater",
+  "kind": "community",
+  "title": "Sweetwater at Lakewood Ranch",
+  "metaTitle": "Sweetwater - Mike Novak",
+  "metaDescription": "Discover Sweetwater Lakewood Ranch homes for sale—gated, maintenance-free living with dual amenity centers, resort pools, pickleball & new M/I Homes.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "the-country-club",
+  "kind": "community",
+  "title": "The Country Club",
+  "metaTitle": "The Country Club - Mike Novak",
+  "metaDescription": "Explore The Country Club at Lakewood Ranch—luxury golf homes, maintenance-free options & optional club membership with premier tennis, fitness & dining.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "the-isles",
+  "kind": "community",
+  "title": "The Isles",
+  "metaTitle": "The Isles - Mike Novak",
+  "metaDescription": "Explore The Isles at Lakewood Ranch by Toll Brothers, gated, maintenance-free luxury homes with resort amenities near beaches & University Parkway.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "the-lake-club",
+  "kind": "community",
+  "title": "Lake Club",
+  "metaTitle": "The Lake Club - Mike Novak",
+  "metaDescription": "Discover The Lake Club at Lakewood Ranch—exclusive gated estate homes, Tuscan-inspired design, luxury builders & 20,000 sq ft clubhouse amenities.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "wild-blue",
+  "kind": "community",
+  "title": "Wild Blue at Waterside",
+  "metaTitle": "Wild Blue - Mike Novak",
+  "metaDescription": "Discover Wild Blue at Waterside—550-acre luxury nature retreat with custom homes, 25,000 sq ft clubhouse & resort amenities near Waterside Place.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "windward",
+  "kind": "community",
+  "title": "Windward",
+  "metaTitle": "Windward - Mike Novak",
+  "metaDescription": "Explore Windward at Lakewood Ranch—British West Indies-style homes, maintenance-free living & Sarasota County location near beaches and downtown.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "woodleaf-hammock",
+  "kind": "community",
+  "title": "Woodleaf",
+  "metaTitle": "Woodleaf Hammock - Mike Novak",
+  "metaDescription": "Explore Woodleaf Hammock in Lakewood Ranch—gated family-friendly homes & townhomes by M/I and Meritage with resort pool & pickleball.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "buy",
+  "kind": "core",
+  "title": "Discover Your\nDream Home",
+  "metaTitle": "Buy Your Dream Home with Mike Novak | Expert Real Estate Services",
+  "metaDescription": "Let Mike Novak guide you in buying your dream home. Enjoy personalized, stress-free real estate services in Lakewood Ranch.",
+  "cover": null,
+  "published": "",
+  "heroSub": "With 28+ years of expertise, Mike makes real estate simple, guiding you every step of the way to find a home you'll love."
+ },
+ {
+  "slug": "connect",
+  "kind": "core",
+  "title": "Get in Touch",
+  "metaTitle": "Contact Mike Novak | Real Estate Expert in Lakewood Ranch",
+  "metaDescription": "Get in touch with Mike Novak for all your real estate needs. Experience top-notch service in Lakewood Ranch.",
+  "cover": null,
+  "published": "",
+  "heroSub": "Thank you for considering me for your real estate needs. Whether you're buying, selling, or just exploring your options, I’m here to provide personalized guidance and expert advice."
+ },
+ {
+  "slug": "free-upsizing-guide",
+  "kind": "core",
+  "title": "Unlock the Definitive Guide on how to Upsize Into A New Home",
+  "metaTitle": "Free Upsizing Guide - Mike Novak",
+  "metaDescription": "Discover the invaluable insights and practical strategies within our comprehensive guide. This guide covers everything you need to know to reach your goals.",
+  "cover": null,
+  "published": "",
+  "heroSub": "In this guide we dive into a few important things to consider before deciding to upsize into a new home."
+ },
+ {
+  "slug": "how-to-upsize-into-a-new-home",
+  "kind": "core",
+  "title": "The Definitive Guide On How To Upsize Into A New Home",
+  "metaTitle": "How To Upsize Into A New Home - Mike Novak",
+  "metaDescription": "In this guide we dive into a few important things to consider before deciding to upsize into a new home. Check it out if you are on the fence!",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "mike-novak",
+  "kind": "core",
+  "title": "Mike Novak",
+  "metaTitle": "Mike Novak - Mike Novak",
+  "metaDescription": "Learn more about Mike Novak, proud member of “The Joe Murphy Team” at Coldwell Banker of Lakewood Ranch, and your Expert Lakewood Ranch Realtor.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "moving-to-lakewood-ranch-guide",
+  "kind": "core",
+  "title": "Moving to Lakewood Ranch Guide",
+  "metaTitle": "Moving to Lakewood Ranch Guide - Mike Novak",
+  "metaDescription": "",
+  "cover": null,
+  "published": "",
+  "heroSub": "Your Complete Relocation Guide to one of Florida’s Most Sought-After Communities"
+ },
+ {
+  "slug": "nosey-neighbor",
+  "kind": "core",
+  "title": "Your neighbor just sold their house for $3,600,000",
+  "metaTitle": "Nosey Neighbor - Mike Novak",
+  "metaDescription": "Your neighbor's recent home sale has caused quite a stir in the neighborhood!",
+  "cover": null,
+  "published": "",
+  "heroSub": "Your neighbor's recent home sale has caused quite a stir in the neighborhood!"
+ },
+ {
+  "slug": "perfect-home-finder",
+  "kind": "core",
+  "title": "Your Dream Home Awaits",
+  "metaTitle": "Find Your Perfect Home | Mike Novak",
+  "metaDescription": "Let Mike Novak help you find your perfect home. Personalized service for every buyer.",
+  "cover": null,
+  "published": "",
+  "heroSub": "Find your perfect property with personalized guidance from Mike Novak."
+ },
+ {
+  "slug": "resources",
+  "kind": "core",
+  "title": "Trusted Local Guides",
+  "metaTitle": "Resources - Mike Novak",
+  "metaDescription": "Explore trusted Lakewood Ranch local guides for schools, restaurants, service providers, and moving resources to help you live with confidence.",
+  "cover": null,
+  "published": "",
+  "heroSub": "From top-rated schools to reliable service providers and moving resources, these Lakewood Ranch guides help make every transition seamless."
+ },
+ {
+  "slug": "sell",
+  "kind": "core",
+  "title": "Unlock Your Property's True Potential",
+  "metaTitle": "Sell Your Home with Mike Novak | Expert Real Estate Services",
+  "metaDescription": "Trust Mike Novak to sell your home quickly and for the best price. Expert service in Lakewood Ranch.",
+  "cover": null,
+  "published": "",
+  "heroSub": "Achieve maximum value with personalized strategies and dedicated support every step of the way."
+ },
+ {
+  "slug": "testimonials",
+  "kind": "core",
+  "title": "What my clients say",
+  "metaTitle": "Client Testimonials | Mike Novak Real Estate",
+  "metaDescription": "Read testimonials from satisfied clients of Mike Novak. Experience top-tier real estate service.",
+  "cover": null,
+  "published": "",
+  "heroSub": "Discover Stories of Success and Satisfaction"
+ },
+ {
+  "slug": "top-strategies-buyers-can-learn-from-real-estate-investors",
+  "kind": "core",
+  "title": "Top Strategies Home Buyers Can Learn from Real Estate Investors",
+  "metaTitle": "Top Strategies Buyers Can Learn From Real Estate Investors - Mike Novak",
+  "metaDescription": "From conducting thorough market research to understanding the importance of location and timing, you'll gain the insider knowledge you need to approach the home-buying process.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "unlocking-maximum-value-from-your-home-sale",
+  "kind": "core",
+  "title": "Unlocking Maximum Value From Your Home Sale",
+  "metaTitle": "Unlocking Maximum Value From Your Home Sale - Mike Novak",
+  "metaDescription": "Whether you're a first-time seller or a seasoned pro, this guide will give you the confidence and know-how to navigate the selling process like a boss.",
+  "cover": null,
+  "published": "",
+  "heroSub": null
+ },
+ {
+  "slug": "vip-home-search",
+  "kind": "core",
+  "title": "Describe your dream home!",
+  "metaTitle": "VIP Home Search | Mike Novak Real Estate",
+  "metaDescription": "Experience exclusive VIP home search services with Mike Novak. Find luxury homes in Lakewood Ranch.",
+  "cover": null,
+  "published": "",
+  "heroSub": "Start by adding the areas you are interested in, along with your desired price, number of beds, baths, etc."
+ },
+ {
+  "slug": "whats-my-home-worth",
+  "kind": "core",
+  "title": "Find Out Your Home's Worth",
+  "metaTitle": "What’s My Home Worth? | Mike Novak Real Estate",
+  "metaDescription": "Find out your home’s market value with Mike Novak. Get a free, accurate estimate today.",
+  "cover": null,
+  "published": "",
+  "heroSub": "Curious about your property's market value? Let me provide a comprehensive analysis tailored to your home, giving you the insights needed to make informed decisions and maximize its potential."
+ },
+ {
+  "slug": "10-top-renos-that-will-up-the-sale-price-of-your-home",
+  "kind": "post",
+  "title": "10 Top Reno’s That Will Up the Sale Price of Your Home",
+  "metaTitle": "10 Top Reno's That Will Up the Sale Price of Your Home - Mike Novak",
+  "metaDescription": "Here is a list of your most worthwhile renovations when it comes to getting your home ready for the market.",
+  "cover": "/legacy/little-five-points-61b30b.jpg",
+  "published": "2025-01-15",
+  "heroSub": null
+ },
+ {
+  "slug": "rent-buy-home",
+  "kind": "post",
+  "title": "Should I Rent or Buy a Home?",
+  "metaTitle": "Should I Rent or Buy a Home? - Mike Novak",
+  "metaDescription": "Should you rent or purchase a home? Find out by asking yourself the following questions in this blog.",
+  "cover": "/legacy/blog-post-3-ac6974.jpg",
+  "published": "2025-01-15",
+  "heroSub": null
+ },
+ {
+  "slug": "things-shouldnt-buying-home",
+  "kind": "post",
+  "title": "Things You Shouldn’t Do When Buying a Home",
+  "metaTitle": "Things You Shouldn't Do When Buying a Home - Mike Novak",
+  "metaDescription": "Read on to make sure you are avoiding these common mistakes and what to be aware of before you make your first offer on a property.",
+  "cover": "/legacy/blog-post-2-fa35fd.jpg",
+  "published": "2025-01-15",
+  "heroSub": null
+ },
+ {
+  "slug": "why-its-important-to-work-with-a-realtor",
+  "kind": "post",
+  "title": "Why It’s Important To Work With A Realtor",
+  "metaTitle": "Why It's Important To Work With A Realtor - Mike Novak",
+  "metaDescription": "When purchasing or selling a property, it is always a good idea to work with a professional, especially when it comes to the largest financial asset you own.",
+  "cover": "/legacy/blog-post-1-e3f76e.jpg",
+  "published": "2025-01-15",
+  "heroSub": null
+ },
+ {
+  "slug": "lakewood-ranch-real-estate-2026-guide",
+  "kind": "post",
+  "title": "Lakewood Ranch Real Estate 2026: What Buyers Should Know",
+  "metaTitle": "Lakewood Ranch Real Estate 2026: What Buyers Should Know - Mike Novak",
+  "metaDescription": "Lakewood Ranch real estate in 2026: the vibrant communities, walkable neighborhoods, and innovative new homes in Florida’s premier planned community.",
+  "cover": "/legacy/1-969619.jpg",
+  "published": "2025-12-03",
+  "heroSub": null
+ },
+ {
+  "slug": "what-are-the-best-neighborhoods-in-lakewood-ranch-for-families",
+  "kind": "post",
+  "title": "What Are the Best Neighborhoods in Lakewood Ranch for Families?",
+  "metaTitle": "What Are the Best Neighborhoods in Lakewood Ranch for Families? - Mike Novak",
+  "metaDescription": "Looking for the perfect family-friendly neighborhood in Lakewood Ranch? Top communities for families include Greenbrook, Star Farms, Lorraine Lakes, & more!",
+  "cover": "/legacy/best-neighborhoods-in-lakewood-ranch-copy-b63dba.jpg",
+  "published": "2026-01-16",
+  "heroSub": null
+ },
+ {
+  "slug": "best-gated-communities-in-lakewood-ranch-for-luxury-homes",
+  "kind": "post",
+  "title": "Best Gated Communities in Lakewood Ranch for Luxury Homes",
+  "metaTitle": "Best Gated Communities in Lakewood Ranch for Luxury Homes - Mike Novak",
+  "metaDescription": "Lakewood Ranch’s gated communities offer something special. Here’s a few of the best gated communities in Lakewood Ranch.",
+  "cover": "/legacy/gated-communities-in-lakewood-ranch-18d400.jpg",
+  "published": "2026-02-16",
+  "heroSub": null
+ },
+ {
+  "slug": "golf-course-communities-in-lakewood-ranch",
+  "kind": "post",
+  "title": "Golf Course Communities in Lakewood Ranch",
+  "metaTitle": "Golf Course Communities in Lakewood Ranch - Mike Novak",
+  "metaDescription": "Lakewood Ranch is one of the top master-planned communities in the entire country, and it's home to some of the best golf communities in the Suncoast region",
+  "cover": "/legacy/blog-banner-for-website-content-2-83bd91.jpg",
+  "published": "2026-03-12",
+  "heroSub": null
+ },
+ {
+  "slug": "top-walkable-communities-in-lakewood-ranch-ranked-by-lifestyle",
+  "kind": "post",
+  "title": "Top Walkable Communities in Lakewood Ranch (Ranked by Lifestyle)",
+  "metaTitle": "Top Walkable Communities in Lakewood Ranch (Ranked by Lifestyle) - Mike Novak",
+  "metaDescription": "If you're moving to Lakewood Ranch and walkability is high on your list, you've got excellent options. We're breaking it down here!",
+  "cover": "/legacy/top-walkable-communities-in-lakewood-ranch-ranked-by-lifestyle-ff7229.jpg",
+  "published": "2026-03-31",
+  "heroSub": null
+ },
+ {
+  "slug": "lakewood-ranch-vs-sarasota-which-is-best-for-your-lifestyle",
+  "kind": "post",
+  "title": "Lakewood Ranch vs. Sarasota: Which Is Best for Your Lifestyle?",
+  "metaTitle": "Lakewood Ranch vs. Sarasota: Which Is Best for Your Lifestyle? - Mike Novak",
+  "metaDescription": "Trying to decide between Lakewood Ranch and Sarasota? Here's everything you need to know to make the right choice for your family.",
+  "cover": "/legacy/lakewood-ranch-vs-sarasota-301135.jpg",
+  "published": "2026-04-28",
+  "heroSub": null
+ },
+ {
+  "slug": "why-everyone-is-moving-to-lakewood-ranch",
+  "kind": "post",
+  "title": "Why Everyone Is Moving to Lakewood Ranch?",
+  "metaTitle": "Why Everyone Is Moving to Lakewood Ranch? - Mike Novak",
+  "metaDescription": "Discover why everyone is moving to Lakewood Ranch, Florida. Learn about the lifestyle, communities, beaches, and amenities attracting buyers.",
+  "cover": "/legacy/lakewood-ranch-2-autox488-fit-2c2594.jpg",
+  "published": "2026-06-08",
+  "heroSub": null
+ },
+ {
+  "slug": "country-club-east-lakewood-ranch-fl",
+  "kind": "post",
+  "title": "Country Club East at Lakewood Ranch: What Buyers Need to Know",
+  "metaTitle": "Country Club East at Lakewood Ranch: What Buyers Need to Know",
+  "metaDescription": "Country Club East at Lakewood Ranch buyer's guide covering homes, HOA, golf, amenities, and more.",
+  "cover": "/legacy/country-club-east-gate-157063.jpg",
+  "published": "2026-06-30",
+  "heroSub": null
+ },
+ {
+  "slug": "should-you-buy-in-lakehouse-cove-at-waterside-what-buyers-need-to-know",
+  "kind": "post",
+  "title": "Should You Buy in LakeHouse Cove at Waterside? What Buyers Need to Know",
+  "metaTitle": "Should You Buy in LakeHouse Cove at Waterside? What Buyers Need to Know - Mike Novak",
+  "metaDescription": "",
+  "cover": "/legacy/91b001a4-936a-46bd-8ea9-b462672a0106-e24aa9.jpg",
+  "published": "2026-07-16",
+  "heroSub": null
+ },
+ {
+  "slug": "the-lake-club-lakewood-ranch-buyer-guide",
+  "kind": "post",
+  "title": "The Lake Club At Lakewood Ranch: Prices, HOA, CDD & Amenities",
+  "metaTitle": "The Lake Club At Lakewood Ranch: Prices, HOA, CDD & Amenities - Mike Novak",
+  "metaDescription": "Considering The Lake Club at Lakewood Ranch? Learn about homes, amenities, HOA and CDD fees, rules, prices, golf, location and buyer considerations.",
+  "cover": "/legacy/the-lake-club-at-waterside-in-lakewood-ranch-46b74f.jpg",
+  "published": "2026-07-28",
+  "heroSub": null
+ },
+ {
+  "slug": "wild-blue-at-waterside-lakewood-ranch-buyer-guide",
+  "kind": "post",
+  "title": "Wild Blue at Waterside, Lakewood Ranch: 2026 Buyer Guide",
+  "metaTitle": "Wild Blue at Waterside, Lakewood Ranch: 2026 Buyer Guide - Mike Novak",
+  "metaDescription": "Wild Blue at Waterside buyer guide covering 2026 home prices, HOA fees, builders, amenities, new construction and living in Lakewood Ranch, Florida.",
+  "cover": "/legacy/wild-blue-at-waterside-clubhouse-7e6fb0.jpg",
+  "published": "2026-08-28",
+  "heroSub": null
+ },
+ {
+  "slug": "wild-blue-at-waterside-vs-shellstone-compared",
+  "kind": "post",
+  "title": "Wild Blue at Waterside vs. Shellstone: Compared",
+  "metaTitle": "Wild Blue at Waterside vs. Shellstone: Compared - Mike Novak",
+  "metaDescription": "Compare Wild Blue at Waterside vs. Shellstone in Lakewood Ranch, including homes, prices, HOA fees, amenities, builders, and lifestyle differences.",
+  "cover": "/legacy/wild-blue-vs-shellstone-at-waterside-dbcefe.jpg",
+  "published": "2026-09-10",
+  "heroSub": null
+ },
+ {
+  "slug": "wild-blue-at-waterside-vs-country-club-east-which-lakewood-ranch-lifestyle-fits-you",
+  "kind": "post",
+  "title": "Wild Blue At Waterside vs. Country Club East: Which Fits You?",
+  "metaTitle": "Wild Blue At Waterside vs. Country Club East: Which Fits You? - Mike Novak",
+  "metaDescription": "Compare Wild Blue at Waterside vs. Country Club East in Lakewood Ranch, FL, including homes, amenities, golf, lifestyle, and key differences for buyers.",
+  "cover": "/legacy/chatgpt-image-sep-19-2026-08-17-28-am-1-cf295f.jpg",
+  "published": "2026-09-19",
+  "heroSub": null
+ },
+ {
+  "slug": "what-was-lakewood-ranch-before-it-was-lakewood-ranch",
+  "kind": "post",
+  "title": "What Was Lakewood Ranch Before It Was Lakewood Ranch?",
+  "metaTitle": "What Was Lakewood Ranch Before It Was Lakewood Ranch? - Mike Novak",
+  "metaDescription": "Learn the history of Lakewood Ranch, Florida, from cattle and timber land to today’s master-planned community, and what it means for relocating buyers.",
+  "cover": "/legacy/lakewood-ranch-history-before-development-ac6283.jpg",
+  "published": "2026-09-22",
+  "heroSub": null
+ },
+ {
+  "slug": "what-does-2-million-buy-in-wild-blue-at-waterside",
+  "kind": "post",
+  "title": "What Does $2 Million Buy in Wild Blue at Waterside? (2026)",
+  "metaTitle": "What Does $2 Million Buy in Wild Blue at Waterside? (2026) - Mike Novak",
+  "metaDescription": "See what an approximately $2 million budget can buy in Wild Blue at Waterside, including current inventory, new construction, homesites and builder pricing.",
+  "cover": "/legacy/wild-blue-at-waterside-neighborhood-5f333c.jpg",
+  "published": "2026-10-02",
+  "heroSub": null
+ },
+ {
+  "slug": "wild-blue-at-waterside-lot-premiums",
+  "kind": "post",
+  "title": "Wild Blue at Waterside Lot Premiums Explained",
+  "metaTitle": "Wild Blue at Waterside Lot Premiums Explained - Mike Novak",
+  "metaDescription": "Learn what can affect Wild Blue at Waterside homesite pricing, including water views, lot width, rear exposure, floor plans and total building costs.",
+  "cover": "/legacy/wild-blue-at-waterside-lot-premiums-eb3022.jpg",
+  "published": "2026-10-08",
+  "heroSub": null
+ },
+ {
+  "slug": "wild-blue-at-waterside-the-best-lot-isnt-always-the-priciest",
+  "kind": "post",
+  "title": "Wild Blue at Waterside: The Best Lot Isn't Always the Priciest",
+  "metaTitle": "Wild Blue at Waterside: The Best Lot Isn't Always the Priciest - Mike Novak",
+  "metaDescription": "The highest-priced lot isn't always the right fit. Learn how to compare Wild Blue at Waterside homesites, views, sun exposure, builders and buying remotely.",
+  "cover": "/legacy/florida-style-lakeside-planned-community-e61da4.jpg",
+  "published": "2026-10-14",
+  "heroSub": null
+ },
+ {
+  "slug": "why-the-country-club-at-lakewood-ranch-is-worth-seeing",
+  "kind": "post",
+  "title": "More Backyard, More Florida Living: Why The Country Club at Lakewood Ranch Is Worth Seeing",
+  "metaTitle": "More Backyard, More Florida Living: Why The Country Club at Lakewood Ranch Is Worth Seeing - Mike Novak",
+  "metaDescription": "Local Realtor Mike Novak explains what makes The Country Club at Lakewood Ranch stand out, from larger lots and mature landscaping to 2026 home prices.",
+  "cover": "/legacy/country-club-at-lakewood-ranch-neighborhood-e2275a.jpg",
+  "published": "2026-10-20",
+  "heroSub": null
+ },
+ {
+  "slug": "lakewood-ranch-maintenance-free-neighborhoods",
+  "kind": "post",
+  "title": "Maintenance-Included vs. Owner-Maintained Neighborhoods in Lakewood Ranch",
+  "metaTitle": "Maintenance-Included vs. Owner-Maintained Neighborhoods in Lakewood Ranch - Mike Novak",
+  "metaDescription": "Compare maintenance-included and owner-maintained neighborhoods in Lakewood Ranch, Florida, including HOA fees, CDD costs, and what buyers should know.",
+  "cover": "/legacy/lakewood-ranch-maintenance-included-f0e549.jpg",
+  "published": "2026-10-29",
+  "heroSub": null
+ },
+ {
+  "slug": "is-lorraine-lakes-at-lakewood-ranch-a-good-place-to-live-in-2026",
+  "kind": "post",
+  "title": "Living in Lorraine Lakes at Lakewood Ranch in 2026",
+  "metaTitle": "Living in Lorraine Lakes at Lakewood Ranch in 2026 - Mike Novak",
+  "metaDescription": "Explore life in Lorraine Lakes at Lakewood Ranch, from beautiful homes and resort-style amenities to HOA fees, location, and everyday living.",
+  "cover": "/legacy/lorraine-lakes-lakewood-ranch-florida-7f1b33.jpg",
+  "published": "2026-11-03",
+  "heroSub": null
+ },
+ {
+  "slug": "smart-ways-to-sell-your-lorraine-lakes-home-in-2026",
+  "kind": "post",
+  "title": "13 Smart Ways to Sell Your Lorraine Lakes Home for More",
+  "metaTitle": "13 Smart Ways to Sell Your Lorraine Lakes Home for More - Mike Novak",
+  "metaDescription": "Wondering what your Lorraine Lakes home is worth? Learn how comparable sales, floor plans, views, and competition shape your pricing strategy.",
+  "cover": "/legacy/aerial-view-of-sunny-lakeside-suburb-c08368.jpg",
+  "published": "2026-11-10",
+  "heroSub": null
+ },
+ {
+  "slug": "florida-amendment-3-lakewood-ranch-property-taxes",
+  "kind": "post",
+  "title": "How Amendment 3 Changes Lakewood Ranch Property Taxes",
+  "metaTitle": "How Amendment 3 Changes Lakewood Ranch Property Taxes - Mike Novak",
+  "metaDescription": "Florida Amendment 3 passed! Discover how the new homestead exemption expansion impacts Lakewood Ranch property tax bills starting in the 2027 tax year.",
+  "cover": "/legacy/amendment-3-florida-e10d2e.jpg",
+  "published": "2026-11-11",
+  "heroSub": null
+ },
+ {
+  "slug": "best-gated-neighborhoods-in-lakewood-ranch-florida",
+  "kind": "post",
+  "title": "Best Gated Neighborhoods in Lakewood Ranch (2026)",
+  "metaTitle": "Best Gated Neighborhoods in Lakewood Ranch (2026) - Mike Novak",
+  "metaDescription": "Explore the best gated communities in Lakewood Ranch, FL, including luxury, golf, and 55+ neighborhoods. Compare homes, amenities, HOA fees, and lifestyles.",
+  "cover": "/legacy/gated-lakeside-community-entrance-d1151b.jpg",
+  "published": "2026-11-16",
+  "heroSub": null
+ },
+ {
+  "slug": "living-in-mallory-park-lakewood-ranch",
+  "kind": "post",
+  "title": "Mallory Park at Lakewood Ranch: Everything You Need to Know Before Buying a Home",
+  "metaTitle": "Mallory Park Lakewood Ranch: 2026 Community Guide - Mike Novak",
+  "metaDescription": "Explore Mallory Park in Lakewood Ranch, FL. Learn about homes for sale, amenities, HOA and CDD fees, schools, and the 2026 real estate market.",
+  "cover": "/legacy/aerial-suburban-neighborhood-by-the-lake-a46e4a.jpg",
+  "published": "2026-11-27",
+  "heroSub": null
+ },
+ {
+  "slug": "luxury-homes-private-pools-mallory-park-lakewood-ranch",
+  "kind": "post",
+  "title": "Luxury Homes With Private Pools in Mallory Park at Lakewood Ranch",
+  "metaTitle": "Luxury Homes With Private Pools in Mallory Park at Lakewood Ranch - Mike Novak",
+  "metaDescription": "Explore luxury homes with private pools in Mallory Park at Lakewood Ranch. Discover premium homesites and outdoor living.",
+  "cover": "/legacy/mallory-park-neigborhood-2-83c409.jpg",
+  "published": "2026-12-01",
+  "heroSub": null
+ },
+ {
+  "slug": "mallory-park-at-lakewood-ranch-hoa-cdd-fees-guide",
+  "kind": "post",
+  "title": "Mallory Park at Lakewood Ranch: HOA & CDD Fees Guide - Mike Novak",
+  "metaTitle": "Mallory Park at Lakewood Ranch: HOA & CDD Fees Guide - Mike Novak",
+  "metaDescription": "Explore the cost of homeownership in Mallory Park at Lakewood Ranch, Florida, with a breakdown of HOA fees, CDD fees, property taxes, and insurance.",
+  "cover": "/legacy/mallory-park-fountain-entrance-1024x853-fit-a65485.jpg",
+  "published": "2026-12-07",
+  "heroSub": null
+ },
+ {
+  "slug": "mallory-park-vs-lorraine-lakes-lakewood-ranch",
+  "kind": "post",
+  "title": "Mallory Park vs. Lorraine Lakes Lakewood Ranch - Mike Novak",
+  "metaTitle": "Mallory Park vs. Lorraine Lakes Lakewood Ranch - Mike Novak",
+  "metaDescription": "Compare Mallory Park vs. Lorraine Lakes in Lakewood Ranch, FL. Explore homes, HOA fees and amenities to find your ideal community.",
+  "cover": "/legacy/mallory-park-and-lorraine-lakes-entrances-1024x853-fit-9aae3d.jpg",
+  "published": "2026-12-09",
+  "heroSub": null
+ }
+]

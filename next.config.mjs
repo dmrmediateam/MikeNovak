@@ -86,14 +86,17 @@ nextConfig.redirects = async () => [
   { source: "/contact-us", destination: "/connect", permanent: true },
   { source: "/buy-with-us", destination: "/buy", permanent: true },
   { source: "/sell-with-us", destination: "/sell", permanent: true },
-  { source: "/home-valuation", destination: "/sell", permanent: true },
-  { source: "/whats-my-home-worth", destination: "/sell", permanent: true },
-  { source: "/vip-home-search", destination: "/listings", permanent: true },
+  { source: "/home-valuation", destination: "/whats-my-home-worth", permanent: true },
   { source: "/my-listings", destination: "/listings", permanent: true },
   { source: "/sold-listings", destination: "/listings", permanent: true },
-  { source: "/perfect-home-finder", destination: "/buy", permanent: true },
-  { source: "/mike-novak", destination: "/#about", permanent: true },
-  { source: "/testimonials", destination: "/#about", permanent: true },
+  { source: "/curated-listings", destination: "/listings", permanent: true },
+  { source: "/properties", destination: "/listings", permanent: true },
+  { source: "/mortgage-calculator", destination: "/buy", permanent: true },
+  { source: "/privacy-policy", destination: "/legal/privacy-policy", permanent: true },
+  { source: "/accessibility", destination: "/legal/accessibility", permanent: true },
+  { source: "/category/:cat*", destination: "/blog", permanent: true },
+  // /mike-novak, /testimonials, /whats-my-home-worth, /vip-home-search, the
+  // guides and every old blog post are real pages again (content/legacy)
 ];
 
 export default nextConfig;

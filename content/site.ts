@@ -429,7 +429,7 @@ export const site: SiteContent = {
       { label: "Search Homes", href: "/listings" },
       { label: "Buy with Mike", href: "/buy" },
       { label: "Sell with Mike", href: "/sell" },
-      { label: "What's My Home Worth?", href: "/sell" },
+      { label: "What's My Home Worth?", href: "/whats-my-home-worth" },
       { label: "Blog", href: "/blog" },
       { label: "Let's Talk", href: "/connect" },
     ],

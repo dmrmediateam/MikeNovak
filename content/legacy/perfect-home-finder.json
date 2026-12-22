@@ -1,0 +1,64 @@
+{
+ "slug": "perfect-home-finder",
+ "kind": "core",
+ "oldUrl": "https://lakewoodranchlifestyle.com/perfect-home-finder/",
+ "title": "Your Dream Home Awaits",
+ "heroSub": "Find your perfect property with personalized guidance from Mike Novak.",
+ "metaTitle": "Find Your Perfect Home | Mike Novak",
+ "metaDescription": "Let Mike Novak help you find your perfect home. Personalized service for every buyer.",
+ "cover": null,
+ "published": "",
+ "modified": "",
+ "blocks": [
+  {
+   "k": "kicker",
+   "text": "Discover Your Perfect Match"
+  },
+  {
+   "k": "h2",
+   "text": "Tailored Property Recommendations"
+  },
+  {
+   "k": "p",
+   "text": "Take the first step toward your dream home. By filling out the form, you provide essential details about your ideal property. This helps Mike Novak create a curated selection of homes that align with your preferences, making your search smooth and stress-free."
+  },
+  {
+   "k": "p",
+   "text": "Fill out the form to begin your journey."
+  },
+  {
+   "k": "h2",
+   "text": "Buy with Confidence"
+  },
+  {
+   "k": "p",
+   "text": "Your trusted guide to finding the perfect home."
+  },
+  {
+   "k": "steps",
+   "items": [
+    {
+     "n": "01",
+     "title": "Market Expertise",
+     "text": [
+      "Leverage my in-depth knowledge of the real estate market to explore neighborhoods, analyze trends, and make informed decisions tailored to your goals."
+     ]
+    },
+    {
+     "n": "02",
+     "title": "Personalized Service",
+     "text": [
+      "Receive a customized approach that prioritizes your preferences. Together, we’ll discover homes that align perfectly with your lifestyle and aspirations."
+     ]
+    },
+    {
+     "n": "03",
+     "title": "Negotiation Skills",
+     "text": [
+      "With expert negotiation strategies, I’ll secure the best deal for you, ensuring a smooth and rewarding home-buying experience."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -18,9 +18,16 @@ const PRICE_LINKS: { label: string; params: Record<string, string> }[] = [
 export default function CommunityHomes({
   name,
   homes,
+  kicker = "Homes for sale",
+  title,
+  intro,
 }: {
   name: string;
   homes: { listings: ListingSummary[]; total: number } | null;
+  /** Overrides carried over from the old community page */
+  kicker?: string;
+  title?: string;
+  intro?: string;
 }) {
   const href = (extra: Record<string, string> = {}) =>
     `/listings?${new URLSearchParams({ subdivision: name, ...extra }).toString()}`;
@@ -32,10 +39,11 @@ export default function CommunityHomes({
       <div className="lp-container ch__inner">
         <div className="ch__head reveal">
           <div>
-            <p className="ch__kicker">Homes for sale</p>
+            <p className="ch__kicker">{kicker}</p>
             <h2 className="ch__title" id="ch-title">
-              {name} homes for sale
+              {title ?? `${name} homes for sale`}
             </h2>
+            {intro && <p className="ch__intro">{intro}</p>}
             <p className="ch__meta">
               {has
                 ? `${total.toLocaleString()} active ${total === 1 ? "listing" : "listings"} · updated from Stellar MLS`

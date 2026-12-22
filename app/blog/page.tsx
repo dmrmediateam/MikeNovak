@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import SiteChrome from "@/components/SiteChrome";
 import { site } from "@/content/site";
 import { blogImageUrl, getPosts } from "@/lib/blog";
+import { legacyPosts } from "@/lib/legacy";
 
 export const revalidate = 300;
 
@@ -25,7 +26,22 @@ function formatDate(iso?: string): string | null {
 }
 
 export default async function BlogIndexPage() {
-  const posts = await getPosts();
+  const sanityPosts = await getPosts();
+  // Sanity posts first, then every post carried over from the old site
+  const posts = [
+    ...sanityPosts.map((p) => ({ ...p, href: `/blog/${p.slug}`, img: p.coverImage ? blogImageUrl(p.coverImage, 900) : null })),
+    ...legacyPosts().map((p) => ({
+      slug: p.slug,
+      title: p.title,
+      excerpt: p.metaDescription,
+      publishedAt: p.published,
+      author: undefined as string | undefined,
+      category: undefined as string | undefined,
+      coverImage: undefined as { alt?: string } | undefined,
+      href: `/${p.slug}`,
+      img: p.cover,
+    })),
+  ];
 
   return (
     <SiteChrome content={site}>
@@ -52,9 +68,9 @@ export default async function BlogIndexPage() {
           ) : (
             <div className="blog-grid">
               {posts.map((post, i) => {
-                const img = post.coverImage ? blogImageUrl(post.coverImage, 900) : null;
+                const img = post.img;
                 return (
-                  <a className="blog-card reveal" data-delay={(i % 3) * 100 || undefined} href={`/blog/${post.slug}`} key={post.slug}>
+                  <a className="blog-card reveal" data-delay={(i % 3) * 100 || undefined} href={post.href} key={post.slug}>
                     <div className="blog-card__media">
                       {img ? (
                         // eslint-disable-next-line @next/next/no-img-element

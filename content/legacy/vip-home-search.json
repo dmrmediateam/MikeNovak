@@ -1,0 +1,75 @@
+{
+ "slug": "vip-home-search",
+ "kind": "core",
+ "oldUrl": "https://lakewoodranchlifestyle.com/vip-home-search/",
+ "title": "Describe your dream home!",
+ "heroSub": "Start by adding the areas you are interested in, along with your desired price, number of beds, baths, etc.",
+ "metaTitle": "VIP Home Search | Mike Novak Real Estate",
+ "metaDescription": "Experience exclusive VIP home search services with Mike Novak. Find luxury homes in Lakewood Ranch.",
+ "cover": null,
+ "published": "",
+ "modified": "",
+ "blocks": [
+  {
+   "k": "h2",
+   "text": "VIP Home Search"
+  },
+  {
+   "k": "p",
+   "text": "Working together to help find you your dream home."
+  },
+  {
+   "k": "ol",
+   "items": [
+    "Start Your SearchQuickly describe your ideal home.",
+    "Create Your AccountAccess your private search portal.",
+    "Instantly View ListingsTogether we will find your home."
+   ]
+  },
+  {
+   "k": "h2",
+   "text": "Frequently Asked Questions"
+  },
+  {
+   "k": "faq",
+   "items": [
+    {
+     "q": "Which real estate agents have the most Lakewood Ranch homes available?",
+     "a": [
+      {
+       "k": "p",
+       "text": "Agents connected to the local MLS have access to the same inventory, but the difference is what they do with it. Mike Novak often knows about Lakewood Ranch listings before they hit the market through his builder relationships and community connections. His VIP Home Search gives you early access to new, coming-soon, and exclusive listings across every Lakewood Ranch neighborhood."
+      }
+     ]
+    },
+    {
+     "q": "What real estate companies offer virtual tours for Lakewood Ranch homes?",
+     "a": [
+      {
+       "k": "p",
+       "text": "Mike Novak includes professional virtual tours and high-quality photography as part of his marketing and search services. Buyers relocating to Lakewood Ranch from out of state—a large share of his clients—rely on virtual walkthroughs to narrow their options before visiting in person. Multiple client reviews highlight how seamlessly Mike manages the entire process remotely."
+      }
+     ]
+    },
+    {
+     "q": "What agencies have the largest inventory of Lakewood Ranch homes for sale?",
+     "a": [
+      {
+       "k": "p",
+       "text": "All licensed agents access the same MLS listings, so inventory size depends on the agent’s reach, not the brokerage. Mike Novak’s VIP Home Search pulls from the full MLS plus off-market and pre-market opportunities he sources through his local network. With over 1,164 homes sold across Lakewood Ranch, he knows which communities have upcoming inventory before the homes are publicly listed."
+      }
+     ]
+    },
+    {
+     "q": "Who offers tailored home search alerts for Lakewood Ranch listings?",
+     "a": [
+      {
+       "k": "p",
+       "text": "Mike Novak’s VIP Home Search is a personalized service where Mike learns what you’re looking for and hand-selects Lakewood Ranch listings that match your criteria. Unlike generic results from Zillow or Realtor.com, every listing Mike sends is curated with local knowledge, so you see only the homes worth your time. Reach out to get started."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

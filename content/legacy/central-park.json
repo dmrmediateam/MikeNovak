@@ -1,0 +1,127 @@
+{
+ "slug": "central-park",
+ "kind": "community",
+ "oldUrl": "https://lakewoodranchlifestyle.com/communities/lakewood-ranch/central-park/",
+ "title": "Central Park",
+ "heroSub": null,
+ "metaTitle": "Central Park - Mike Novak",
+ "metaDescription": "Central Park is a gated community of 800 homes across 380 acres in Lakewood Ranch, where family-friendly living meets Florida’s natural beauty.",
+ "cover": null,
+ "published": "",
+ "modified": "",
+ "blocks": [
+  {
+   "k": "kicker",
+   "text": "On the map"
+  },
+  {
+   "k": "h2",
+   "text": "Central Park, Lakewood Ranch, FL Map"
+  },
+  {
+   "k": "p",
+   "text": "The northern section of Central Park is primarily accessible via Great Park Boulevard. Meanwhile, the southern segment’s main entry point is Central Park Boulevard."
+  },
+  {
+   "k": "p",
+   "text": "[Get Driving Directions to Central Park, Lakewood Ranch, FL](https://goo.gl/maps/fANfX7ScHgEjz4V89?coh=178571&entry=tt)"
+  },
+  {
+   "k": "map",
+   "src": "https://www.google.com/maps/d/embed?mid=1qpbQKdmFdHoRiHs6rARqxM2AQloW2I4&ehbc=2E312F"
+  },
+  {
+   "k": "kicker",
+   "text": "Overview"
+  },
+  {
+   "k": "h2",
+   "text": "Central Park, Lakewood Ranch: Five Park-Inspired Neighborhoods for Every Budget"
+  },
+  {
+   "k": "p",
+   "text": "Central Park is a gated community of 800 homes across 380 acres in Lakewood Ranch, where family-friendly living meets Florida’s natural beauty. Built between 2010 and 2017, this Grand Aurora Award–winning neighborhood offers five distinct park-themed subdivisions: Claremont Park, Longview Lake Park, Forest Park, Gramercy Park, and Piedmont Park."
+  },
+  {
+   "k": "p",
+   "text": "Each of the five neighborhoods offers a distinct character, from maintenance-free villas to spacious single-family homes, so families, young professionals, retirees, and everyone in between can find a property they love. The community’s reputation as a “family-friendly community with budget-friendly prices” reflects the diverse selection of homes available."
+  },
+  {
+   "k": "p",
+   "text": "At the heart of the community sits a stunning 10-acre park featuring a splash pad, pavilion, two dog parks, a butterfly garden, and a kids’ activity zone. Students attend B.D. Gullett Elementary School, Dr. Mona Jain Middle School, and Lakewood Ranch High School, all top-rated institutions within walking or biking distance of Central Park."
+  },
+  {
+   "k": "p",
+   "text": "Miles of restored wetlands and natural areas provide access to hiking and biking trails that active residents will love, connecting the entire community through scenic pathways."
+  },
+  {
+   "k": "slot",
+   "slot": "listings",
+   "heading": "Featured Listings",
+   "intro": "Check out the hottest new listings Central Park has to offer!"
+  },
+  {
+   "k": "h2",
+   "text": "Central Park Lakewood Ranch FAQs"
+  },
+  {
+   "k": "faq",
+   "items": [
+    {
+     "q": "What neighborhoods are in Central Park, Lakewood Ranch?",
+     "a": [
+      {
+       "k": "p",
+       "text": "Central Park encompasses five distinct neighborhoods, each named after famous American parks: Claremont Park, Longview Lake Park, Forest Park, Gramercy Park, and Piedmont Park. Each subdivision offers a unique selection of homes with varied price points, making it easier for families or couples to find the right fit for their lifestyle and budget."
+      }
+     ]
+    },
+    {
+     "q": "Is Central Park Lakewood Ranch a good place for families?",
+     "a": [
+      {
+       "k": "p",
+       "text": "Central Park is widely considered one of the best family-friendly communities in Lakewood Ranch. With top-rated schools nearby; a 10-acre park featuring kid-friendly amenities like a splash pad and activity zones; plus safe, gated neighborhoods and miles of trails, it’s designed for active families."
+      }
+     ]
+    },
+    {
+     "q": "What amenities are available in Central Park?",
+     "a": [
+      {
+       "k": "p",
+       "text": "Residents of Central Park enjoy access to a 10-acre community park with a splash pad, pavilion, two dog parks, a butterfly garden, and a kids’ activity zone. The community also features miles of restored wetlands, natural areas, and biking and hiking trails that connect all five neighborhoods."
+      }
+     ]
+    },
+    {
+     "q": "What schools serve Central Park Lakewood Ranch?",
+     "a": [
+      {
+       "k": "p",
+       "text": "Students living in Central Park attend B.D. Gullett Elementary School, Dr. Mona Jain Middle School, and Lakewood Ranch High School. All three are top-rated Lakewood Ranch schools within walking or biking distance via the community’s trail system and sidewalk network.\nIs Central Park a gated community?\nYes, Central Park is a gated community. The neighborhood features controlled access with five distinct subdivisions (Claremont Park, Longview Lake Park, Forest Park, Gramercy Park, and Piedmont Park) all within the secure gates."
+      }
+     ]
+    },
+    {
+     "q": "Does Central Park HOA cover lawn maintenance?",
+     "a": [
+      {
+       "k": "p",
+       "text": "Yes, Central Park is a maintenance-free community, with HOA fees covering lawn care, landscaping, and irrigation. This allows residents to enjoy their homes without the burden of weekly yardwork."
+      }
+     ]
+    },
+    {
+     "q": "Are there new homes for sale in Central Park, Lakewood Ranch?",
+     "a": [
+      {
+       "k": "p",
+       "text": "While Central Park is a more established community, resale homes frequently become available across all five neighborhoods. The mature landscaping and developed amenities make these homes particularly attractive to buyers seeking move-in-ready properties with character and a strong community."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

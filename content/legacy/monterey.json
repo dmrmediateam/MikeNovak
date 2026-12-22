@@ -1,0 +1,132 @@
+{
+ "slug": "monterey",
+ "kind": "community",
+ "oldUrl": "https://lakewoodranchlifestyle.com/communities/lakewood-ranch/monterey/",
+ "title": "Monterey",
+ "heroSub": null,
+ "metaTitle": "Monterey - Mike Novak",
+ "metaDescription": "Explore Monterey at Lakewood Ranch, gated Toll Brothers luxury homes (2,517–4,987 sq ft) with resort pool, fitness center & top schools nearby.",
+ "cover": null,
+ "published": "",
+ "modified": "",
+ "blocks": [
+  {
+   "k": "kicker",
+   "text": "Overview"
+  },
+  {
+   "k": "h2",
+   "text": "Monterey, Lakewood Ranch: Toll Brothers Luxury Homes from the $700,000s"
+  },
+  {
+   "k": "p",
+   "text": "Monterey is a gated Toll Brothers community featuring 113 luxury homes across two collections: Ardenna and Shearwater. Opened in February 2024, this neighborhood offers 18 floor plans ranging from 2,517 to 4,987 square feet with three to five bedrooms and extensive customization options through Toll Brothers’ Design Studio in Tampa."
+  },
+  {
+   "k": "p",
+   "text": "Toll Brothers, a Fortune 500 company and the nation’s leading luxury homebuilder since 1967, brings sophisticated construction standards and personalization. Monterey has a separate, dedicated fitness center building and a resort-style pool. Additional features include an amphitheater for community events, a pier, tennis and pickleball courts, a basketball court, fire pit areas, a playground, a community event lawn, walking trails, and a dog park."
+  },
+  {
+   "k": "p",
+   "text": "Students attend top-rated [Tatum Ridge Elementary School](https://www.sarasotacountyschools.net/tatumridge), with several private school options, including Providence Community School nearby. The gated location provides convenient access to Waterside Place, Lakewood Ranch Main Street, downtown Sarasota, and Gulf Coast beaches within 20 to 30 minutes."
+  },
+  {
+   "k": "kicker",
+   "text": "On the map"
+  },
+  {
+   "k": "h2",
+   "text": "Esplanade, Lakewood Ranch, FL Map"
+  },
+  {
+   "k": "p",
+   "text": "Malachite Drive, located in the western part of the city, serves as the main entry point to the Esplanade neighborhood in Lakewood Ranch, FL."
+  },
+  {
+   "k": "p",
+   "text": "[Get Driving Directions to Esplanade, Lakewood Ranch, FL](https://goo.gl/maps/6qFa4JW8LvBVPcFx5?coh=178571&entry=tt)"
+  },
+  {
+   "k": "map",
+   "src": "https://www.google.com/maps/d/embed?mid=11tBfzzrCwdtuSBVpCJlS-0f2HmmzS_c&ehbc=2E312F"
+  },
+  {
+   "k": "slot",
+   "slot": "listings",
+   "heading": "Featured Listings",
+   "intro": "Check out the hottest new listings Monterey has to offer!"
+  },
+  {
+   "k": "h2",
+   "text": "Monterey Lakewood Ranch FAQs"
+  },
+  {
+   "k": "faq",
+   "items": [
+    {
+     "q": "Who built the homes in Monterey, Lakewood Ranch?",
+     "a": [
+      {
+       "k": "p",
+       "text": "Toll Brothers, a Fortune 500 company and America’s leading luxury homebuilder since 1967, built all the homes in Monterey. Unlike production builders, Toll Brothers specializes in premium construction with extensive customization options through its Design Studio in Tampa, where buyers select finishes, fixtures, and upgrades with professional design consultants."
+      }
+     ]
+    },
+    {
+     "q": "What’s the difference between the Ardenna and Shearwater collections at Monterey?",
+     "a": [
+      {
+       "k": "p",
+       "text": "The Ardenna Collection offers more intimate luxury homes with bright, open floor plans. The Shearwater Collection features grander estates on generous homesites with additional space for entertainment and family gatherings. Both collections provide full access to all Monterey amenities and Toll Brothers customization options."
+      }
+     ]
+    },
+    {
+     "q": "How much are homes in Monterey Lakewood Ranch?",
+     "a": [
+      {
+       "k": "p",
+       "text": "Homes span 2,517 to 4,987 square feet with three to five bedrooms. Pricing varies based on floor plan selection, homesite location (premium for waterfront lots), and customization choices made at the Toll Brothers Design Studio. Contact Mike Novak for more details."
+      }
+     ]
+    },
+    {
+     "q": "Can I customize my Toll Brothers home at Monterey?",
+     "a": [
+      {
+       "k": "p",
+       "text": "Yes, Toll Brothers provides extensive customization through its Design Studio in Tampa. Professional design consultants help buyers select from flooring, countertops, cabinetry, lighting fixtures, tile, and upgrade packages. Buyers choose finishes and features before construction, creating personalized living spaces that reflect individual preferences."
+      }
+     ]
+    },
+    {
+     "q": "Are there waterfront lots available at Monterey Lakewood Ranch?",
+     "a": [
+      {
+       "k": "p",
+       "text": "Yes, Monterey offers waterfront homesites with water views and access to the community pier. Waterfront lots command premium pricing above base home costs. Contact Mike Novak for current waterfront lot availability and specific premiums across the Ardenna and Shearwater collections."
+      }
+     ]
+    },
+    {
+     "q": "What amenities does Monterey Lakewood Ranch have?",
+     "a": [
+      {
+       "k": "p",
+       "text": "Monterey features a separate, dedicated fitness center building with group fitness space. Additional amenities include a resort-style pool, social building with a lounge, amphitheater, pier, tennis and pickleball courts, basketball court, fire pit areas, playground, community event lawn, walking trails, and dog park."
+      }
+     ]
+    },
+    {
+     "q": "What schools serve Monterey Lakewood Ranch?",
+     "a": [
+      {
+       "k": "p",
+       "text": "Monterey is zoned for Tatum Ridge Elementary School, a top-rated Sarasota County public school with five-star ratings. Private school options nearby include Providence Community School (pre-K to 12), Sea of Strengths Academy (grades 2 to 11), and Beyond the Spectrum Education Center (pre-K to 12). Verify current school assignments through Sarasota County Schools."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

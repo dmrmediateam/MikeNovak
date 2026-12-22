@@ -1,0 +1,74 @@
+{
+ "slug": "moving-to-lakewood-ranch-guide",
+ "kind": "core",
+ "oldUrl": "https://lakewoodranchlifestyle.com/moving-to-lakewood-ranch-guide/",
+ "title": "Moving to Lakewood Ranch Guide",
+ "heroSub": "Your Complete Relocation Guide to one of Florida’s Most Sought-After Communities",
+ "metaTitle": "Moving to Lakewood Ranch Guide - Mike Novak",
+ "metaDescription": "",
+ "cover": null,
+ "published": "",
+ "modified": "",
+ "blocks": [
+  {
+   "k": "kicker",
+   "text": "Free Access"
+  },
+  {
+   "k": "img",
+   "src": "/legacy/mike-novak-lakewood-ranch-376x500-max-203ddb.jpg",
+   "alt": "Cover"
+  },
+  {
+   "k": "h2",
+   "text": "Moving to Lakewood Ranch"
+  },
+  {
+   "k": "ul",
+   "items": [
+    "Expert Advice",
+    "Moving Tips",
+    "Actionable Industry Knowledge"
+   ]
+  },
+  {
+   "k": "kicker",
+   "text": "Benefits"
+  },
+  {
+   "k": "h2",
+   "text": "Why This Guide is a Must-Have"
+  },
+  {
+   "k": "p",
+   "text": "Lakewood Ranch isn’t just another Florida neighborhood; it’s a master-planned community designed for connection, comfort, and quality of life. From award-winning schools and restaurants to golf courses and nature trails, it’s a place where every day feels like living in a resort."
+  },
+  {
+   "k": "p",
+   "text": "This guide will help you understand what makes Lakewood Ranch so special—and how to make your move smooth and stress-free."
+  },
+  {
+   "k": "p",
+   "text": "**Expert advice on:**"
+  },
+  {
+   "k": "ul",
+   "items": [
+    "**Lifestyle & Amenities**",
+    "**Neighborhood Highlights**",
+    "**Commuting & Accessibility**",
+    "**Cost of Living & Real Estate**",
+    "**Schools & Education**",
+    "**Weather & Climate**",
+    "**Tips for a Smooth Move**"
+   ]
+  },
+  {
+   "k": "slot",
+   "slot": "guide",
+   "heading": "Ready to Get Started?",
+   "kicker": "Free Access",
+   "intro": "Download your copy of our free guide now to get started!"
+  }
+ ]
+}
