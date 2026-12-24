@@ -20,6 +20,7 @@ export interface PostSummary {
   excerpt?: string
   category?: string
   author?: string
+  tags?: string[]
   publishedAt?: string
   coverImage?: SanityImageSource & { alt?: string }
 }
@@ -59,6 +60,7 @@ const SUMMARY_FIELDS = `
   excerpt,
   category,
   author,
+  tags,
   publishedAt,
   coverImage
 `
@@ -98,4 +100,12 @@ export async function getPostSlugs(): Promise<string[]> {
   } catch {
     return []
   }
+}
+
+/** "Lakewood Ranch Real Estate" -> "lakewood-ranch-real-estate": the /tag/<slug> address of a tag */
+export function tagSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
 }

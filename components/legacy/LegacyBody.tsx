@@ -203,17 +203,25 @@ export default function LegacyBody({
   blocks,
   mode,
   renderSlot,
+  headingIds,
 }: {
   blocks: LegacyBlock[];
   mode: "bands" | "article";
   renderSlot: (s: Slot) => ReactNode;
+  /** Article mode: an id for each h2, in order, so a table of contents can link to them */
+  headingIds?: string[];
 }) {
   if (mode === "article") {
+    let h2 = 0;
     return (
       <div className="lg-article">
-        {blocks.map((b, i) => (
-          <Block key={i} b={b} renderSlot={renderSlot} />
-        ))}
+        {blocks.map((b, i) =>
+          b.k === "h2" ? (
+            <h2 key={i} id={headingIds?.[h2++]} className="lg-h2"><Rich text={b.text} /></h2>
+          ) : (
+            <Block key={i} b={b} renderSlot={renderSlot} />
+          ),
+        )}
       </div>
     );
   }

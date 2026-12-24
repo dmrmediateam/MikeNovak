@@ -416,21 +416,28 @@ export const site: SiteContent = {
     ctaLabel: "Let's Talk",
     ctaHref: "/connect",
   },
+  /* Links carried over from the old site's header (its Menu dropdown, Let's
+     Talk button and listings links), pointed at each page's address here. */
   nav: {
     left: [
+      { label: "For Buyers", href: "/buy" },
+      { label: "For Sellers", href: "/sell" },
       { label: "Neighborhoods", href: "/#communities" },
-      { label: "Buy", href: "/buy" },
-      { label: "Sell", href: "/sell" },
     ],
-    right: [{ label: "Let's Talk", href: "/connect" }],
+    right: [
+      { label: "About Me", href: "/mike-novak" },
+      { label: "Let's Talk", href: "/connect" },
+    ],
     menu: [
-      { label: "Home", href: "/" },
-      { label: "Neighborhoods", href: "/#communities" },
-      { label: "Search Homes", href: "/listings" },
-      { label: "Buy with Mike", href: "/buy" },
-      { label: "Sell with Mike", href: "/sell" },
-      { label: "What's My Home Worth?", href: "/whats-my-home-worth" },
+      { label: "For Buyers", href: "/buy" },
+      { label: "For Sellers", href: "/sell" },
+      { label: "Testimonials", href: "/testimonials" },
+      { label: "Neighborhoods of Lakewood Ranch", href: "/#communities" },
+      { label: "VIP Home Search", href: "/vip-home-search" },
+      { label: "My Listings", href: "/listings" },
+      { label: "About Me", href: "/mike-novak" },
       { label: "Blog", href: "/blog" },
+      { label: "Resources", href: "/resources" },
       { label: "Let's Talk", href: "/connect" },
     ],
   },

@@ -1,56 +1,33 @@
 import type { Metadata } from "next";
 import SiteChrome from "@/components/SiteChrome";
+import PostGrid from "@/components/blog/PostGrid";
+import PostTags from "@/components/blog/PostTags";
 import { site } from "@/content/site";
-import { blogImageUrl, getPosts } from "@/lib/blog";
-import { legacyPosts } from "@/lib/legacy";
+import { allPostCards, tagCounts } from "@/lib/posts";
 
 export const revalidate = 300;
 
+/* Title, description and heading copy carried over from the old site's /blog/ */
 export const metadata: Metadata = {
-  title: `Market Insights & Blog – ${site.brand.name}`,
-  description: `Buyer and seller guidance, market updates, and neighborhood insight from ${site.footer.agentName}.`,
+  title: "Real Estate Insights & Tips | Mike Novak’s Blog",
+  description:
+    "Stay informed with Mike Novak’s real estate blog. Get expert advice and tips on buying, selling, and investing in properties.",
   alternates: { canonical: "/blog" },
 };
 
-const CATEGORY_LABELS: Record<string, string> = {
-  "buyer-tips": "Buyer Tips",
-  "seller-tips": "Seller Tips",
-  "market-updates": "Market Updates",
-  neighborhoods: "Neighborhoods",
-  lifestyle: "Lifestyle",
-};
-
-function formatDate(iso?: string): string | null {
-  if (!iso) return null;
-  return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
-}
-
 export default async function BlogIndexPage() {
-  const sanityPosts = await getPosts();
-  // Sanity posts first, then every post carried over from the old site
-  const posts = [
-    ...sanityPosts.map((p) => ({ ...p, href: `/blog/${p.slug}`, img: p.coverImage ? blogImageUrl(p.coverImage, 900) : null })),
-    ...legacyPosts().map((p) => ({
-      slug: p.slug,
-      title: p.title,
-      excerpt: p.metaDescription,
-      publishedAt: p.published,
-      author: undefined as string | undefined,
-      category: undefined as string | undefined,
-      coverImage: undefined as { alt?: string } | undefined,
-      href: `/${p.slug}`,
-      img: p.cover,
-    })),
-  ];
+  const posts = await allPostCards();
+  const tags = tagCounts(posts).slice(0, 12);
 
   return (
     <SiteChrome content={site}>
       <section className="idx-page-head">
         <div className="lp-container">
-          <span className="idx-page-head__eyebrow">Market Insights</span>
-          <h1>Notes from the Market</h1>
-          <p className="idx-page-head__sub">
-            Buyer and seller guidance, market updates, and neighborhood insight from {site.footer.agentName}.
+          <span className="idx-page-head__eyebrow">Blog</span>
+          <h1>Local news &amp; advice</h1>
+          <p className="idx-page-head__sub">Stay Informed, Stay Inspired: Explore My Real Estate Blog</p>
+          <p className="blog-head__cta">
+            <a href="/connect" className="lp-btn lp-btn--outline">Work with me</a>
           </p>
         </div>
       </section>
@@ -66,31 +43,10 @@ export default async function BlogIndexPage() {
               </p>
             </div>
           ) : (
-            <div className="blog-grid">
-              {posts.map((post, i) => {
-                const img = post.img;
-                return (
-                  <a className="blog-card reveal" data-delay={(i % 3) * 100 || undefined} href={post.href} key={post.slug}>
-                    <div className="blog-card__media">
-                      {img ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={img} alt={post.coverImage?.alt ?? post.title} loading={i < 3 ? "eager" : "lazy"} />
-                      ) : (
-                        <div className="blog-card__nophoto" aria-hidden="true" />
-                      )}
-                    </div>
-                    <div className="blog-card__body">
-                      {post.category && <span className="blog-card__category">{CATEGORY_LABELS[post.category] ?? post.category}</span>}
-                      <h2 className="blog-card__title">{post.title}</h2>
-                      {post.excerpt && <p className="blog-card__excerpt">{post.excerpt}</p>}
-                      <span className="blog-card__meta">
-                        {[formatDate(post.publishedAt), post.author ?? site.footer.agentName].filter(Boolean).join(" · ")}
-                      </span>
-                    </div>
-                  </a>
-                );
-              })}
-            </div>
+            <>
+              <PostGrid posts={posts} />
+              <PostTags tags={tags} label="Popular tags" />
+            </>
           )}
         </div>
       </section>

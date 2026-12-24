@@ -16,7 +16,7 @@
     "test:google-ads": "node scripts/test-google-ads.mjs"
   },
   "dependencies": {
-    "next": "^15.4.5",
+    "next": "^15.5.31",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "@portabletext/react": "^4.0.3",

@@ -206,6 +206,7 @@ export default function SiteChrome({
               <a href="/legal/terms-and-conditions">Terms &amp; Conditions</a>
               <a href="/legal/accessibility">Accessibility</a>
               <a href="/legal/fair-housing">Fair Housing</a>
+              <a href="/legal/dmca-notice">DMCA Notice</a>
             </nav>
             <details className="footer__legal-panel">
               <summary>MLS Disclaimer &amp; IDX Information</summary>

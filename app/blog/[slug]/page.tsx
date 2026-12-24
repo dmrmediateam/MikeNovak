@@ -1,9 +1,25 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
-import SiteChrome from "@/components/SiteChrome";
+import ArticleView from "@/components/blog/ArticleView";
+import LegacyBody from "@/components/legacy/LegacyBody";
 import { site } from "@/content/site";
-import { blogImageUrl, getPost, getPostSlugs } from "@/lib/blog";
+import oldPostSlugs from "@/content/legacy/_old-post-slugs.json";
+import { buildToc, countWords, readMinutes, type TocItem } from "@/lib/article";
+import { blogImageUrl, getPost, getPostSlugs, type Post } from "@/lib/blog";
+import { getLegacyPage, legacyPosts, legacyTerms, type LegacyBlock, type LegacyPage } from "@/lib/legacy";
+import { allPostCards, authorHref, CATEGORY_LABELS, toTerms } from "@/lib/posts";
+
+/* ==========================================================================
+   /blog/<slug>: one post, laid out by the template in
+   components/blog/ArticleView.tsx.
+
+   A post comes from Sanity. Until a post exists there, the example post kept
+   from the old site (content/legacy, kind "post") renders through the same
+   template, so the layout can be seen with real copy. Addresses of the old
+   site's other posts land on the blog index until they are written in Sanity
+   under the same slug.
+   ========================================================================== */
 
 export const revalidate = 300;
 
@@ -12,18 +28,41 @@ type Params = { params: Promise<{ slug: string }> };
 const siteUrl = site.meta.siteUrl ?? "https://example.com";
 
 export async function generateStaticParams() {
-  const slugs = await getPostSlugs();
-  return slugs.map((slug) => ({ slug }));
+  const slugs = new Set([...(await getPostSlugs()), ...legacyPosts().map((p) => p.slug)]);
+  return [...slugs].map((slug) => ({ slug }));
+}
+
+type Loaded = { kind: "sanity"; post: Post } | { kind: "legacy"; post: LegacyPage } | null;
+
+async function load(slug: string): Promise<Loaded> {
+  const post = await getPost(slug);
+  if (post) return { kind: "sanity", post };
+  if (legacyPosts().some((p) => p.slug === slug)) {
+    const legacy = await getLegacyPage(slug);
+    if (legacy) return { kind: "legacy", post: legacy };
+  }
+  return null;
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPost(slug);
-  if (!post) return { title: `Blog – ${site.brand.name}`, robots: { index: false } };
-  const title = post.seo?.metaTitle ?? `${post.title} – ${site.brand.name}`;
-  const description = post.seo?.metaDescription ?? post.excerpt ?? site.meta.description;
+  const loaded = await load(slug);
+  if (!loaded) return { title: `Blog – ${site.brand.name}`, robots: { index: false } };
   const url = `${siteUrl}/blog/${slug}`;
-  const image = post.coverImage ? blogImageUrl(post.coverImage, 1200) : null;
+  let title: string;
+  let description: string;
+  let image: string | null;
+  if (loaded.kind === "sanity") {
+    const { post } = loaded;
+    title = post.seo?.metaTitle ?? `${post.title} – ${site.brand.name}`;
+    description = post.seo?.metaDescription ?? post.excerpt ?? site.meta.description;
+    image = post.coverImage ? blogImageUrl(post.coverImage, 1200) : null;
+  } else {
+    const { post } = loaded;
+    title = `${post.metaTitle.replace(/\s*[-|–]\s*Mike Novak$/, "")} – ${site.brand.name}`;
+    description = post.metaDescription || site.meta.description;
+    image = post.cover;
+  }
   return {
     title,
     description,
@@ -33,71 +72,153 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-function formatDate(iso?: string): string | null {
-  if (!iso) return null;
-  return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+/* ---- Sanity body: portable text ---- */
+
+type PtBlock = { _type?: string; _key?: string; style?: string; children?: { text?: string }[] };
+
+function ptText(block: PtBlock): string {
+  return (block.children ?? []).map((c) => c.text ?? "").join("");
 }
 
-/* Body images render through the Sanity image CDN at a sane width */
-const components: PortableTextComponents = {
-  types: {
-    image: ({ value }) => {
-      const url = blogImageUrl(value, 1400);
-      if (!url) return null;
-      // eslint-disable-next-line @next/next/no-img-element
-      return <img className="blog-post__image" src={url} alt={value.alt ?? ""} loading="lazy" />;
+function sanityBody(post: Post): { toc: TocItem[]; words: number; body: React.ReactNode } {
+  const blocks = (post.body ?? []) as PtBlock[];
+  const headings = blocks.filter((b) => b._type === "block" && b.style === "h2");
+  const toc = buildToc(headings.map(ptText));
+  const idByKey = new Map(headings.map((b, i) => [b._key, toc[i].id]));
+  const words = blocks.reduce((n, b) => n + (b._type === "block" ? countWords(ptText(b)) : 0), 0);
+  const components: PortableTextComponents = {
+    block: {
+      // Section headings carry the anchors "In this article" links to
+      h2: ({ children, value }) => <h2 id={idByKey.get(value._key)}>{children}</h2>,
     },
-  },
-};
+    types: {
+      // Body images render through the Sanity image CDN at a sane width
+      image: ({ value }) => {
+        const url = blogImageUrl(value, 1400);
+        if (!url) return null;
+        return (
+          <figure className="blog-post__figure">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="blog-post__image" src={url} alt={value.alt ?? ""} loading="lazy" />
+            {value.caption && <figcaption>{value.caption}</figcaption>}
+          </figure>
+        );
+      },
+    },
+  };
+  return {
+    toc,
+    words,
+    body: (
+      <div className="blog-post__body">
+        <PortableText value={post.body as never} components={components} />
+      </div>
+    ),
+  };
+}
+
+/* ---- Example post: blocks carried over from the old site ---- */
+
+function legacyWords(blocks: LegacyBlock[]): number {
+  let n = 0;
+  for (const b of blocks) {
+    if ("text" in b) n += countWords(b.text);
+    else if (b.k === "ul" || b.k === "ol") n += b.items.reduce((s, t) => s + countWords(t), 0);
+    else if (b.k === "faq") n += b.items.reduce((s, item) => s + countWords(item.q) + legacyWords(item.a), 0);
+  }
+  return n;
+}
 
 export default async function BlogPostPage({ params }: Params) {
   const { slug } = await params;
-  const post = await getPost(slug);
-  if (!post) notFound();
+  const loaded = await load(slug);
+  if (!loaded) {
+    // An old post that has not been rewritten in Sanity yet
+    if ((oldPostSlugs as string[]).includes(slug)) redirect("/blog");
+    notFound();
+  }
 
-  const author = post.author ?? site.footer.agentName;
-  const cover = post.coverImage ? blogImageUrl(post.coverImage, 1800) : null;
   const url = `${siteUrl}/blog/${slug}`;
+  const more = (await allPostCards()).filter((p) => p.href !== `/blog/${slug}`).slice(0, 3);
+  const agent = site.footer.agentName;
+
+  let view: {
+    title: string;
+    summary?: string;
+    cover: { src: string; alt?: string } | null;
+    publishedAt?: string;
+    author: string;
+    categories: string[];
+    tags: ReturnType<typeof toTerms>;
+    toc: TocItem[];
+    words: number;
+    body: React.ReactNode;
+  };
+
+  if (loaded.kind === "sanity") {
+    const { post } = loaded;
+    const coverUrl = post.coverImage ? blogImageUrl(post.coverImage, 1800) : null;
+    view = {
+      title: post.title,
+      summary: post.excerpt,
+      cover: coverUrl ? { src: coverUrl, alt: (post.coverImage as { alt?: string } | undefined)?.alt } : null,
+      publishedAt: post.publishedAt,
+      author: post.author ?? agent,
+      categories: post.category ? [CATEGORY_LABELS[post.category] ?? post.category] : [],
+      tags: toTerms(post.tags),
+      ...sanityBody(post),
+    };
+  } else {
+    const { post } = loaded;
+    const terms = legacyTerms(post.slug);
+    const toc = buildToc(post.blocks.flatMap((b) => (b.k === "h2" ? [b.text] : [])));
+    view = {
+      title: post.title,
+      summary: post.metaDescription || undefined,
+      cover: post.cover ? { src: post.cover } : null,
+      publishedAt: post.published || undefined,
+      author: agent,
+      categories: terms.categories.map((c) => c.name),
+      tags: terms.tags,
+      toc,
+      words: legacyWords(post.blocks),
+      body: <LegacyBody blocks={post.blocks} mode="article" headingIds={toc.map((t) => t.id)} renderSlot={() => null} />,
+    };
+  }
 
   const articleLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    headline: post.title,
-    description: post.excerpt,
+    headline: view.title,
+    description: view.summary,
     url,
-    ...(cover ? { image: [cover] } : {}),
-    datePublished: post.publishedAt,
-    author: { "@type": "Person", name: author },
+    ...(view.cover ? { image: [view.cover.src.startsWith("/") ? `${siteUrl}${view.cover.src}` : view.cover.src] } : {}),
+    datePublished: view.publishedAt,
+    author: { "@type": "Person", name: view.author },
     publisher: { "@type": "Organization", name: site.brand.name, url: siteUrl },
     mainEntityOfPage: url,
   };
 
   return (
-    <SiteChrome content={site}>
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
-      <article className="solid-section blog-post">
-        <header className="blog-post__head lp-container">
-          <a className="blog-post__back" href="/blog">Back to all stories</a>
-          <h1 className="blog-post__title">{post.title}</h1>
-          <p className="blog-post__meta">
-            {[formatDate(post.publishedAt), author].filter(Boolean).join(" · ")}
-          </p>
-        </header>
-        {cover && (
-          <div className="blog-post__cover lp-container">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={cover} alt={post.coverImage?.alt ?? post.title} />
-          </div>
-        )}
-        <div className="blog-post__body lp-container">
-          <PortableText value={post.body as never} components={components} />
-        </div>
-        <footer className="blog-post__cta lp-container">
-          <p>
-            Questions about the market? <a href="/connect">Talk to {site.footer.agentName.split(" ")[0]} directly</a>.
-          </p>
-        </footer>
-      </article>
-    </SiteChrome>
+      <ArticleView
+        content={site}
+        url={url}
+        title={view.title}
+        summary={view.summary}
+        cover={view.cover}
+        publishedAt={view.publishedAt}
+        author={view.author}
+        authorHref={view.author === agent ? authorHref : undefined}
+        categories={view.categories}
+        tags={view.tags}
+        toc={view.toc}
+        minutes={readMinutes(view.words)}
+        more={more}
+      >
+        {view.body}
+      </ArticleView>
+    </>
   );
 }

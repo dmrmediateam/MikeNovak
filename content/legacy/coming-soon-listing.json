@@ -1,0 +1,83 @@
+{
+ "slug": "coming-soon-listing",
+ "kind": "core",
+ "oldUrl": "https://lakewoodranchlifestyle.com/coming-soon-listing/",
+ "title": "A Stunning New Home is Coming Your Way",
+ "heroSub": "Get the first look inside this amazing new listing and notified as soon as it hits the market.",
+ "metaTitle": "Upcoming Real Estate Listings | Mike Novak",
+ "metaDescription": "Be the first to know about new properties in Lakewood Ranch with Mike Novak’s coming soon listings.",
+ "cover": null,
+ "published": "",
+ "modified": "",
+ "blocks": [
+  {
+   "k": "slot",
+   "slot": "form",
+   "kicker": "Coming Soon",
+   "heading": "ADDRESS",
+   "intro": "This property is not yet available for showings or offers. Stay tuned for more details."
+  },
+  {
+   "k": "h2",
+   "text": "Key Features"
+  },
+  {
+   "k": "p",
+   "text": "Discover What Makes This Property Stand Out"
+  },
+  {
+   "k": "ul",
+   "items": [
+    "Prime Location",
+    "Modern Design",
+    "Spacious Layout",
+    "Affordable Price"
+   ]
+  },
+  {
+   "k": "kicker",
+   "text": "Benefits"
+  },
+  {
+   "k": "h2",
+   "text": "Why You'll Love This Home"
+  },
+  {
+   "k": "ul",
+   "items": [
+    "**Bedrooms and Baths:** The residence features 2 bedrooms and 3 baths, offering a spacious 1,912 sqft living area.",
+    "**Modern and Elegant Design:** Highlights include impeccably finished hardwood floors, a formal dining area, and high-end kitchen appliances.",
+    "**Additional Spaces:** The property includes an office space, a dedicated rec room, and French doors that enhance the indoor-outdoor living experience."
+   ]
+  },
+  {
+   "k": "gallery",
+   "images": [
+    {
+     "src": "/photos/clubhouse-kitchen.jpg",
+     "alt": ""
+    },
+    {
+     "src": "/photos/clubhouse-lounge.jpg",
+     "alt": ""
+    },
+    {
+     "src": "/photos/home-exterior.jpg",
+     "alt": ""
+    },
+    {
+     "src": "/photos/home-dusk.jpg",
+     "alt": ""
+    }
+   ]
+  },
+  {
+   "k": "h2",
+   "text": "Stay Updated"
+  },
+  {
+   "k": "p",
+   "text": "Sign up now to get notified as soon as it hits the market and receive exclusive updates."
+  }
+ ]
+}

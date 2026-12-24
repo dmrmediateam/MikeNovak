@@ -6,7 +6,7 @@ import RecentClosings from "@/components/RecentClosings";
 import ValuationWizard from "@/components/ValuationWizard";
 import CommunityHomes from "@/components/CommunityHomes";
 import LegacyBody, { Rich } from "@/components/legacy/LegacyBody";
-import { legacyPosts, legacyTestimonials, type LegacyBlock, type LegacyPage } from "@/lib/legacy";
+import { legacyTestimonials, type LegacyBlock, type LegacyPage } from "@/lib/legacy";
 import type { Listing, SiteContent, SubPage } from "@/content/site";
 import type { ListingSummary } from "@/lib/idx/types";
 
@@ -26,12 +26,10 @@ const HERO: Record<string, string> = {
   "perfect-home-finder": "/photos/lake-dock.jpg",
   "nosey-neighbor": "/photos/home-exterior.jpg",
   "whats-my-home-worth": "/video/hero-poster.jpg",
+  "open-house": "/photos/home-dusk.jpg",
+  "coming-soon-listing": "/photos/home-exterior.jpg",
+  "thank-you": "/photos/lakeside-pavilion.jpg",
 };
-
-function formatDate(iso: string) {
-  if (!iso) return "";
-  return new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
-}
 
 export default function LegacyPageView({
   content,
@@ -52,7 +50,6 @@ export default function LegacyPageView({
   const listings = liveListings ?? content.featured?.listings ?? [];
   const consent = content.footer.newsletter.consent;
   const heroImage = page?.heroImage ?? HERO[legacy.slug] ?? "/video/hero-poster.jpg";
-  const isPost = legacy.kind === "post";
   const wizardHero = legacy.slug === "whats-my-home-worth";
 
   const renderSlot = (s: Slot) => {
@@ -128,21 +125,7 @@ export default function LegacyPageView({
 
   return (
     <SiteChrome content={content}>
-      {isPost ? (
-        <header className="lg-post-head">
-          <div className="lp-container lg-post-head__inner">
-            <a className="lg-post-head__back" href="/blog">Blog</a>
-            <h1 className="lg-post-head__title">{legacy.title}</h1>
-            {legacy.published && <p className="lg-post-head__meta">{formatDate(legacy.published)} · {content.footer.agentName}</p>}
-          </div>
-          {legacy.cover && (
-            <div className="lp-container lg-post-head__cover">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={legacy.cover} alt="" />
-            </div>
-          )}
-        </header>
-      ) : wizardHero ? (
+      {wizardHero ? (
         <ValuationWizard
           image={heroImage}
           title={legacy.title}
@@ -168,19 +151,9 @@ export default function LegacyPageView({
         </section>
       )}
 
-      {isPost ? (
-        <section className="lg-band">
-          <div className="lp-container">
-            <LegacyBody blocks={legacy.blocks} mode="article" renderSlot={renderSlot} />
-          </div>
-        </section>
-      ) : (
-        <LegacyBody blocks={legacy.blocks} mode="bands" renderSlot={renderSlot} />
-      )}
+      <LegacyBody blocks={legacy.blocks} mode="bands" renderSlot={renderSlot} />
 
       {legacy.slug === "testimonials" && <Testimonials />}
-
-      {isPost && <MorePosts current={legacy.slug} />}
 
       <section className="lg-band lg-band--cta">
         <div className="lp-container lg-cta">
@@ -229,31 +202,3 @@ function Testimonials({ kicker, heading, intro, limit }: { kicker?: string; head
   );
 }
 
-function MorePosts({ current }: { current: string }) {
-  const posts = legacyPosts().filter((p) => p.slug !== current).slice(0, 3);
-  return (
-    <section className="lg-band lg-band--gray">
-      <div className="lp-container">
-        <h2 className="lg-h2">More from the blog</h2>
-        <div className="blog-grid">
-          {posts.map((p) => (
-            <a className="blog-card" href={`/${p.slug}`} key={p.slug}>
-              <div className="blog-card__media">
-                {p.cover ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.cover} alt="" loading="lazy" />
-                ) : (
-                  <div className="blog-card__nophoto" aria-hidden="true" />
-                )}
-              </div>
-              <div className="blog-card__body">
-                <h3 className="blog-card__title">{p.title}</h3>
-                {p.published && <span className="blog-card__meta">{formatDate(p.published)}</span>}
-              </div>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}

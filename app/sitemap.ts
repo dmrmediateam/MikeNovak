@@ -19,11 +19,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "monthly" as const,
         priority: 0.7,
       })),
-    // pages and posts carried over from the old site (communities are already in site.pages)
+    // pages carried over from the old site (communities are already in site.pages);
+    // the example post kept from the old blog is at /blog/<slug>
     ...legacyManifest
       .filter((m) => !site.pages.some((p) => p.slug === m.slug))
       .map((m) => ({
-        url: `${siteUrl}/${m.slug}`,
+        url: m.kind === "post" ? `${siteUrl}/blog/${m.slug}` : `${siteUrl}/${m.slug}`,
         lastModified: m.published ? new Date(m.published) : now,
         changeFrequency: "monthly" as const,
         priority: m.kind === "post" ? 0.6 : 0.7,

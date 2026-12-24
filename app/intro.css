@@ -158,3 +158,39 @@ html[data-intro="leaving"] .intro__stage {
   from { opacity: 0; letter-spacing: 0.6em; }
   to { opacity: 0.85; letter-spacing: 0.32em; }
 }
+
+/* Community map: the side menu's line drawing (.sidemenu__map in brand.css),
+   drawn in behind the logo with the same stroke-by-stroke reveal and slow
+   settle. Timed to finish inside the intro's 2.4s hold. */
+.intro__map {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.intro__map svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(112vw, 150vh);
+  height: auto;
+  translate: -50% -50%;
+  rotate: -8deg;
+  animation: introMapSettle 2.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.intro__map path {
+  fill: none;
+  stroke: var(--intro-ink);
+  stroke-width: 1.6;
+  stroke-opacity: 0.13;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: introMapDraw 1.5s cubic-bezier(0.65, 0, 0.35, 1) calc(0.05s + var(--i, 0) * 16ms) both;
+}
+@keyframes introMapDraw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes introMapSettle {
+  from { scale: 0.96; }
+  to { scale: 1; }
+}

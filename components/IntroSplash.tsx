@@ -1,8 +1,12 @@
+import type { CSSProperties } from "react";
+import { MAP_VIEWBOX, mapRegions } from "@/content/lwr-map";
 import type { SiteContent } from "@/content/site";
 
 /* ==========================================================================
    First-visit intro (~3s), shared by every client site. Styles: app/intro.css.
 
+     0.00-2.20s  the community map draws itself in behind, line by line
+                 (the same drawing as the side menu's backdrop)
      0.10-0.95s  two hairlines glide in from the screen edges and meet
      0.55-1.50s  the logo rises out of a mask and comes into focus
      1.15-1.95s  the tagline settles in underneath
@@ -56,6 +60,14 @@ export default function IntroSplash({ content }: { content: SiteContent }) {
   const wordmark = content.splash?.lockup ? (dark ? content.brand.logo?.light : content.brand.logo?.dark) : undefined;
   return (
     <div className={`intro intro--${content.splash?.theme ?? "light"}${wordmark ? " intro--lockup" : ""}`} aria-hidden="true">
+      {/* The side menu's map line drawing, drawing in behind the logo */}
+      <div className="intro__map">
+        <svg viewBox={MAP_VIEWBOX} focusable="false">
+          {mapRegions.map((r, i) => (
+            <path key={r.key} d={r.d} pathLength={1} style={{ ["--i" as string]: i } as CSSProperties} />
+          ))}
+        </svg>
+      </div>
       <div className="intro__stage">
         <span className="intro__mark">
           {logo ? (

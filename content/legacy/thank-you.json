@@ -1,0 +1,18 @@
+{
+ "slug": "thank-you",
+ "kind": "core",
+ "oldUrl": "https://lakewoodranchlifestyle.com/thank-you/",
+ "title": "Thank You!",
+ "heroSub": "Thank you for filling out your information! You will receive an email from me shortly.",
+ "metaTitle": "Thank You | Mike Novak Real Estate",
+ "metaDescription": "Thank you for choosing Mike Novak. We appreciate your trust in our real estate services.",
+ "cover": null,
+ "published": "",
+ "modified": "",
+ "blocks": [
+  {
+   "k": "p",
+   "text": "[Back to the Homepage](/)"
+  }
+ ]
+}

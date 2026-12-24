@@ -1,3 +1,8 @@
+import { readFileSync } from "node:fs";
+
+// Addresses of the old site's blog posts (they sat at the root, /<slug>)
+const oldPostSlugs = JSON.parse(readFileSync(new URL("./content/legacy/_old-post-slugs.json", import.meta.url), "utf8"));
+
 // Old /communities/lakewood-ranch/<slug>/ pages -> new /<slug> community pages.
 // Kept in sync with legacySlugs in content/communities.ts.
 const legacyCommunities = {
@@ -95,6 +100,16 @@ nextConfig.redirects = async () => [
   { source: "/privacy-policy", destination: "/legal/privacy-policy", permanent: true },
   { source: "/accessibility", destination: "/legal/accessibility", permanent: true },
   { source: "/category/:cat*", destination: "/blog", permanent: true },
+  // Tag and author archives are real pages (app/tag, app/author); the old
+  // site split them and the blog over numbered pages, the new ones do not
+  // Posts from the old site lived at /<slug>; every post is at /blog/<slug> now
+  { source: `/:slug(${oldPostSlugs.join("|")})`, destination: "/blog/:slug", permanent: true },
+  { source: "/tag/:tag/page/:n", destination: "/tag/:tag", permanent: true },
+  { source: "/author/:author/page/:n", destination: "/author/:author", permanent: true },
+  { source: "/blog/page/:n", destination: "/blog", permanent: true },
+  { source: "/dmca-notice", destination: "/legal/dmca-notice", permanent: true },
+  // /thank-you, /open-house and /coming-soon-listing are real pages again (content/legacy)
+  { source: "/sitemap", destination: "/", permanent: true },
   // /mike-novak, /testimonials, /whats-my-home-worth, /vip-home-search, the
   // guides and every old blog post are real pages again (content/legacy)
 ];

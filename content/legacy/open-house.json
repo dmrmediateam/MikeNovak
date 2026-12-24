@@ -1,0 +1,90 @@
+{
+ "slug": "open-house",
+ "kind": "core",
+ "oldUrl": "https://lakewoodranchlifestyle.com/open-house/",
+ "title": "Unlock the door to your dream home!",
+ "heroSub": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+ "metaTitle": "Open House - Mike Novak",
+ "metaDescription": "Unlock the door to your dream house in Lakewood Ranch.",
+ "cover": null,
+ "published": "",
+ "modified": "",
+ "blocks": [
+  {
+   "k": "kicker",
+   "text": "August 16, 2024"
+  },
+  {
+   "k": "h2",
+   "text": "{Address}"
+  },
+  {
+   "k": "p",
+   "text": "{CITY}, {ST} {ZIP}"
+  },
+  {
+   "k": "ul",
+   "items": [
+    "{#} Bedrooms",
+    "{#} Bathrooms",
+    "{#} Sq Ft",
+    "{#} Year Built"
+   ]
+  },
+  {
+   "k": "p",
+   "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. In vestibulum enim id fermentum dapibus. Vestibulum vel nulla at metus volutpat facilisis sit amet ut elit. Donec ac odio at sapien tempor tincidunt. Nunc volutpat nisi et convallis convallis. Nam scelerisque purus ac ligula luctus, id scelerisque nisi varius. Praesent ut orci non quam eleifend consequat. Sed et sem nec justo gravida posuere nec a nisi."
+  },
+  {
+   "k": "p",
+   "text": "Suspendisse potenti. Curabitur dictum eros sed diam vestibulum, id hendrerit risus malesuada. Integer at eros magna. Sed vehicula ante id feugiat tristique. Donec vestibulum sapien nec risus vehicula, at volutpat odio iaculis. Ut interdum arcu id magna interdum, id elementum turpis tempor. Integer pharetra ligula quis ante tristique, at gravida lorem ullamcorper."
+  },
+  {
+   "k": "p",
+   "text": "Aliquam erat volutpat. Morbi blandit libero eget lectus tempor fermentum. Etiam euismod velit a enim varius, et feugiat dolor aliquet. Mauris tincidunt orci non metus vehicula, in scelerisque ex convallis. Aenean bibendum odio a sapien gravida, non dapibus lectus congue. Suspendisse euismod nulla at quam scelerisque, at convallis metus facilisis. Nullam eget libero id lectus lacinia egestas."
+  },
+  {
+   "k": "p",
+   "text": "Donec nec tellus lacinia, consectetur justo a, pharetra justo. Aenean in urna feugiat, sodales magna sit amet, tristique metus. Cras imperdiet dolor ac enim hendrerit, a faucibus nisi convallis. Donec efficitur nunc nec dolor cursus, a convallis mi varius. Nam non ligula lacinia, mollis lorem in, tincidunt metus. Nunc id neque et nisl venenatis scelerisque. Morbi finibus augue a mi vulputate fermentum."
+  },
+  {
+   "k": "p",
+   "text": "Mauris vulputate ligula non augue elementum, non tincidunt enim faucibus. Curabitur sed mi vulputate, tristique felis sit amet, fermentum nunc. Pellentesque suscipit dui sit amet diam hendrerit, ac scelerisque dui efficitur. Curabitur imperdiet lacus eu erat tristique, at consectetur magna aliquet. Suspendisse id ligula vel arcu pretium tempus. Cras fringilla felis vel arcu condimentum, a finibus mauris molestie. Sed a leo in sapien porttitor finibus. Morbi vehicula leo a ipsum congue, sed suscipit nulla convallis. Maecenas pretium arcu sit amet turpis venenatis malesuada. Quisque eget lorem non odio tempor ornare nec vel sem. Mauris sodales odio in nisi blandit, vel sagittis nisi consequat. Etiam non urna et nisi tincidunt venenatis. Cras vitae ligula a felis facilisis ullamcorper. Cras scelerisque risus at orci consectetur tristique. In eget tortor ut risus viverra efficitur. Curabitur ullamcorper justo vel urna consequat, eget sagittis justo tempor."
+  },
+  {
+   "k": "gallery",
+   "images": [
+    {
+     "src": "/photos/home-exterior.jpg",
+     "alt": ""
+    },
+    {
+     "src": "/photos/home-dusk.jpg",
+     "alt": ""
+    },
+    {
+     "src": "/photos/clubhouse-kitchen.jpg",
+     "alt": ""
+    },
+    {
+     "src": "/photos/clubhouse-lounge.jpg",
+     "alt": ""
+    },
+    {
+     "src": "/photos/resort-pool.jpg",
+     "alt": ""
+    },
+    {
+     "src": "/photos/lake-dock.jpg",
+     "alt": ""
+    }
+   ]
+  },
+  {
+   "k": "slot",
+   "slot": "form",
+   "heading": "Get Your Exclusive Spot Today!",
+   "intro": "Secure your exclusive spot at our upcoming open house event and embark on the journey to find your dream home in {City}. Don't miss out on this opportunity - reserve your place now!"
+  }
+ ]
+}

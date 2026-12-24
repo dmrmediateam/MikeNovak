@@ -12,8 +12,9 @@ export function generateStaticParams() {
   // /listings is the native IDX search route; the config's "listings" page
   // remains available in client-slug scopes only
   const slugs = new Set(site.pages.filter((page) => page.slug !== "listings").map((page) => page.slug));
-  // Every page and post carried over from the old site keeps its URL
-  for (const m of legacyManifest) slugs.add(m.slug);
+  // Every page carried over from the old site keeps its URL. Posts moved to
+  // /blog/<slug> (redirected in next.config.mjs).
+  for (const m of legacyManifest) if (m.kind !== "post") slugs.add(m.slug);
   return [...slugs].map((slug) => ({ slug }));
 }
 

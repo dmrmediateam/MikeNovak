@@ -47,6 +47,13 @@ export const postType = defineType({
       },
     }),
     defineField({
+      name: 'tags',
+      type: 'array',
+      of: [{ type: 'string' }],
+      options: { layout: 'tags' },
+      description: 'Each tag gets its own page at /tag/<tag>, alongside the tags from the old blog.',
+    }),
+    defineField({
       name: 'author',
       type: 'string',
       description: 'Defaults to the agent when left empty.',
