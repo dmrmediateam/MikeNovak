@@ -295,6 +295,8 @@ export interface SiteContent {
   };
   /** Elfsight All-in-One Reviews widget, loaded site-wide (layout is set in the Elfsight dashboard) */
   reviews?: { elfsightAppId: string };
+  /** Elfsight reviews widget shown in its own band on the homepage, above the areas section */
+  homeReviews?: { elfsightAppId: string; eyebrow?: string; title: string; moreHref?: string };
   /** Optional proof-point band rendered after the intro (e.g. "40+ / Years") */
   stats?: { value: string; label: string }[];
   services: GalleryCard[];
@@ -730,6 +732,13 @@ export const site: SiteContent = {
     image: c.image,
   })),
   communities,
+  // Elfsight All-in-One Reviews | Mike Novak Realtor
+  homeReviews: {
+    elfsightAppId: "e99aebbd-226a-4e7f-b68c-95e361e9b5ac",
+    eyebrow: "Client Reviews",
+    title: "What Mike's Clients Say",
+    moreHref: "/testimonials",
+  },
   communitiesSection: {
     eyebrow: "Lakewood Ranch Communities",
     title: "Our Areas of Expertise",

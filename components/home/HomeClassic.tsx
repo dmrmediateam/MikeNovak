@@ -3,6 +3,7 @@ import SiteChrome from "@/components/SiteChrome";
 import ListingsGrid from "@/components/ListingsGrid";
 import CommunityExplorer from "@/components/home/CommunityExplorer";
 import HeroLuxe from "@/components/home/HeroLuxe";
+import HomeReviews from "@/components/home/HomeReviews";
 import AboutPoints from "@/components/home/AboutPoints";
 import LwrDecal from "@/components/home/LwrDecal";
 import PortraitOrbit from "@/components/home/PortraitOrbit";
@@ -95,6 +96,16 @@ export default function HomeClassic({
             </div>
           </div>
         </section>
+      )}
+
+      {/* ============ CLIENT REVIEWS (Elfsight widget) ============ */}
+      {content.homeReviews && (
+        <HomeReviews
+          appId={content.homeReviews.elfsightAppId}
+          eyebrow={content.homeReviews.eyebrow}
+          title={content.homeReviews.title}
+          moreHref={content.homeReviews.moreHref}
+        />
       )}
 
       {/* ============ AREAS: Community Explorer when configured, else overlay cards ============ */}
