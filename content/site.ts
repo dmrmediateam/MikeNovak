@@ -419,6 +419,8 @@ export const site: SiteContent = {
   analytics: {
     // Mike's Google Ads account (Mike Novak - Realtor, 567-942-7374)
     googleAdsId: "AW-11127326556",
+    // The GA4 property the old WordPress site reported to, kept so history continues
+    ga4Id: "G-5S45GN03X8",
     // "Website Conversion (Dynamic Value)", the one action every lead form reports to
     leadConversionLabel: "MyyxCI-MkdcdENyO9rkp",
     // Redfin, Lakewood Ranch median sale price ($602K), rounded
