@@ -11,12 +11,15 @@ export default function ListingInquiryForm({
   address,
   listingId,
   listingUrl,
+  price,
   consent,
 }: {
   address: string;
   listingId: string;
   /** Path to this home's page, so the alert email can link to it. */
   listingUrl?: string;
+  /** List price: values the Google Ads conversion */
+  price?: number;
   consent: string;
 }) {
   const { status, submit } = useLeadSubmit("listing-inquiry", "listing_inquiry");
@@ -34,7 +37,7 @@ export default function ListingInquiryForm({
       listingUrl,
       company: String(data.get("company") ?? ""),
       website: String(data.get("website") ?? ""),
-    });
+    }, price);
   }
 
   if (status === "done") {

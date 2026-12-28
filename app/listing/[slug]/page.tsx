@@ -133,6 +133,7 @@ export default async function ListingPage({ params }: Params) {
           address={listing.address.full}
           mlsNumber={listing.mlsNumber}
           consent={site.footer.newsletter.consent}
+          price={listing.price}
           freeViews={site.listingGate.freeViews}
           dismissible={site.listingGate.dismissible}
           heading={site.listingGate.heading}

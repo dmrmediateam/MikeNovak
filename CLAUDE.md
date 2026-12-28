@@ -181,7 +181,9 @@ iframes:
   server-set 400-day cookie + localStorage mirror (Safari deletes
   script-written storage), and any successful lead form anywhere sets the
   flag. Submits through /api/lead as `listing-registration`: neutral tag,
-  email only, never a hot-lead SMS or ad conversion.
+  email only, never a hot-lead SMS. It does report to the one Google Ads
+  lead conversion (`analytics.leadConversionLabel`), at half the close rate
+  of a listing enquiry (see LEAD_CONVERSIONS in lib/analytics.ts).
 - Homepage featured band / exclusive listings pull the client's own listings
   from `/clients/featured`.
 - Buy page carries a compact search band (`searchPanel`) that hands off to

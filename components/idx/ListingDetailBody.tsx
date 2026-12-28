@@ -190,6 +190,7 @@ export default function ListingDetailBody({
               address={listing.address.full}
               listingId={listing.mlsNumber}
               listingUrl={listing.detailUrl}
+              price={listing.price}
               consent={content.footer.newsletter.consent}
             />
           </div>

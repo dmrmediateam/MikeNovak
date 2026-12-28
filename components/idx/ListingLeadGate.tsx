@@ -62,6 +62,7 @@ export default function ListingLeadGate({
   address,
   mlsNumber,
   consent,
+  price,
   freeViews = 0,
   dismissible = false,
   autoOpen = true,
@@ -71,6 +72,8 @@ export default function ListingLeadGate({
   address: string;
   mlsNumber: string;
   consent: string;
+  /** List price: values the Google Ads conversion */
+  price?: number;
   freeViews?: number;
   dismissible?: boolean;
   /**
@@ -137,11 +140,11 @@ export default function ListingLeadGate({
       name: String(data.get("name") ?? "").trim(),
       email: String(data.get("email") ?? "").trim(),
       phone: String(data.get("phone") ?? "").trim(),
-      address,
-      mlsNumber,
+      address: pending?.address ?? address,
+      mlsNumber: pending?.listingId ?? mlsNumber,
       company: String(data.get("company") ?? ""),
       website: String(data.get("website") ?? ""),
-    });
+    }, pending ? pending.price : price);
     if (!ok) return;
     /*
      * Save the answer BEFORE announcing the close. The listener that decides

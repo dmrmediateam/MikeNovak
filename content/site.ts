@@ -156,8 +156,17 @@ export interface SiteContent {
     googleAdsId?: string;
     /** GA4 measurement id, e.g. "G-XXXXXXXXXX" */
     ga4Id?: string;
-    /** Maps our semantic events to Google Ads conversion labels */
-    conversions?: Partial<Record<string, string>>;
+    /**
+     * Label of the ONE Google Ads lead conversion every lead form reports to
+     * (the part after the slash in send_to "AW-…/label"). Values per form
+     * are set in lib/analytics.ts.
+     */
+    leadConversionLabel?: string;
+    /**
+     * Market median home price, used to value a lead that carries no home
+     * price of its own (the sell-page valuation wizard, "Not sure" bands).
+     */
+    defaultHomeValue?: number;
   };
   hero: {
     preTitle: string;
@@ -406,6 +415,14 @@ export const site: SiteContent = {
     title: "Lakewood Ranch Homes for Sale | Mike Novak, Realtor®",
     description:
       "Buy or sell in Lakewood Ranch, Florida with Mike Novak, Coldwell Banker Realty. 28+ years of experience in golf, gated, lakefront and new construction communities.",
+  },
+  analytics: {
+    // Mike's Google Ads account (Mike Novak - Realtor, 567-942-7374)
+    googleAdsId: "AW-11127326556",
+    // "Website Conversion (Dynamic Value)", the one action every lead form reports to
+    leadConversionLabel: "MyyxCI-MkdcdENyO9rkp",
+    // Redfin, Lakewood Ranch median sale price ($602K), rounded
+    defaultHomeValue: 600_000,
   },
   hero: {
     preTitle: "Find your dream home in",
@@ -659,9 +676,9 @@ export const site: SiteContent = {
     ...communityPages,
   ],
   listingGate: {
-    enabled: false,
+    enabled: true,
     freeViews: 0,
-    dismissible: true,
+    dismissible: false,
     heading: "See the full property details",
     subheading:
       "Tell me where to send the details and I will follow up with photos, disclosures, and anything the MLS does not show.",
