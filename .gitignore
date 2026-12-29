@@ -12,3 +12,7 @@ next-env.d.ts
 !.env.example
 
 .playwright-mcp/
+
+# Sanity Studio build output
+/dist
+/.sanity

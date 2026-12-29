@@ -9,14 +9,14 @@
  */
 export const DMR_CLIENT = {
   /** Shown in the Studio's top bar. */
-  name: 'Client Name', // CLIENT
+  name: 'Mike Novak', // CLIENT
   /** sanity.io/manage project id. NEXT_PUBLIC_SANITY_PROJECT_ID wins when set. */
-  projectId: 'YOUR_SANITY_PROJECT_ID', // CLIENT
+  projectId: 'rvieu6r9', // CLIENT
   dataset: 'production',
   /** Hosted Studio: https://<studioHost>.sanity.studio */
-  studioHost: 'client-slug', // CLIENT
+  studioHost: 'mike-novak', // CLIENT
   /** The live site, which hosts /api/dmr/*. SANITY_STUDIO_SITE_URL wins when set. */
-  siteUrl: 'https://www.example.com', // CLIENT
+  siteUrl: 'https://mike-novak.vercel.app', // CLIENT: switch to the production domain at launch
 }
 
 export const SANITY_PROJECT_ID = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || DMR_CLIENT.projectId

@@ -14,7 +14,7 @@ export default defineCliConfig({
   deployment: {
     // CLIENT: after the first `sanity deploy`, pin the appId it prints here
     // so later deploys never prompt for it.
-    // appId: '...',
+    appId: 'u6nahrwit0cfc4437l1xqhie',
     // Auto-updates keep the hosted Studio on the latest Sanity without a
     // redeploy. Left off because the version check crashes the build on this
     // dependency set; turn it back on once that is fixed upstream.

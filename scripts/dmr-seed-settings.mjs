@@ -50,9 +50,9 @@ const client = createClient({
 const settings = {
   _id: 'dmr-client-settings',
   _type: 'dmrClientSettings',
-  clientName: 'Client Name', // CLIENT
-  market: 'City, ST', // CLIENT
-  websiteLabel: 'clientsite.com', // CLIENT
+  clientName: 'Mike Novak', // CLIENT (content/site.ts brand.name)
+  market: 'Lakewood Ranch, FL', // CLIENT (content/site.ts landing.serviceArea)
+  websiteLabel: 'mike-novak.vercel.app', // CLIENT: switch to the production domain at launch
   // CLIENT: first month DMR ran the ads (YYYY-MM-01). Earlier months stay out
   // of the report and the Google Ads sync, since those ads weren't ours.
   dmrStartDate: '2026-01-01',
