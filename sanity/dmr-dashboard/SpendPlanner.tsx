@@ -227,6 +227,37 @@ export function SpendPlanner({
         </Dialog>
       )}
 
+      {/* Recommendation first: it is the answer most people came for; the dial below is for trying alternatives. */}
+      <div className="dmr-tiles">
+        <Card className="dmr-tile" padding={4}>
+          <Flex gap={4} align="center" wrap="wrap">
+            <Stack space={3} flex={1} style={{ minWidth: 260 }}>
+              <Flex align="center" gap={2}>
+                <Badge tone={rec.action === 'increase' ? 'positive' : rec.action === 'hold' ? 'primary' : 'critical'} fontSize={0}>
+                  DMR recommends · {rec.action}
+                </Badge>
+              </Flex>
+              <Text size={2} weight="semibold">
+                {rec.action === 'hold' ? `Hold at ${usd(rec.spend)}/mo` : `${rec.action === 'increase' ? 'Raise' : 'Lower'} to ${usd(rec.spend)}/mo`}
+                <span className="dmr-header-sub"> · {num(p.project(rec.spend).leads)} leads, {pct(p.project(rec.spend).roi)} est. ROI</span>
+              </Text>
+              <Text size={1} muted>{rec.reason}</Text>
+            </Stack>
+            <Flex gap={2} wrap="wrap">
+              <Button text={`Set dial to ${usd(rec.spend)}`} mode="ghost" fontSize={1} onClick={() => setValue(rec.spend)} />
+              <Button
+                icon={EnvelopeIcon}
+                text={unchanged ? 'Adjust ad spend' : `Request ${usd(value)}/mo`}
+                mode="ghost"
+                fontSize={1}
+                disabled={send.phase === 'sending'}
+                onClick={openAdjust}
+              />
+            </Flex>
+          </Flex>
+        </Card>
+      </div>
+
       <div className="dmr-tiles dmr-tiles-planner">
         {/* Knob */}
         <Card className="dmr-tile dmr-knob-tile" padding={4}>
@@ -295,37 +326,6 @@ export function SpendPlanner({
               ))}
             </tbody>
           </table>
-        </Card>
-      </div>
-
-      {/* Recommendation */}
-      <div className="dmr-tiles">
-        <Card className="dmr-tile" padding={4}>
-          <Flex gap={4} align="center" wrap="wrap">
-            <Stack space={3} flex={1} style={{ minWidth: 260 }}>
-              <Flex align="center" gap={2}>
-                <Badge tone={rec.action === 'increase' ? 'positive' : rec.action === 'hold' ? 'primary' : 'critical'} fontSize={0}>
-                  DMR recommends · {rec.action}
-                </Badge>
-              </Flex>
-              <Text size={2} weight="semibold">
-                {rec.action === 'hold' ? `Hold at ${usd(rec.spend)}/mo` : `${rec.action === 'increase' ? 'Raise' : 'Lower'} to ${usd(rec.spend)}/mo`}
-                <span className="dmr-header-sub"> · {num(p.project(rec.spend).leads)} leads, {pct(p.project(rec.spend).roi)} est. ROI</span>
-              </Text>
-              <Text size={1} muted>{rec.reason}</Text>
-            </Stack>
-            <Flex gap={2} wrap="wrap">
-              <Button text={`Set dial to ${usd(rec.spend)}`} mode="ghost" fontSize={1} onClick={() => setValue(rec.spend)} />
-              <Button
-                icon={EnvelopeIcon}
-                text={unchanged ? 'Adjust ad spend' : `Request ${usd(value)}/mo`}
-                mode="ghost"
-                fontSize={1}
-                disabled={send.phase === 'sending'}
-                onClick={openAdjust}
-              />
-            </Flex>
-          </Flex>
         </Card>
       </div>
 

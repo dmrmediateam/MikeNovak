@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState, type ComponentType } from 'react'
+import { useEffect, useState, type ComponentType } from 'react'
 import {
   BarChartIcon,
   BoltIcon,
@@ -10,14 +10,17 @@ import {
   CopyIcon,
   DocumentsIcon,
   EnvelopeIcon,
+  EyeOpenIcon,
+  HeartIcon,
   HelpCircleIcon,
   LaunchIcon,
   RobotIcon,
+  SearchIcon,
   SyncIcon,
   TrendUpwardIcon,
   UsersIcon,
 } from '@sanity/icons'
-import { Badge, Box, Button, Card, Flex, Select, Stack, Tab, TabList, Text, useToast } from '@sanity/ui'
+import { Badge, Box, Button, Card, Flex, Stack, Tab, TabList, Text, useToast } from '@sanity/ui'
 import { IntentLink } from 'sanity/router'
 import { AverageLeadValue } from './AverageLeadValue'
 import { MetricChart } from './MetricChart'
@@ -27,14 +30,15 @@ import type { RunGoogleAdsSync } from './googleAdsSync'
 import { computeDashboard, monthLabel, num, pct, usd, usesAdsValues, type ClientSettings, type MonthReport } from './math'
 import { DMR_EMAIL, DMR_SITE } from './tokens'
 import type { SyncInfo } from './useDashboardData'
-import { useVisitors, type Visitor, type VisitorActivity } from './useVisitors'
+import { useVisitors, type Visitor, type VisitorActivity, type VisitorState } from './useVisitors'
 
 /**
- * Two-pane layout that mirrors the Studio's Structure tool: a list pane on the left
- * (pane header + list items with media boxes, chevrons, selected state) and an editor-style
- * pane on the right with a fixed header and a rigid, hairline-divided tile grid
- * (Mora / Stripe product dashboards on Mobbin). Chrome uses @sanity/ui so it inherits the
- * Studio theme; numbers use DMR Media's Instrument Serif and blue accent.
+ * Two panes. The ink sidebar on the left carries everything that is true for the whole
+ * dashboard: whose report it is, which month, the nine sections in four groups, and the two
+ * actions (Email DMR, Sync Google Ads). That leaves the content pane with a title and the
+ * section itself, on a rigid, hairline-divided tile grid. The sidebar is plain markup, not
+ * @sanity/ui, so it stays ink in both Studio colour schemes; the content pane uses @sanity/ui
+ * and follows the Studio theme. Numbers use DMR Media's Instrument Serif and blue accent.
  */
 
 type Section = 'overview' | 'spend' | 'campaigns' | 'sources' | 'months' | 'roi' | 'visitors' | 'playbook' | 'contact'
@@ -51,6 +55,15 @@ const SECTIONS: { key: Section; title: string; subtitle: string; icon: Component
   { key: 'playbook', title: 'Follow-up playbook', subtitle: 'SOP, scripts and texts', icon: DocumentsIcon },
 ]
 const CONTACT = { key: 'contact' as const, title: 'Contact DMR', subtitle: DMR_EMAIL, icon: EnvelopeIcon }
+const ALL_SECTIONS = [...SECTIONS, CONTACT]
+
+/** Sidebar order: what happened, who the leads are, what to do about the budget, where to get help. */
+const GROUPS: { label: string; keys: Section[] }[] = [
+  { label: 'Results', keys: ['overview', 'campaigns', 'sources', 'months'] },
+  { label: 'Leads', keys: ['visitors'] },
+  { label: 'Plan', keys: ['spend', 'roi'] },
+  { label: 'Help', keys: ['playbook', 'contact'] },
+]
 
 export function DashboardView({
   settings,
@@ -73,53 +86,81 @@ export function DashboardView({
   const [idx, setIdx] = useState(sorted.length - 1)
   const [section, setSection] = useState<Section>('overview')
   const d = computeDashboard(settings, sorted.slice(0, idx + 1), usesAdsValues(sorted))
-  const active = [...SECTIONS, CONTACT].find((s) => s.key === section)!
+  const active = ALL_SECTIONS.find((s) => s.key === section)!
+  // Loaded here, not in the section, so the sidebar can show how many known leads are waiting.
+  const visitors = useVisitors()
+  const knownLeads = visitors.status === 'ready' ? visitors.totals.identified : 0
 
   return (
     <Flex className="dmr-tool" height="fill">
-      {/* ── List pane ─────────────────────────────────────── */}
-      <Card className="dmr-list-pane" borderRight>
-        <Flex direction="column" height="fill">
-          <Card className="dmr-pane-header" borderBottom paddingX={3}>
-            <Flex align="center" height="fill" gap={2}>
-              <Box flex={1}>
-                <Text size={1} weight="semibold">Dashboard</Text>
-              </Box>
-              {isSample && <Badge tone="caution" fontSize={0}>Sample data</Badge>}
-            </Flex>
-          </Card>
+      {/* ── Ink sidebar ───────────────────────────────────── */}
+      <aside className="dmr-side">
+        <div className="dmr-side-head">
+          <div className="dmr-side-client">
+            <span className="dmr-side-name" title={settings.clientName}>{settings.clientName}</span>
+            {isSample && <span className="dmr-side-badge">Sample data</span>}
+          </div>
+          {settings.market && <div className="dmr-side-market">{settings.market}</div>}
+          <select
+            className="dmr-side-month"
+            value={idx}
+            onChange={(e) => setIdx(Number(e.currentTarget.value))}
+            aria-label="Report month"
+          >
+            {sorted.map((m, i) => (
+              <option key={m.month} value={i}>{monthLabel(m.month)}</option>
+            ))}
+          </select>
+        </div>
 
-          <Box padding={2} flex={1} className="dmr-list-scroll">
-            <Stack space={1}>
-              {SECTIONS.map((s) => (
-                <ListItem key={s.key} item={s} selected={section === s.key} onClick={() => setSection(s.key)} />
-              ))}
-            </Stack>
-            <Box paddingY={2}><Card borderTop /></Box>
-            <ListItem item={CONTACT} selected={section === 'contact'} onClick={() => setSection('contact')} />
-          </Box>
+        <nav className="dmr-side-nav" aria-label="Dashboard sections">
+          {GROUPS.map((g) => (
+            <div className="dmr-side-group" key={g.label}>
+              <div className="dmr-side-label">{g.label}</div>
+              {g.keys.map((k) => {
+                const item = ALL_SECTIONS.find((x) => x.key === k)!
+                const Icon = item.icon
+                return (
+                  <button
+                    key={k}
+                    type="button"
+                    className="dmr-side-item"
+                    aria-current={section === k ? 'page' : undefined}
+                    title={item.subtitle}
+                    onClick={(e) => {
+                      setSection(k)
+                      // On a phone the sections are a sideways strip: keep the picked one in view.
+                      e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+                    }}
+                  >
+                    <span className="dmr-side-icon"><Icon /></span>
+                    <span className="dmr-side-title">{item.title}</span>
+                    {k === 'visitors' && knownLeads > 0 && (
+                      <span className="dmr-side-count" title="Known leads">{num(knownLeads)}</span>
+                    )}
+                  </button>
+                )
+              })}
+            </div>
+          ))}
+        </nav>
 
-          <Card borderTop padding={3} className="dmr-list-foot">
-            <Flex align="center" gap={2}>
-              <span className="dmr-wordmark">DMR</span>
-              <Box flex={1}>
-                <Text size={0} muted>DMR Media Specialists</Text>
-              </Box>
-              <Button
-                as="a"
-                href={DMR_SITE}
-                target="_blank"
-                rel="noreferrer"
-                icon={LaunchIcon}
-                mode="bleed"
-                fontSize={1}
-                padding={2}
-                aria-label="Open dmrmedia.org"
-              />
-            </Flex>
-          </Card>
-        </Flex>
-      </Card>
+        <div className="dmr-side-actions">
+          <a className="dmr-ink-btn is-solid" href={mailto(settings, `Question about my ${monthLabel(d.current.month)} report`)}>
+            <EnvelopeIcon />
+            <span>Email DMR</span>
+          </a>
+          {sync.enabled && <SyncButton sync={sync} runSync={runSync} onSynced={onSynced} isSample={isSample} />}
+        </div>
+
+        <div className="dmr-side-foot">
+          <span className="dmr-wordmark">DMR</span>
+          <span className="dmr-side-foot-text">DMR Media Specialists</span>
+          <a className="dmr-side-foot-link" href={DMR_SITE} target="_blank" rel="noreferrer" aria-label="Open dmrmedia.org">
+            <LaunchIcon />
+          </a>
+        </div>
+      </aside>
 
       {/* ── Content pane ──────────────────────────────────── */}
       <Card className="dmr-content-pane" flex={1}>
@@ -129,33 +170,9 @@ export function DashboardView({
               <Box flex={1} className="dmr-min0">
                 <Text size={1} weight="semibold" textOverflow="ellipsis">
                   {active.title}
-                  <span className="dmr-header-sub"> · {settings.clientName}</span>
+                  <span className="dmr-header-sub"> · {[settings.clientName, settings.market].filter(Boolean).join(' · ')}</span>
                 </Text>
               </Box>
-              <Box className="dmr-month">
-                <Select
-                  fontSize={1}
-                  padding={2}
-                  value={idx}
-                  onChange={(e) => setIdx(Number(e.currentTarget.value))}
-                  aria-label="Report month"
-                >
-                  {sorted.map((m, i) => (
-                    <option key={m.month} value={i}>{monthLabel(m.month)}</option>
-                  ))}
-                </Select>
-              </Box>
-              {sync.enabled && <SyncButton sync={sync} runSync={runSync} onSynced={onSynced} isSample={isSample} />}
-              <Button
-                as="a"
-                href={mailto(settings, `Question about my ${monthLabel(d.current.month)} report`)}
-                icon={EnvelopeIcon}
-                text="Email DMR"
-                tone="primary"
-                fontSize={1}
-                padding={2}
-                className="dmr-header-btn"
-              />
             </Flex>
           </Card>
 
@@ -166,7 +183,7 @@ export function DashboardView({
             {section === 'sources' && <LeadSources d={d} />}
             {section === 'months' && <Months d={d} />}
             {section === 'roi' && <RoiMath settings={settings} d={d} />}
-            {section === 'visitors' && <Visitors />}
+            {section === 'visitors' && <Visitors state={visitors} />}
             {section === 'playbook' && <Playbook settings={settings} />}
             {section === 'contact' && <Contact settings={settings} />}
           </Box>
@@ -178,7 +195,7 @@ export function DashboardView({
 
 type Dash = ReturnType<typeof computeDashboard>
 
-/* ── List item (mirrors Structure pane items) ─────────────── */
+/* ── Sidebar actions ──────────────────────────────────────── */
 
 /** Pulls the latest Google Ads numbers through the website, then reloads the report. */
 function SyncButton({
@@ -215,48 +232,13 @@ function SyncButton({
   }
 
   return (
-    <Button
-      icon={SyncIcon}
-      text={busy ? 'Syncing…' : 'Sync Google Ads'}
-      title={lastLabel}
-      mode="ghost"
-      fontSize={1}
-      padding={2}
-      loading={busy}
-      disabled={busy}
-      onClick={onClick}
-      className="dmr-header-btn"
-    />
-  )
-}
-
-function ListItem({ item, selected, onClick }: { item: { title: string; subtitle: string; icon: ComponentType }; selected: boolean; onClick: () => void }) {
-  const Icon = item.icon
-  return (
-    <Card
-      as="button"
-      type="button"
-      className="dmr-item"
-      padding={2}
-      radius={2}
-      selected={selected}
-      pressed={selected}
-      onClick={onClick}
-      data-as="button"
-    >
-      <Flex align="center" gap={2}>
-        <Card className="dmr-item-media" radius={2} border>
-          <Flex align="center" justify="center" height="fill">
-            <Text size={2}><Icon /></Text>
-          </Flex>
-        </Card>
-        <Stack space={2} flex={1} className="dmr-min0">
-          <Text size={1} weight="medium" textOverflow="ellipsis">{item.title}</Text>
-          <Text size={1} muted textOverflow="ellipsis">{item.subtitle}</Text>
-        </Stack>
-        <Text size={1} muted><ChevronRightIcon /></Text>
-      </Flex>
-    </Card>
+    <>
+      <button type="button" className="dmr-ink-btn" disabled={busy} aria-busy={busy} onClick={onClick}>
+        <SyncIcon />
+        <span>{busy ? 'Syncing…' : 'Sync Google Ads'}</span>
+      </button>
+      <span className="dmr-side-sync">{lastLabel}</span>
+    </>
   )
 }
 
@@ -336,9 +318,8 @@ function Overview({ settings, d }: { settings: ClientSettings; d: Dash }) {
  * plausible example month, but inventing buyers who never existed would be
  * indistinguishable from real ones and someone would call them.
  */
-function Visitors() {
-  const state = useVisitors()
-  const [open, setOpen] = useState<string | null>(null)
+function Visitors({ state }: { state: VisitorState }) {
+  const [picked, setPicked] = useState<string | null>(null)
 
   if (state.status === 'loading') {
     return <Box padding={4}><Text size={1} muted>Loading lead activity…</Text></Box>
@@ -372,6 +353,17 @@ function Visitors() {
     )
   }
 
+  // Newest known lead is open by default: that is the call to make first.
+  const everyone = identified.concat(anonymous)
+  const selected: Visitor | undefined = everyone.filter((v) => v._id === picked)[0] || everyone[0]
+  const pick = (id: string) => {
+    setPicked(id)
+    // On a phone the detail sits under the list, so bring it into view.
+    if (typeof window !== 'undefined' && window.matchMedia('(max-width: 800px)').matches) {
+      setTimeout(() => document.getElementById('dmr-lead-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0)
+    }
+  }
+
   return (
     <Stack space={4}>
       <div className="dmr-tiles dmr-tiles-2">
@@ -391,125 +383,123 @@ function Visitors() {
         </Card>
       </div>
 
-      <VisitorTable
-        title="Leads"
-        caption="Someone who gave you their details. The homes below are what they were looking at before and after they did."
-        rows={identified}
-        open={open}
-        setOpen={setOpen}
-        empty="No identified leads yet."
-      />
-
-      <VisitorTable
-        title="Anonymous visitors"
-        caption="Browsing the listings but not in touch yet. If one of them fills in a form, their history here joins up with their name automatically."
-        rows={anonymous}
-        open={open}
-        setOpen={setOpen}
-        empty="No anonymous visitors recorded."
-      />
+      {/* People on the left, the picked person's homes on the right: who to call and
+          about which house, without opening and closing table rows. */}
+      <div className="dmr-tiles dmr-leads">
+        <div className="dmr-leads-list">
+          <LeadList
+            title="Leads"
+            count={totals.identified}
+            caption="Someone who gave you their details. The homes beside them are what they were looking at before and after they did."
+            rows={identified}
+            selected={selected?._id}
+            onPick={pick}
+            empty="No identified leads yet."
+          />
+          <LeadList
+            title="Anonymous visitors"
+            count={totals.all - totals.identified}
+            caption="Browsing the listings but not in touch yet. If one of them fills in a form, their history here joins up with their name automatically."
+            rows={anonymous}
+            selected={selected?._id}
+            onPick={pick}
+            empty="No anonymous visitors recorded."
+          />
+        </div>
+        <div className="dmr-leads-detail" id="dmr-lead-detail">
+          {selected && <LeadDetail v={selected} />}
+        </div>
+      </div>
     </Stack>
   )
 }
 
-function VisitorTable({
+function visitorName(v: Visitor): string {
+  return v.name || v.email || `Anonymous · ${(v.visitorId ?? '').slice(0, 8)}`
+}
+
+function LeadList({
   title,
+  count,
   caption,
   rows,
-  open,
-  setOpen,
+  selected,
+  onPick,
   empty,
 }: {
   title: string
+  count: number
   caption: string
   rows: Visitor[]
-  open: string | null
-  setOpen: (id: string | null) => void
+  selected?: string
+  onPick: (id: string) => void
   empty: string
 }) {
   return (
-    <Stack space={3}>
-      <Stack space={2}>
-        <Text size={1} weight="medium">{title}</Text>
+    <div className="dmr-leads-group">
+      <div className="dmr-leads-head">
+        <Flex align="center" gap={2}>
+          <Text size={1} weight="semibold">{title}</Text>
+          <span className="dmr-act-count">{num(count)}</span>
+        </Flex>
         <Text size={1} muted>{caption}</Text>
-      </Stack>
-      <div className="dmr-tiles">
-        <Card className="dmr-tile">
-          {rows.length ? (
-            <table className="dmr-table">
-              <thead>
-                <tr>
-                  <th>Who</th>
-                  <th>Saved</th>
-                  <th>Viewed</th>
-                  <th className="dmr-hide-sm">Searches</th>
-                  <th>Last seen</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((v) => {
-                  const isOpen = open === v._id
-                  return (
-                    <Fragment key={v._id}>
-                      {/* The whole row toggles: a one-word button is a small
-                          target for the main thing anyone does here. */}
-                      <tr
-                        onClick={() => setOpen(isOpen ? null : v._id)}
-                        style={{ cursor: 'pointer' }}
-                      >
-                        <td>
-                          <Stack space={2}>
-                            <Text size={1} weight="medium">
-                              {v.name || v.email || `Anonymous · ${(v.visitorId ?? '').slice(0, 8)}`}
-                            </Text>
-                            {(v.email || v.phone) && (
-                              <Text size={1} muted>{[v.email, v.phone].filter(Boolean).join(' · ')}</Text>
-                            )}
-                          </Stack>
-                        </td>
-                        <td>{num(v.saveCount ?? 0)}</td>
-                        <td>{num(v.viewCount ?? 0)}</td>
-                        <td className="dmr-hide-sm">{num(v.searchCount ?? 0)}</td>
-                        <td>{shortDate(v.lastSeen)}</td>
-                        <td onClick={(e) => e.stopPropagation()}>
-                          <Flex gap={1} align="center">
-                            <Button
-                              mode="bleed"
-                              padding={2}
-                              fontSize={1}
-                              text={isOpen ? 'Hide' : 'Open'}
-                              onClick={() => setOpen(isOpen ? null : v._id)}
-                            />
-                            {/* Rename, correct or delete this person's record */}
-                            <IntentLink
-                              intent="edit"
-                              params={{ id: v._id, type: 'dmrVisitor' }}
-                              style={{ textDecoration: 'none' }}
-                            >
-                              <Button mode="bleed" padding={2} fontSize={1} text="Edit" />
-                            </IntentLink>
-                          </Flex>
-                        </td>
-                      </tr>
-                      {isOpen && (
-                        <tr>
-                          <td colSpan={6}>
-                            <VisitorDetail v={v} />
-                          </td>
-                        </tr>
-                      )}
-                    </Fragment>
-                  )
-                })}
-              </tbody>
-            </table>
-          ) : (
-            <Box padding={4}><Text size={1} muted>{empty}</Text></Box>
-          )}
-        </Card>
       </div>
-    </Stack>
+      {rows.length ? (
+        rows.map((v) => (
+          <button
+            key={v._id}
+            type="button"
+            className="dmr-lead"
+            aria-current={selected === v._id ? 'true' : undefined}
+            onClick={() => onPick(v._id)}
+          >
+            <span className="dmr-lead-top">
+              <span className="dmr-lead-name">{visitorName(v)}</span>
+              <span className="dmr-lead-date">{shortDate(v.lastSeen)}</span>
+            </span>
+            {(v.email || v.phone) && (
+              <span className="dmr-lead-contact">{[v.name ? v.email : '', v.phone].filter(Boolean).join(' · ')}</span>
+            )}
+            <span className="dmr-lead-stats">
+              <span title="Saved homes"><HeartIcon /> {num(v.saveCount ?? 0)}</span>
+              <span title="Homes viewed"><EyeOpenIcon /> {num(v.viewCount ?? 0)}</span>
+              <span title="Searches"><SearchIcon /> {num(v.searchCount ?? 0)}</span>
+            </span>
+          </button>
+        ))
+      ) : (
+        <Box padding={3}><Text size={1} muted>{empty}</Text></Box>
+      )}
+    </div>
+  )
+}
+
+function LeadDetail({ v }: { v: Visitor }) {
+  const contact = [v.name ? v.email : '', v.phone].filter(Boolean).join(' · ')
+  return (
+    <Box padding={4}>
+      <Stack space={4}>
+        <Flex align="flex-start" gap={3} wrap="wrap">
+          <Stack space={3} flex={1} className="dmr-min0">
+            <Text size={2} weight="semibold">{visitorName(v)}</Text>
+            {contact && <Text size={1} muted>{contact}</Text>}
+          </Stack>
+          <Flex align="center" gap={3}>
+            <Text size={1} muted>Last seen {shortDate(v.lastSeen)}</Text>
+            {/* Rename, correct or delete this person's record */}
+            <IntentLink intent="edit" params={{ id: v._id, type: 'dmrVisitor' }} style={{ textDecoration: 'none' }}>
+              <Button mode="ghost" padding={2} fontSize={1} text="Edit" />
+            </IntentLink>
+          </Flex>
+        </Flex>
+        <div className="dmr-tiles dmr-tiles-3 dmr-tiles-fixed">
+          <Tile small label="Saved" value={num(v.saveCount ?? 0)} />
+          <Tile small label="Viewed" value={num(v.viewCount ?? 0)} />
+          <Tile small label="Searches" value={num(v.searchCount ?? 0)} />
+        </div>
+        <VisitorDetail v={v} />
+      </Stack>
+    </Box>
   )
 }
 
@@ -553,7 +543,7 @@ function VisitorDetail({ v }: { v: Visitor }) {
   const nothing = !saved.length && !views.length && !searches.length
 
   return (
-    <Box padding={3}>
+    <Box>
       {nothing ? (
         <Text size={1} muted>No listing activity recorded for this visitor.</Text>
       ) : (
@@ -675,9 +665,15 @@ function Campaigns({ d }: { d: Dash }) {
   const cur = d.current
   const maxLeads = Math.max(1, ...cur.campaigns.map((c) => c.leads))
   return (
-    <Stack space={3}>
+    <Stack space={4}>
+      {/* The page opens on numbers, the way Overview does; the table's Paid total row repeats them in context. */}
+      <div className="dmr-tiles dmr-tiles-3">
+        <Tile small label="Ad spend" value={usd(cur.spend)} note={monthLabel(cur.month)} />
+        <Tile small label="Leads from ads" value={num(cur.leads)} note={cur.campaigns.length ? `${num(cur.campaigns.length)} ${cur.campaigns.length === 1 ? 'campaign' : 'campaigns'}` : 'No campaign breakdown'} />
+        <Tile small label="Cost per lead" value={usd(cur.cpl)} note="Paid total" />
+      </div>
       <div className="dmr-tiles">
-        <Card className="dmr-tile">
+        <Card className="dmr-tile dmr-table-scroll">
           {cur.campaigns.length ? (
             <table className="dmr-table">
               <thead>
@@ -750,8 +746,7 @@ function LeadSources({ d }: { d: Dash }) {
         <Tile label="Est. ROI · paid leads only" value={pct(d.launch.paidRoi)} note={`${num(d.launch.paidLeads)} leads from ad clicks since launch`} />
         <Tile label="Leads from other sources" value={num(d.launch.leads - d.launch.paidLeads)} note="Organic, direct, social, referral and more" />
       </div>
-      <SourceTable title={`${monthLabel(cur.month)}`} rows={cur.sources} />
-      <SourceTable title={`Since launch`} rows={d.launch.sources} />
+      <SourceCompare monthTitle={monthLabel(cur.month)} month={cur.sources} launch={d.launch.sources} />
       <Text size={1} muted>
         Each lead is credited to the last place it came from before the form: an ad click first, then tagged links (UTM),
         then the site that sent the visitor. Lead values are what the website put on each lead (the same value it reports
@@ -761,46 +756,68 @@ function LeadSources({ d }: { d: Dash }) {
   )
 }
 
-function SourceTable({ title, rows }: { title: string; rows: SourceRow[] }) {
-  const leads = rows.reduce((s, r) => s + r.leads, 0)
-  const value = rows.reduce((s, r) => s + r.value, 0)
-  const maxLeads = Math.max(1, ...rows.map((r) => r.leads))
+/**
+ * This month beside since launch, one row per source. The page exists to compare the two,
+ * and one table does that without scrolling between two. Since launch lists every source
+ * ever seen, so it sets the rows; a source with nothing this month shows a dash.
+ */
+function SourceCompare({ monthTitle, month, launch }: { monthTitle: string; month: SourceRow[]; launch: SourceRow[] }) {
+  const total = (rows: SourceRow[], k: 'leads' | 'value') => rows.reduce((s, r) => s + r[k], 0)
+  const mLeads = total(month, 'leads')
+  const lLeads = total(launch, 'leads')
+  const mMax = Math.max(1, ...month.map((r) => r.leads))
+  const lMax = Math.max(1, ...launch.map((r) => r.leads))
+  const share = (leads: number, all: number, max: number) => (
+    <span className="dmr-share">
+      <span className="dmr-share-bar"><span style={{ width: `${(leads / max) * 100}%` }} /></span>
+      <span className="dmr-share-num">{all ? pct(leads / all) : '—'}</span>
+    </span>
+  )
   return (
     <div className="dmr-tiles">
-      <Card className="dmr-tile">
-        <Box padding={4} paddingBottom={2}><Text size={1} weight="semibold">{title}</Text></Box>
-        {rows.length ? (
-          <table className="dmr-table">
-            <thead>
-              <tr><th>Source</th><th>Leads</th><th className="dmr-hide-sm">Share of leads</th><th>Lead value</th></tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.channel}>
+      <Card className="dmr-tile dmr-table-scroll">
+        <table className="dmr-table dmr-table-2up">
+          <thead>
+            <tr className="dmr-th-group">
+              <th />
+              <th colSpan={3}>{monthTitle}</th>
+              <th colSpan={3} className="dmr-col-split">Since launch</th>
+            </tr>
+            <tr>
+              <th>Source</th>
+              <th>Leads</th><th>Share of leads</th><th>Lead value</th>
+              <th className="dmr-col-split">Leads</th><th>Share of leads</th><th>Lead value</th>
+            </tr>
+          </thead>
+          <tbody>
+            {launch.map((l) => {
+              const m = month.filter((x) => x.channel === l.channel)[0]
+              return (
+                <tr key={l.channel}>
                   <td>
                     <Flex align="center" gap={2}>
-                      <Text size={1} weight="medium">{r.channel}</Text>
-                      {r.paid && <Badge fontSize={0}>Paid</Badge>}
+                      <Text size={1} weight="medium">{l.channel}</Text>
+                      {l.paid && <Badge fontSize={0}>Paid</Badge>}
                     </Flex>
                   </td>
-                  <td>{num(r.leads)}</td>
-                  <td className="dmr-hide-sm">
-                    <span className="dmr-share">
-                      <span className="dmr-share-bar"><span style={{ width: `${(r.leads / maxLeads) * 100}%` }} /></span>
-                      <span className="dmr-share-num">{leads ? pct(r.leads / leads) : '—'}</span>
-                    </span>
-                  </td>
-                  <td>{usd(r.value)}</td>
+                  <td>{m ? num(m.leads) : '—'}</td>
+                  <td>{m ? share(m.leads, mLeads, mMax) : ''}</td>
+                  <td>{m ? usd(m.value) : '—'}</td>
+                  <td className="dmr-col-split">{num(l.leads)}</td>
+                  <td>{share(l.leads, lLeads, lMax)}</td>
+                  <td>{usd(l.value)}</td>
                 </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr><td>All sources</td><td>{num(leads)}</td><td className="dmr-hide-sm" /><td>{usd(value)}</td></tr>
-            </tfoot>
-          </table>
-        ) : (
-          <Box padding={4}><Text size={1} muted>No leads logged this month.</Text></Box>
-        )}
+              )
+            })}
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>All sources</td>
+              <td>{num(mLeads)}</td><td /><td>{usd(total(month, 'value'))}</td>
+              <td className="dmr-col-split">{num(lLeads)}</td><td /><td>{usd(total(launch, 'value'))}</td>
+            </tr>
+          </tfoot>
+        </table>
       </Card>
     </div>
   )
@@ -809,28 +826,73 @@ function SourceTable({ title, rows }: { title: string; rows: SourceRow[] }) {
 /* ── Month by month ───────────────────────────────────────── */
 
 function Months({ d }: { d: Dash }) {
+  const cur = d.current
+  const series = (pick: (r: Dash['current']) => number) => d.rows.map((r) => ({ month: r.month, value: pick(r) }))
   return (
-    <div className="dmr-tiles">
-      <Card className="dmr-tile">
-        <table className="dmr-table">
-          <thead>
-            <tr><th>Month</th><th>Leads</th><th>Spend</th><th>Cost per lead</th><th className="dmr-hide-sm">Lead value</th><th>Est. ROI</th></tr>
-          </thead>
-          <tbody>
-            {[...d.rows].reverse().map((r) => (
-              <tr key={r.month}>
-                <td><Text size={1} weight="medium">{monthLabel(r.month)}</Text></td>
-                <td>{num(r.leads)}</td>
-                <td>{usd(r.spend)}</td>
-                <td>{usd(r.cpl)}</td>
-                <td className="dmr-hide-sm">{usd(r.value)}{r.valueSource === 'estimate' && <span className="dmr-muted"> est.</span>}</td>
-                <td>{pct(r.roi)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Card>
-    </div>
+    <Stack space={4}>
+      {/* Five small bar charts carry the trend; the table underneath stays the record. */}
+      <div className="dmr-tiles dmr-tiles-5">
+        <Trend label="Leads" value={num(cur.leads)} format={(n) => num(n)} points={series((r) => r.leads)} />
+        <Trend label="Spend" value={usd(cur.spend)} format={usd} points={series((r) => r.spend)} />
+        <Trend label="Cost per lead" value={usd(cur.cpl)} format={usd} points={series((r) => r.cpl)} />
+        <Trend label="Lead value" value={usd(cur.value)} format={usd} points={series((r) => r.value)} />
+        <Trend label="Est. ROI" value={pct(cur.roi)} format={pct} points={series((r) => r.roi)} />
+      </div>
+      <div className="dmr-tiles">
+        <Card className="dmr-tile dmr-table-scroll">
+          <table className="dmr-table">
+            <thead>
+              <tr><th>Month</th><th>Leads</th><th>Spend</th><th>Cost per lead</th><th className="dmr-hide-sm">Lead value</th><th>Est. ROI</th></tr>
+            </thead>
+            <tbody>
+              {[...d.rows].reverse().map((r) => (
+                <tr key={r.month}>
+                  <td><Text size={1} weight="medium">{monthLabel(r.month)}</Text></td>
+                  <td>{num(r.leads)}</td>
+                  <td>{usd(r.spend)}</td>
+                  <td>{usd(r.cpl)}</td>
+                  <td className="dmr-hide-sm">{usd(r.value)}{r.valueSource === 'estimate' && <span className="dmr-muted"> est.</span>}</td>
+                  <td>{pct(r.roi)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Card>
+      </div>
+    </Stack>
+  )
+}
+
+/** One metric across every month since launch; the last bar is the month being viewed. */
+function Trend({
+  label,
+  value,
+  format,
+  points,
+}: {
+  label: string
+  value: string
+  format: (n: number) => string
+  points: { month: string; value: number }[]
+}) {
+  const max = Math.max(0, ...points.map((p) => p.value)) || 1
+  return (
+    <Card className="dmr-tile" padding={4}>
+      <Stack space={3}>
+        <Text size={1} muted>{label}</Text>
+        <span className="dmr-num dmr-num-sm">{value}</span>
+        <div className="dmr-trend" role="img" aria-label={`${label} by month, ${points.map((p) => `${monthLabel(p.month, 'short')} ${format(p.value)}`).join(', ')}`}>
+          {points.map((p, i) => (
+            <span
+              key={p.month}
+              className={i === points.length - 1 ? 'is-current' : undefined}
+              title={`${monthLabel(p.month, 'short')}: ${format(p.value)}`}
+              style={{ height: `${Math.max(3, (p.value / max) * 100)}%` }}
+            />
+          ))}
+        </div>
+      </Stack>
+    </Card>
   )
 }
 
@@ -840,9 +902,11 @@ function RoiMath({ settings, d }: { settings: ClientSettings; d: Dash }) {
   const cur = d.current
   const first = d.launch.firstMonth ? monthLabel(d.launch.firstMonth, 'short') : ''
   return (
-    <Stack space={4}>
-      <div className="dmr-tiles dmr-tiles-2">
-        <MathTile title="What one lead is worth" rows={
+    <div className="dmr-roi">
+      {/* One statement, read top to bottom: what a lead is worth, what it takes to break even,
+          then this month and since launch. The headline number lands last, on ink. */}
+      <div className="dmr-tiles">
+        <MathTile n={1} title="What one lead is worth" rows={
           cur.valueSource === 'leads' && cur.leads
             ? [
                 [`Every lead the website logged · ${monthLabel(cur.month, 'short')}, all sources`, usd(cur.value)],
@@ -859,15 +923,15 @@ function RoiMath({ settings, d }: { settings: ClientSettings; d: Dash }) {
                 [`× ${pct(settings.closeRate)} lead-to-close`, ''],
               ]
         } total={['Average lead value', usd(cur.avgLeadValue)]} />
-        <MathTile title="What it takes" rows={[
+        <MathTile n={2} title="What it takes" rows={[
           [`Spend ${usd(cur.spend)} + fee ${usd(settings.monthlyFee)}`, usd(cur.cost)],
           [`÷ ${usd(d.leadValue)} average lead value`, ''],
         ]} total={['Leads per month to break even', num(d.breakEvenLeads)]} />
-        <MathTile title={`This month · ${monthLabel(cur.month)}`} rows={[
+        <MathTile n={3} title={`This month · ${monthLabel(cur.month)}`} rows={[
           [`Lead value · ${num(cur.leads)} leads × ${usd(cur.avgLeadValue)}`, usd(cur.value)],
           [`÷ ad spend`, usd(cur.spend)],
         ]} total={['Estimated ROI', pct(cur.roi)]} />
-        <MathTile title={`Since launch · ${first} to ${monthLabel(cur.month, 'short')}`} rows={[
+        <MathTile n={4} hero title={`Since launch · ${first} to ${monthLabel(cur.month, 'short')}`} rows={[
           [`Lead value · ${num(d.launch.leads)} leads × ${usd(d.launch.avgLeadValue)}`, usd(d.launch.value)],
           [`÷ ad spend`, usd(d.launch.spend)],
         ]} total={['Estimated ROI', pct(d.launch.roi)]} />
@@ -890,7 +954,7 @@ function RoiMath({ settings, d }: { settings: ClientSettings; d: Dash }) {
           </div>
         </Card>
       </div>
-    </Stack>
+    </div>
   )
 }
 
@@ -997,31 +1061,43 @@ function Contact({ settings }: { settings: ClientSettings }) {
       setTimeout(() => setCopied(false), 1600)
     })
   return (
-    <Stack space={4}>
+    <div className="dmr-contact">
+      {/* Email DMR is in the sidebar on every page, so the four topics are what this page adds. */}
+      <div className="dmr-tiles dmr-tiles-2">
+        {TOPICS.map((t) => (
+          <Card key={t} as="a" href={mailto(settings, t)} className="dmr-tile dmr-row-link" padding={4}>
+            <Stack space={4}>
+              <Flex align="center" justify="space-between">
+                <Text size={2}><EnvelopeIcon /></Text>
+                <Text size={1} muted><ChevronRightIcon /></Text>
+              </Flex>
+              <Stack space={3}>
+                <Text size={1} weight="semibold">{t}</Text>
+                <Text size={1} muted>Start this email</Text>
+              </Stack>
+            </Stack>
+          </Card>
+        ))}
+      </div>
       <div className="dmr-tiles">
-        <Card className="dmr-tile" padding={4}>
+        <Card className="dmr-tile dmr-tile-hero" padding={4}>
           <Stack space={4}>
             <Text size={1} muted>Questions, budget changes, website edits: email your DMR team.</Text>
             <a className="dmr-contact-email" href={mailto(settings, 'Question from my dashboard')}>{DMR_EMAIL}</a>
             <Flex gap={2} wrap="wrap">
-              <Button as="a" href={mailto(settings, 'Question from my dashboard')} icon={EnvelopeIcon} text="Write an email" tone="primary" fontSize={1} />
-              <Button icon={CopyIcon} text={copied ? 'Copied' : 'Copy address'} mode="ghost" fontSize={1} onClick={copy} />
+              <a className="dmr-ink-btn is-solid" href={mailto(settings, 'Question from my dashboard')}>
+                <EnvelopeIcon />
+                <span>Write an email</span>
+              </a>
+              <button type="button" className="dmr-ink-btn" onClick={copy}>
+                <CopyIcon />
+                <span>{copied ? 'Copied' : 'Copy address'}</span>
+              </button>
             </Flex>
           </Stack>
         </Card>
       </div>
-      <div className="dmr-tiles">
-        {TOPICS.map((t) => (
-          <Card key={t} as="a" href={mailto(settings, t)} className="dmr-tile dmr-row-link" padding={4}>
-            <Flex align="center" gap={3}>
-              <Text size={1}><EnvelopeIcon /></Text>
-              <Box flex={1}><Text size={1} weight="medium">{t}</Text></Box>
-              <Text size={1} muted><ChevronRightIcon /></Text>
-            </Flex>
-          </Card>
-        ))}
-      </div>
-    </Stack>
+    </div>
   )
 }
 
@@ -1044,11 +1120,14 @@ function Tile({ label, value, note, badge, hero, small }: { label: string; value
   )
 }
 
-function MathTile({ title, rows, total }: { title: string; rows: [string, string][]; total?: [string, string] }) {
+function MathTile({ n, title, rows, total, hero }: { n?: number; title: string; rows: [string, string][]; total?: [string, string]; hero?: boolean }) {
   return (
-    <Card className="dmr-tile" padding={4}>
+    <Card className={`dmr-tile${hero ? ' dmr-tile-hero' : ''}`} padding={4}>
       <Stack space={3}>
-        <Text size={1} weight="semibold">{title}</Text>
+        <Flex align="center" gap={2}>
+          {n !== undefined && <span className="dmr-step-n">{n}</span>}
+          <Text size={1} weight="semibold">{title}</Text>
+        </Flex>
         <dl className="dmr-math">
           {rows.map(([k, v]) => (
             <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
