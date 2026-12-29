@@ -8,7 +8,7 @@ import oldPostSlugs from "@/content/legacy/_old-post-slugs.json";
 import { buildToc, countWords, readMinutes, type TocItem } from "@/lib/article";
 import { blogImageUrl, getPost, getPostSlugs, type Post } from "@/lib/blog";
 import { getLegacyPage, legacyPosts, legacyTerms, type LegacyBlock, type LegacyPage } from "@/lib/legacy";
-import { allPostCards, authorHref, CATEGORY_LABELS, toTerms } from "@/lib/posts";
+import { allPostCards, authorHref, postCategories, toTerms } from "@/lib/posts";
 
 /* ==========================================================================
    /blog/<slug>: one post, laid out by the template in
@@ -74,6 +74,15 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 /* ---- Sanity body: portable text ---- */
 
+/** Any YouTube link (watch, youtu.be, shorts or embed) as an embed address */
+function youtubeEmbed(url: string): string | null {
+  const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);
+  return m ? `https://www.youtube.com/embed/${m[1]}` : null;
+}
+
+type SanityImg = { alt?: string; asset?: unknown };
+type FaqValue = { items?: { _key: string; question: string; answer?: unknown[] }[] };
+
 type PtBlock = { _type?: string; _key?: string; style?: string; children?: { text?: string }[] };
 
 function ptText(block: PtBlock): string {
@@ -86,12 +95,84 @@ function sanityBody(post: Post): { toc: TocItem[]; words: number; body: React.Re
   const toc = buildToc(headings.map(ptText));
   const idByKey = new Map(headings.map((b, i) => [b._key, toc[i].id]));
   const words = blocks.reduce((n, b) => n + (b._type === "block" ? countWords(ptText(b)) : 0), 0);
+  const answerComponents: PortableTextComponents = {
+    marks: {
+      link: ({ children, value }) => {
+        const href: string = value?.href ?? "#";
+        const external = /^https?:\/\//.test(href);
+        return (
+          <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+            {children}
+          </a>
+        );
+      },
+    },
+  };
   const components: PortableTextComponents = {
     block: {
       // Section headings carry the anchors "In this article" links to
       h2: ({ children, value }) => <h2 id={idByKey.get(value._key)}>{children}</h2>,
+      kicker: ({ children }) => <p className="lg-kicker">{children}</p>,
+    },
+    marks: {
+      link: ({ children, value }) => {
+        const href: string = value?.href ?? "#";
+        const external = /^https?:\/\//.test(href);
+        return (
+          <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+            {children}
+          </a>
+        );
+      },
     },
     types: {
+      gallery: ({ value }) => {
+        const images = ((value?.images ?? []) as SanityImg[]).flatMap((img) => {
+          const src = blogImageUrl(img as never, 1400);
+          return src ? [{ src, alt: img.alt ?? "" }] : [];
+        });
+        if (!images.length) return null;
+        return (
+          <div className={`lg-gallery${images.length === 2 ? " lg-gallery--two" : ""}`}>
+            {images.map((img, i) => (
+              <a key={i} href={img.src} className="lg-gallery__item" target="_blank" rel="noopener">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={img.src} alt={img.alt} loading="lazy" />
+              </a>
+            ))}
+          </div>
+        );
+      },
+      youtube: ({ value }) => {
+        const src = youtubeEmbed(value?.url ?? "");
+        if (!src) return null;
+        return (
+          <div className="lg-video">
+            <iframe
+              src={src}
+              title="Video"
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+        );
+      },
+      faq: ({ value }) => (
+        <div className="lg-faq">
+          {((value as FaqValue)?.items ?? []).map((item) => (
+            <details key={item._key} className="lg-faq__item">
+              <summary>
+                <span>{item.question}</span>
+                <i aria-hidden="true" />
+              </summary>
+              <div className="lg-faq__a">
+                <PortableText value={(item.answer ?? []) as never} components={answerComponents} />
+              </div>
+            </details>
+          ))}
+        </div>
+      ),
       // Body images render through the Sanity image CDN at a sane width
       image: ({ value }) => {
         const url = blogImageUrl(value, 1400);
@@ -164,7 +245,7 @@ export default async function BlogPostPage({ params }: Params) {
       cover: coverUrl ? { src: coverUrl, alt: (post.coverImage as { alt?: string } | undefined)?.alt } : null,
       publishedAt: post.publishedAt,
       author: post.author ?? agent,
-      categories: post.category ? [CATEGORY_LABELS[post.category] ?? post.category] : [],
+      categories: postCategories(post),
       tags: toTerms(post.tags),
       ...sanityBody(post),
     };

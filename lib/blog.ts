@@ -19,6 +19,8 @@ export interface PostSummary {
   slug: string
   excerpt?: string
   category?: string
+  /** Category slugs (the old blog's categories) */
+  categories?: string[]
   author?: string
   tags?: string[]
   publishedAt?: string
@@ -59,13 +61,14 @@ const SUMMARY_FIELDS = `
   "slug": slug.current,
   excerpt,
   category,
+  categories,
   author,
   tags,
   publishedAt,
   coverImage
 `
 
-export async function getPosts(limit = 50): Promise<PostSummary[]> {
+export async function getPosts(limit = 500): Promise<PostSummary[]> {
   if (!client || !blogConfigured()) return []
   try {
     return await client.fetch(

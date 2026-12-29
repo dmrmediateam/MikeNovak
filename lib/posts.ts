@@ -1,7 +1,7 @@
 import "server-only";
 import { site } from "@/content/site";
 import { blogImageUrl, getPosts, tagSlug } from "@/lib/blog";
-import { legacyAuthor, legacyPosts, legacyTags, legacyTerms, type Term } from "@/lib/legacy";
+import { categoryName, legacyAuthor, legacyPosts, legacyTags, legacyTerms, type Term } from "@/lib/legacy";
 
 /* ==========================================================================
    One list of every blog post, whatever its source: posts written in Sanity
@@ -30,6 +30,12 @@ export const CATEGORY_LABELS: Record<string, string> = {
   lifestyle: "Lifestyle",
 };
 
+/** Category labels for a Sanity post: its categories, else the older single category */
+export function postCategories(p: { categories?: string[]; category?: string }): string[] {
+  if (p.categories?.length) return p.categories.map(categoryName);
+  return p.category ? [CATEGORY_LABELS[p.category] ?? p.category] : [];
+}
+
 /** Tag names keep the spelling the old blog used when the slug matches one of its tags */
 const legacyTagBySlug = new Map(legacyTags.map((t) => [t.slug, t]));
 
@@ -48,11 +54,12 @@ export function toTerms(names: string[] | undefined): Term[] {
 /** The address of the author archive (the old site's /author/<slug>/) */
 export const authorHref = `/author/${legacyAuthor.slug}`;
 
-/** Sanity posts first (newest first), then the example post kept from the old site */
+/** Every post, newest first. Sanity wins when a post exists in both places. */
 export async function allPostCards(): Promise<PostCard[]> {
   const agent = site.footer.agentName;
   const sanityPosts = await getPosts();
-  return [
+  const inSanity = new Set(sanityPosts.map((p) => p.slug));
+  const cards: PostCard[] = [
     ...sanityPosts.map((p) => ({
       slug: p.slug,
       href: `/blog/${p.slug}`,
@@ -62,10 +69,10 @@ export async function allPostCards(): Promise<PostCard[]> {
       alt: (p.coverImage as { alt?: string } | undefined)?.alt,
       publishedAt: p.publishedAt,
       author: p.author ?? agent,
-      categories: p.category ? [CATEGORY_LABELS[p.category] ?? p.category] : [],
+      categories: postCategories(p),
       tags: toTerms(p.tags),
     })),
-    ...legacyPosts().map((p) => {
+    ...legacyPosts().filter((p) => !inSanity.has(p.slug)).map((p) => {
       const terms = legacyTerms(p.slug);
       return {
         slug: p.slug,
@@ -80,6 +87,7 @@ export async function allPostCards(): Promise<PostCard[]> {
       };
     }),
   ];
+  return cards.sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
 }
 
 /** Every tag in use, with the number of posts filed under it */

@@ -97,6 +97,11 @@ export const legacyTags = taxonomy.tags;
 const tagBySlug = new Map(taxonomy.tags.map((t) => [t.slug, t]));
 const categoryBySlug = new Map(taxonomy.categories.map((c) => [c.slug, c]));
 
+/** Display name of a blog category slug (the old blog's categories) */
+export function categoryName(slug: string): string {
+  return categoryBySlug.get(slug)?.name ?? slug;
+}
+
 /** Categories and tags an old post was filed under */
 export function legacyTerms(slug: string): { categories: Term[]; tags: Term[] } {
   const terms = taxonomy.posts[slug];
